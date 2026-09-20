@@ -1,7 +1,13 @@
 {% liquid
   assign current_variant = product.selected_or_first_available_variant
   assign product_form_id = 'ProductForm-' | append: section.id
-  assign display_title = product.title
+  capture display_title
+    render 'product-display-title', product: product
+  endcapture
+  assign display_title = display_title | strip
+  if display_title == blank
+    assign display_title = product.title
+  endif
   assign display_price = current_variant.price | money
   assign display_description = section.settings.product_description
   assign display_inventory_text = 'In stock and ready to ship'
@@ -59,7 +65,11 @@
       {% render 'pdp-thumbnail-gallery', section: section, product: product, display_title: display_title %}
     {% else %}
     <div class="pdp-gallery" data-product-gallery>
-      {% if section.settings.use_product_media and product.media.size > 0 and product.handle != '5-niacinamide-serum-acne-prone-skin' and product.handle != 'calming-moisturiser-acne-prone-skin' and product.handle != 'refreshing-cleanser-acne-prone-skin' and product.handle != 'protecting-sunscreen-acne-prone-skin' and product.handle != 'clear-seal' and product.handle != 'active-boba-encapsulated-cream-acne-prone-skin' and product.handle != 'project-skin-complete-4-step-skincare-routine-kit' %}
+      {% comment %}
+        Shopify Admin product media is the source of truth.
+        Theme-asset galleries are only a fallback when a product has no media yet.
+      {% endcomment %}
+      {% if section.settings.use_product_media and product.media.size > 0 %}
         {% for media in product.media %}
           <div class="pdp-gallery__item{% if forloop.index > 1 and forloop.index < 4 %} pdp-gallery__item--half{% endif %}" data-product-media>
             {% case media.media_type %}
@@ -72,14 +82,11 @@
             {% endcase %}
           </div>
         {% endfor %}
-        {% render 'product-extra-media', product: product, mode: 'gallery-grid', display_title: display_title, enable_zoom: section.settings.enable_zoom %}
       {% else %}
-        {% assign curated_extras = false %}
-        {% if product.handle == '5-niacinamide-serum-acne-prone-skin' or product.handle == 'calming-moisturiser-acne-prone-skin' or product.handle == 'refreshing-cleanser-acne-prone-skin' or product.handle == 'protecting-sunscreen-acne-prone-skin' or product.handle == 'clear-seal' or product.handle == 'active-boba-encapsulated-cream-acne-prone-skin' or product.handle == 'project-skin-complete-4-step-skincare-routine-kit' %}
-          {% assign curated_extras = true %}
-        {% endif %}
-        {% if curated_extras %}
-          {% render 'product-extra-media', product: product, mode: 'gallery-grid', display_title: display_title, enable_zoom: section.settings.enable_zoom %}
+        {% comment %} Fallback: curated theme assets, then section placeholder images {% endcomment %}
+        {% capture curated_check %}{% render 'product-extra-media', product: product, mode: 'gallery-grid', display_title: display_title, enable_zoom: section.settings.enable_zoom %}{% endcapture %}
+        {% if curated_check != blank %}
+          {{ curated_check }}
         {% else %}
         <div class="pdp-gallery__item" data-product-media>
           {% render 'purity-image', image: section.settings.main_image, fallback_asset: 'pdp-lash-main.jpg', fallback_width: 900, fallback_height: 1200, loading: 'eager', fetchpriority: 'high', alt: display_title, sizes: '(min-width: 990px) 50vw, 92vw' %}
@@ -112,6 +119,11 @@
             <p class="pdp-concern">{{ concern_line }}</p>
           {% endif %}
           <h1>{{ display_title }}</h1>
+          {% capture pdp_active_line %}{% render 'product-active-line', product: product %}{% endcapture %}
+          {% assign pdp_active_line = pdp_active_line | strip %}
+          {% if pdp_active_line != blank %}
+            <p class="pdp-info__actives">{{ pdp_active_line }}</p>
+          {% endif %}
           {% capture mechanism_line %}{% render 'product-mechanism-line', product: product %}{% endcapture %}
           {% assign mechanism_line = mechanism_line | strip %}
           {% if section.settings.mechanism_line != blank %}
@@ -120,8 +132,23 @@
           {% if mechanism_line != blank %}
             <p class="pdp-mechanism">{{ mechanism_line }}</p>
           {% endif %}
+          {% liquid
+            comment
+              Judge.me prints the count inside its badge markup. Read its own
+              data attribute so a thin count can be hidden without losing stars.
+            endcomment
+            assign jm_badge = product.metafields.judgeme.badge | default: ''
+            assign jm_count = 0
+            if jm_badge contains 'data-number-of-reviews="'
+              assign jm_count = jm_badge | split: 'data-number-of-reviews="' | last | split: '"' | first | plus: 0
+            endif
+            assign jm_thin = false
+            if jm_count < section.settings.review_count_threshold
+              assign jm_thin = true
+            endif
+          %}
           {% if section.settings.use_judgeme_rating %}
-            <div class="pdp-rating pdp-rating--judgeme">
+            <div class="pdp-rating pdp-rating--judgeme{% if jm_thin %} pdp-rating--thin{% endif %}">
               <div class="jdgm-widget jdgm-preview-badge" data-id="{{ product.id }}">
                 {{ product.metafields.judgeme.badge }}
               </div>
@@ -140,7 +167,14 @@
             <div class="pdp-rating" aria-label="{{ section.settings.rating }} out of 5 stars">
               <span class="pdp-stars" aria-hidden="true">★★★★★</span>
               <strong>{{ section.settings.rating }}</strong>
-              <a href="#PdpReviews">({{ section.settings.review_count }} reviews)</a>
+              {%- comment -%}
+                A 5.0 from two reviews reads as "nobody has bought this".
+                Below the threshold the score stands alone and the count is withheld.
+              {%- endcomment -%}
+              {% assign review_count_num = section.settings.review_count | plus: 0 %}
+              {% if review_count_num >= section.settings.review_count_threshold %}
+                <a href="#PdpReviews">({{ section.settings.review_count }} reviews)</a>
+              {% endif %}
               <span class="pdp-rating__divider" aria-hidden="true">·</span>
               <button
                 type="button"
@@ -296,10 +330,10 @@
     </div>
   </div>
 
-  {% if section.settings.sticky_add_to_cart %}<div class="pdp-sticky-atc" data-sticky-atc><div class="pdp-sticky-atc__inner"><div class="pdp-sticky-atc__product">{% if product.handle == 'project-skin-complete-4-step-skincare-routine-kit' %}<img src="{{ 'project-skin-routine-kit.jpg' | asset_url }}" width="100" height="126" loading="lazy" alt="{{ display_title | escape }}">{% elsif product.featured_image %}{{ product.featured_image | image_url: width: 100 | image_tag: loading: 'lazy', alt: display_title }}{% endif %}<div><strong>{{ display_title }}</strong><span>{{ display_price }}</span></div></div>{% unless product.has_only_default_variant %}<div class="pdp-sticky-atc__variant">{{ current_variant.title }}</div>{% endunless %}{% form 'product', product %}<input type="hidden" name="id" value="{{ current_variant.id }}"><div class="quantity pdp-quantity"><button type="button" data-qty="minus">−</button><input name="quantity" value="1" min="1" inputmode="numeric" aria-label="Quantity"><button type="button" data-qty="plus">+</button></div><button class="pdp-atc" type="submit">{{ section.settings.add_label }} - {{ display_price }}</button>{% endform %}</div></div>{% endif %}
+  {% if section.settings.sticky_add_to_cart %}<div class="pdp-sticky-atc" data-sticky-atc><div class="pdp-sticky-atc__inner"><div class="pdp-sticky-atc__product">{% if product.handle == 'project-skin-complete-4-step-skincare-routine-kit' %}<img src="{{ 'project-skin-routine-kit.jpg' | asset_url }}" width="100" height="126" loading="lazy" alt="{{ display_title | escape }}">{% elsif product.featured_image %}{{ product.featured_image | image_url: width: 100 | image_tag: loading: 'lazy', alt: display_title }}{% endif %}<div><strong>{{ display_title }}</strong><span>{{ display_price }}</span></div></div>{% unless product.has_only_default_variant %}<div class="pdp-sticky-atc__variant">{{ current_variant.title }}</div>{% endunless %}{% form 'product', product %}<input type="hidden" name="id" value="{{ current_variant.id }}"><div class="quantity pdp-quantity"><button type="button" data-qty="minus">−</button><input name="quantity" value="1" min="1" inputmode="numeric" aria-label="Quantity"><button type="button" data-qty="plus">+</button></div><button class="pdp-atc" type="submit">{{ section.settings.add_label }}</button>{% endform %}</div></div>{% endif %}
 
   <dialog class="pdp-video-dialog" data-pdp-video-dialog><button class="pdp-video-dialog__close" type="button" data-pdp-video-close aria-label="Close video">{% render 'icon', name: 'close' %}</button><video controls playsinline data-pdp-dialog-video></video></dialog>
-  <dialog class="pdp-question-dialog" data-pdp-question-dialog><button class="pdp-question-dialog__close" type="button" data-pdp-question-close aria-label="Close question form">{% render 'icon', name: 'close' %}</button><p class="pdp-eyebrow">Help Center</p><h2>{{ section.settings.question_heading }}</h2>{% form 'contact' %}<label>Name<input type="text" name="contact[name]" autocomplete="name"></label><label>Email<input type="email" name="contact[email]" autocomplete="email" required></label><label>Your question<textarea name="contact[body]" rows="5" required></textarea></label><button class="pdp-atc" type="submit">Send Question</button>{% endform %}</dialog>
+  <dialog class="pdp-question-dialog" data-pdp-question-dialog><button class="pdp-question-dialog__close" type="button" data-pdp-question-close aria-label="Close question form">{% render 'icon', name: 'close' %}</button><p class="pdp-eyebrow">Help Center</p><h2>{{ section.settings.question_heading }}</h2>{% form 'contact', data-clarity-mask: 'true' %}<label>Name<input type="text" name="contact[name]" autocomplete="name"></label><label>Email<input type="email" name="contact[email]" autocomplete="email" required></label><label>Your question<textarea name="contact[body]" rows="5" required></textarea></label><button class="pdp-atc" type="submit">Send Question</button>{% endform %}</dialog>
 </section>
 
 {% schema %}
@@ -326,6 +360,7 @@
     { "type": "checkbox", "id": "show_rating", "label": "Show manual rating (fallback)", "default": false },
     { "type": "text", "id": "rating", "label": "Rating", "default": "5.0" },
     { "type": "text", "id": "review_count", "label": "Review count", "default": "2" },
+    { "type": "range", "id": "review_count_threshold", "label": "Hide count below", "min": 0, "max": 100, "step": 5, "default": 25, "info": "Review counts under this are hidden — a high score from a handful of reviews reads as no traction. Set to 0 to always show." },
     { "type": "checkbox", "id": "show_demo_swatches", "label": "Show custom color swatches", "default": false },
     { "type": "checkbox", "id": "show_variant_picker", "label": "Show product variant picker", "default": true },
     { "type": "text", "id": "swatch_1_label", "label": "Swatch 1 label", "default": "Orange" },

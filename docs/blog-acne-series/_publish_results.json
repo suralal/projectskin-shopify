@@ -1,0 +1,132 @@
+[
+  {
+    "handle": "sebum-and-acne",
+    "result": {
+      "articleCreate": {
+        "article": {
+          "id": "gid://shopify/Article/1001772941683",
+          "handle": "sebum-and-acne",
+          "title": "Sebum and Acne: What Skin Oil Actually Does"
+        },
+        "userErrors": []
+      }
+    }
+  },
+  {
+    "handle": "why-acne-worsens-during-adolescence",
+    "result": {
+      "articleCreate": {
+        "article": {
+          "id": "gid://shopify/Article/1001772974451",
+          "handle": "why-acne-worsens-during-adolescence",
+          "title": "Why Acne Worsens During Adolescence"
+        },
+        "userErrors": []
+      }
+    }
+  },
+  {
+    "handle": "microencapsulated-acne-actives-does-delivery-matter",
+    "result": {
+      "articleCreate": {
+        "article": {
+          "id": "gid://shopify/Article/1001773007219",
+          "handle": "microencapsulated-acne-actives-does-delivery-matter",
+          "title": "Microencapsulated Acne Actives: Does Delivery Matter?"
+        },
+        "userErrors": []
+      }
+    }
+  },
+  {
+    "handle": "salicylic-acid-for-acne-how-does-it-work",
+    "result": {
+      "articleCreate": {
+        "article": {
+          "id": "gid://shopify/Article/1001773039987",
+          "handle": "salicylic-acid-for-acne-how-does-it-work",
+          "title": "Salicylic Acid for Acne: How Does It Work?"
+        },
+        "userErrors": []
+      }
+    }
+  },
+  {
+    "handle": "why-acne-causes-post-inflammatory-hyperpigmentation",
+    "result": {
+      "articleCreate": {
+        "article": {
+          "id": "gid://shopify/Article/1001773072755",
+          "handle": "why-acne-causes-post-inflammatory-hyperpigmentation",
+          "title": "Why Acne Causes Post-Inflammatory Hyperpigmentation"
+        },
+        "userErrors": []
+      }
+    }
+  },
+  {
+    "handle": "skincare-and-acne",
+    "result": {
+      "articleCreate": {
+        "article": {
+          "id": "gid://shopify/Article/1001773105523",
+          "handle": "skincare-and-acne",
+          "title": "Skincare and Acne: Building a Routine That Clears Skin"
+        },
+        "userErrors": []
+      }
+    }
+  },
+  {
+    "handle": "why-switching-products-every-week-doesnt-help",
+    "result": {
+      "articleCreate": {
+        "article": {
+          "id": "gid://shopify/Article/1001773138291",
+          "handle": "why-switching-products-every-week-doesnt-help",
+          "title": "Why Switching Skincare Products Every Week Doesn\u2019t Help Acne"
+        },
+        "userErrors": []
+      }
+    }
+  },
+  {
+    "handle": "can-you-combine-acne-actives",
+    "result": {
+      "articleCreate": {
+        "article": {
+          "id": "gid://shopify/Article/1001773171059",
+          "handle": "can-you-combine-acne-actives",
+          "title": "Can You Combine Acne Actives? A Practical Guide"
+        },
+        "userErrors": []
+      }
+    }
+  },
+  {
+    "handle": "acne-myths",
+    "result": {
+      "articleCreate": {
+        "article": {
+          "id": "gid://shopify/Article/1001773203827",
+          "handle": "acne-myths",
+          "title": "Acne Myths That Keep Breakouts Around Longer"
+        },
+        "userErrors": []
+      }
+    }
+  },
+  {
+    "handle": "types-of-acne",
+    "result": {
+      "articleCreate": {
+        "article": {
+          "id": "gid://shopify/Article/1001773236595",
+          "handle": "types-of-acne",
+          "title": "Types of Acne: How to Tell What You\u2019re Dealing With"
+        },
+        "userErrors": []
+      }
+    }
+  }
+]

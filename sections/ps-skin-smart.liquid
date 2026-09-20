@@ -47,16 +47,20 @@
                 assign focus = 'center'
             endcase
             assign card_href = block.settings.link | default: '#'
+            assign is_live = false
+            if block.settings.fallback_image == 'scan' or card_href contains '/pages/skin-profile'
+              assign is_live = true
+            endif
           %}
           <article
             class="ps-smart__card"
             {{ block.shopify_attributes }}
-            data-coming-soon="true"
+            {% unless is_live %}data-coming-soon="true"{% endunless %}
             data-feature="{{ block.settings.fallback_image | default: 'consultation' }}"
             data-feature-title="{{ block.settings.title | escape }}"
             data-feature-desc="{{ block.settings.text | escape }}"
           >
-            <a class="ps-smart__media ps-smart__media--{{ focus }}" href="{{ card_href }}" aria-label="{{ block.settings.title | escape }}" data-coming-soon="true">
+            <a class="ps-smart__media ps-smart__media--{{ focus }}" href="{{ card_href }}" aria-label="{{ block.settings.title | escape }}"{% unless is_live %} data-coming-soon="true"{% endunless %}>
               {% render 'purity-image',
                 image: card_image,
                 fallback_asset: fallback,
@@ -72,14 +76,14 @@
             <div class="ps-smart__body">
               {% if block.settings.title != blank %}
                 <h3 class="ps-smart__title">
-                  <a href="{{ card_href }}" data-coming-soon="true">{{ block.settings.title }}</a>
+                  <a href="{{ card_href }}"{% unless is_live %} data-coming-soon="true"{% endunless %}>{{ block.settings.title }}</a>
                 </h3>
               {% endif %}
               {% if block.settings.text != blank %}
                 <p class="ps-smart__desc">{{ block.settings.text }}</p>
               {% endif %}
               {% if block.settings.button_label != blank %}
-                <a class="ps-smart__cta" href="{{ card_href }}" data-coming-soon="true">{{ block.settings.button_label }}</a>
+                <a class="ps-smart__cta" href="{{ card_href }}"{% unless is_live %} data-coming-soon="true"{% endunless %}>{{ block.settings.button_label }}</a>
               {% endif %}
             </div>
           </article>

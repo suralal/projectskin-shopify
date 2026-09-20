@@ -1,5 +1,5 @@
 {% comment %}
-  Concern literacy catalog — narrative fields for Shop by Concern landings.
+  Concern catalog — copy + product handles for Shop by Concern pages.
   Keys: acne | pigmentation | barrier | spf
 {% endcomment %}
 {% liquid
@@ -30,6 +30,9 @@
 
   case concern_key
     when 'pigmentation'
+      assign concern_short_name = 'Pigmentation'
+      assign concern_banner_label = 'Pigmentation care'
+      assign collection_banner_asset = 'ps-concern-pigmentation-hero.jpg'
       assign concern_eyebrow = 'Concern / Pigmentation'
       assign concern_title = 'Dark marks are melanin memory — not a scrubbing problem.'
       assign concern_lede = 'After acne, sun, or irritation, melanin can linger longer on Indian skin. Brightening without daily protection usually means the mark returns.'
@@ -101,15 +104,22 @@
       assign diagnosis_asset = 'ps-concern-pigmentation-diagnosis.jpg'
       assign why_asset = 'ps-concern-pigmentation-why.jpg'
       assign band_asset = 'ps-concern-pigmentation-band.jpg'
-      assign products_heading = 'Formulas for this concern'
-      assign products_text = 'Literacy first. Then the products that match the mechanism.'
-      assign product_handles = '5-niacinamide-serum-acne-prone-skin,protecting-sunscreen-acne-prone-skin,calming-moisturiser-acne-prone-skin,refreshing-cleanser-acne-prone-skin'
-      assign shop_cta_label = 'Shop the serum'
+      assign products_heading = 'Shop this concern'
+      assign products_text = 'Pick a step — or start with the full routine.'
+      assign product_handles = 'project-skin-complete-4-step-skincare-routine-kit,5-niacinamide-serum-acne-prone-skin,protecting-sunscreen-acne-prone-skin,calming-moisturiser-acne-prone-skin,refreshing-cleanser-acne-prone-skin'
+      assign shop_cta_label = 'Shop pigmentation products'
       assign shop_cta_handle = '5-niacinamide-serum-acne-prone-skin'
+      assign mech_1_handle = 'protecting-sunscreen-acne-prone-skin'
+      assign mech_2_handle = '5-niacinamide-serum-acne-prone-skin'
+      assign mech_3_handle = 'refreshing-cleanser-acne-prone-skin'
+      assign mech_4_handle = 'calming-moisturiser-acne-prone-skin'
       assign causes_blob = 'Inflammation aftermath|Acne and irritation leave melanin behind — especially on melanin-rich Indian skin.###High UV load|Nearly year-round UV keeps melanocytes active; cloudy days still count.###Barrier stress|A compromised barrier makes tone more reactive and recovery slower.###Wrong-order actives|Harsh brightening without protection and moisture often worsens the cycle.'
       assign actives_blob = 'niacinamide|Niacinamide|5% encapsulated|Oil balance and clearer-looking tone without abandoning comfort|/pages/ingredients#ingredient-niacinamide###botanical-six|Six-botanical complex|Evidence-led blend|Brightening and antioxidant support with a named role|/pages/ingredients#ingredient-botanical-six###tinosorb-s|Tinosorb S|Next-gen UVA filter|Photostable UVA defence in a four-filter SPF system|/pages/ingredients#ingredient-tinosorb-s###glycolic-acid|Glycolic Acid|1% in cleanser|Surface renewal that supports tone work without a strip|/pages/ingredients#ingredient-glycolic-acid'
 
     when 'barrier'
+      assign concern_short_name = 'Barrier'
+      assign concern_banner_label = 'Barrier repair'
+      assign collection_banner_asset = 'ps-concern-barrier-hero.jpg'
       assign concern_eyebrow = 'Concern / Barrier'
       assign concern_title = 'Your moisturiser isn’t failing you. Your barrier is.'
       assign concern_lede = 'Tightness, sting, and products that “don’t absorb” often mean the lipid layer is compromised. Until that matrix is repaired, actives and creams cannot do their job.'
@@ -181,15 +191,22 @@
       assign diagnosis_asset = 'ps-concern-barrier-diagnosis.jpg'
       assign why_asset = 'ps-concern-barrier-why.jpg'
       assign band_asset = 'ps-concern-barrier-band.jpg'
-      assign products_heading = 'Formulas for this concern'
-      assign products_text = 'Barrier first. Clarity second.'
-      assign product_handles = 'calming-moisturiser-acne-prone-skin,refreshing-cleanser-acne-prone-skin,5-niacinamide-serum-acne-prone-skin,protecting-sunscreen-acne-prone-skin'
-      assign shop_cta_label = 'Shop the moisturiser'
+      assign products_heading = 'Shop this concern'
+      assign products_text = 'Start with barrier repair — then rebuild the rest of the routine.'
+      assign product_handles = 'calming-moisturiser-acne-prone-skin,refreshing-cleanser-acne-prone-skin,5-niacinamide-serum-acne-prone-skin,protecting-sunscreen-acne-prone-skin,project-skin-complete-4-step-skincare-routine-kit'
+      assign shop_cta_label = 'Shop barrier products'
       assign shop_cta_handle = 'calming-moisturiser-acne-prone-skin'
+      assign mech_1_handle = 'refreshing-cleanser-acne-prone-skin'
+      assign mech_2_handle = 'calming-moisturiser-acne-prone-skin'
+      assign mech_3_handle = '5-niacinamide-serum-acne-prone-skin'
+      assign mech_4_handle = 'protecting-sunscreen-acne-prone-skin'
       assign causes_blob = 'Over-treatment|Too many acids, retinoids, or “clarifying” steps without repair.###Harsh cleanse|Stripping surfactants and hard water raise pH and strip lipids.###Climate swings|Monsoon humidity to dry winters stress the same barrier in one year.###Acne routines gone wrong|Treating oil by abandoning the lipid layer creates a longer problem.'
       assign actives_blob = 'ceramide-complex|Ceramide Complex|Barrier lipid system|Replenishes the lipid matrix acne-prone skin often compromises|/pages/ingredients#ingredient-ceramide-complex###phospholipids|Phospholipids + Sphingolipids|Lipid matrix support|Repair support during cleanse and moisturise|/pages/ingredients#ingredient-phospholipids###saccharide-isomerate|Saccharide Isomerate|Next-gen humectant|Helps skin hold water so treatment stays comfortable|/pages/ingredients#ingredient-saccharide-isomerate###c15-19-alkane|C15-19 Alkane|Plant-derived emollient|Cushion without grease — sits under SPF without pilling|/pages/ingredients#ingredient-c15-19-alkane'
 
     when 'spf'
+      assign concern_short_name = 'Daily SPF'
+      assign concern_banner_label = 'Daily SPF'
+      assign collection_banner_asset = 'ps-concern-spf-hero.jpg'
       assign concern_eyebrow = 'Concern / Daily SPF'
       assign concern_title = 'In India, SPF isn’t seasonal. It’s structural.'
       assign concern_lede = 'High UV, pollution, and pigmentation risk mean photoprotection is routine architecture — not a summer add-on. Texture and wearability matter as much as the filter list.'
@@ -261,21 +278,33 @@
       assign diagnosis_asset = 'ps-concern-spf-diagnosis.jpg'
       assign why_asset = 'ps-concern-spf-why.jpg'
       assign band_asset = 'ps-concern-spf-band.jpg'
-      assign products_heading = 'Formulas for this concern'
-      assign products_text = 'Protection only works if you use it.'
-      assign product_handles = 'protecting-sunscreen-acne-prone-skin,calming-moisturiser-acne-prone-skin,5-niacinamide-serum-acne-prone-skin,project-skin-complete-4-step-skincare-routine-kit'
-      assign shop_cta_label = 'Shop the sunscreen'
+      assign products_heading = 'Shop this concern'
+      assign products_text = 'Wearable SPF first — then the steps that make protection stick.'
+      assign product_handles = 'protecting-sunscreen-acne-prone-skin,calming-moisturiser-acne-prone-skin,5-niacinamide-serum-acne-prone-skin,project-skin-complete-4-step-skincare-routine-kit,refreshing-cleanser-acne-prone-skin'
+      assign shop_cta_label = 'Shop SPF products'
       assign shop_cta_handle = 'protecting-sunscreen-acne-prone-skin'
+      assign mech_1_handle = 'protecting-sunscreen-acne-prone-skin'
+      assign mech_2_handle = 'protecting-sunscreen-acne-prone-skin'
+      assign mech_3_handle = '5-niacinamide-serum-acne-prone-skin'
+      assign mech_4_handle = 'calming-moisturiser-acne-prone-skin'
       assign causes_blob = 'Year-round UV|Nearly 300 high-UV days — cloudy weather still transmits UVA.###Pigmentation loops|UV keeps melanocytes active while you treat the mark.###Acne-prone rejection|Heavy filters get abandoned — zero SPF is worse than imperfect SPF.###Under-SPF gaps|Moisturiser and treat steps that pill or grease make daily use fail.'
       assign actives_blob = 'tinosorb-s|Tinosorb S|Four-filter hybrid|Modern European UVA filter chosen for coverage and stability|/pages/ingredients#ingredient-tinosorb-s###zinc-pca|Zinc PCA|0.5% in sunscreen|Sebum regulation so SPF stays wearable in Indian heat|/pages/ingredients#ingredient-zinc-pca###niacinamide|Niacinamide|Support active|Tone and oil balance that pairs with daily protection|/pages/ingredients#ingredient-niacinamide###ceramide-complex|Ceramide Complex|Barrier lipids|Comfort under SPF so protection does not feel like a trade-off|/pages/ingredients#ingredient-ceramide-complex'
 
     else
       assign concern_key = 'acne'
       assign concern_page_handle = 'acne'
+      assign concern_short_name = 'Acne'
+      assign concern_banner_label = 'Acne care'
+      assign collection_banner_asset = 'project-skin-hero-kit-mobile.png'
+      comment
+        A desktop crop switches this concern's opening from the text hero to a
+        full-width banner. Concerns without one keep the story hero.
+      endcomment
+      assign collection_banner_desktop_asset = 'project-skin-hero-kit-desktop.png'
       assign concern_eyebrow = 'Concern / Acne'
-      assign concern_title = 'Your breakouts aren’t a cleanliness problem.'
-      assign concern_lede = 'Congestion, oil dysregulation, and inflammation sit inside a barrier that is often already stressed — especially in Indian heat and humidity.'
-      assign secondary_label = 'Shop acne range'
+      assign concern_title = 'Shop acne care built for Indian skin.'
+      assign concern_lede = 'Clear congestion, balance oil, repair the barrier, and protect daily — products matched to the mechanism, not another harsh wash.'
+      assign secondary_label = 'How it works'
       assign pin_1 = 'Oil imbalance'
       assign pin_2 = 'Congestion'
       assign pin_3 = 'Inflammation'
@@ -316,22 +345,22 @@
       assign mech_1_title = 'Clear'
       assign mech_1_em = 'Salicylic Acid'
       assign mech_1_text = 'Oil-soluble BHA that works inside the pore — not just on the surface.'
-      assign mech_1_asset = 'product-cleanser-1-card.png'
+      assign mech_1_asset = 'product-cleanser-packshot.png'
       assign mech_2_step = '02 Regulate'
       assign mech_2_title = 'Regulate'
       assign mech_2_em = 'Niacinamide 5%'
       assign mech_2_text = 'Oil balance, pores, and tone in a stabilised encapsulated matrix.'
-      assign mech_2_asset = 'product-serum-1-card.png'
+      assign mech_2_asset = 'product-serum-packshot.png'
       assign mech_3_step = '03 Repair'
       assign mech_3_title = 'Repair'
       assign mech_3_em = 'Ceramide complex'
       assign mech_3_text = 'Rebuild the lipid layer so clarity does not cost comfort.'
-      assign mech_3_asset = 'product-moisturiser-1-card.png'
+      assign mech_3_asset = 'product-moisturiser-packshot.png'
       assign mech_4_step = '04 Protect'
       assign mech_4_title = 'Protect'
       assign mech_4_em = 'Daily photoprotection'
       assign mech_4_text = 'Wearable SPF so marks and barrier stress do not rebound under Indian UV.'
-      assign mech_4_asset = 'product-sunscreen-1-card.png'
+      assign mech_4_asset = 'product-sunscreen-packshot.png'
       assign band_heading = 'Clearer skin. A calmer you.'
       assign band_text = 'It’s not about perfection. It’s about progress.'
       assign band_1 = 'Clearer skin'
@@ -342,11 +371,15 @@
       assign diagnosis_asset = 'ps-acne-diagnosis.jpg'
       assign why_asset = 'ps-acne-why.jpg'
       assign band_asset = 'ps-acne-band.jpg'
-      assign products_heading = 'Formulas for this concern'
-      assign products_text = 'Understand the mechanism. Then choose the step that matches it.'
-      assign product_handles = 'refreshing-cleanser-acne-prone-skin,5-niacinamide-serum-acne-prone-skin,calming-moisturiser-acne-prone-skin,protecting-sunscreen-acne-prone-skin'
-      assign shop_cta_label = 'Shop the cleanser'
-      assign shop_cta_handle = 'refreshing-cleanser-acne-prone-skin'
+      assign products_heading = 'Shop acne care'
+      assign products_text = 'Start with the full routine, or pick the step you need today.'
+      assign product_handles = 'project-skin-complete-4-step-skincare-routine-kit,refreshing-cleanser-acne-prone-skin,5-niacinamide-serum-acne-prone-skin,active-boba-encapsulated-cream-acne-prone-skin,calming-moisturiser-acne-prone-skin,protecting-sunscreen-acne-prone-skin,clear-seal'
+      assign shop_cta_label = 'Shop acne products'
+      assign shop_cta_handle = 'project-skin-complete-4-step-skincare-routine-kit'
+      assign mech_1_handle = 'refreshing-cleanser-acne-prone-skin'
+      assign mech_2_handle = '5-niacinamide-serum-acne-prone-skin'
+      assign mech_3_handle = 'calming-moisturiser-acne-prone-skin'
+      assign mech_4_handle = 'protecting-sunscreen-acne-prone-skin'
       assign causes_blob = 'Pore congestion|Sebum and dead cells block the follicle — oil-soluble pathways matter.###Oil dysregulation|Heat and humidity amplify sebum; stripping cleansers rebound oiliness.###Inflammation|Breakouts leave marks and barrier damage if calm is ignored.###Climate load|Pollution, hard water, and UV stack stress on acne-prone Indian skin.'
       assign actives_blob = 'salicylic-acid|Salicylic Acid|2% in cleanser|Oil-soluble BHA that works inside the pore|/pages/ingredients#ingredient-salicylic-acid###niacinamide|Niacinamide|5% encapsulated|Oil balance, pores, and tone in a stabilised matrix|/pages/ingredients#ingredient-niacinamide###sepicontrol|SEPICONCONTROL™ A5|Dual sebum pathway|Second oil-regulation system most single-active serums skip|/pages/ingredients#ingredient-sepicontrol###ceramide-complex|Ceramide Complex|Barrier lipids|Repair so treatment does not abandon the barrier|/pages/ingredients#ingredient-ceramide-complex'
   endcase
@@ -354,4 +387,13 @@
   assign causes_rows = causes_blob | split: '###'
   assign actives_rows = actives_blob | split: '###'
   assign product_handle_list = product_handles | split: ','
+  if concern_short_name == blank
+    assign concern_short_name = concern_key | capitalize
+  endif
+  if concern_banner_label == blank
+    assign concern_banner_label = concern_short_name
+  endif
+  if collection_banner_asset == blank
+    assign collection_banner_asset = hero_asset
+  endif
 %}

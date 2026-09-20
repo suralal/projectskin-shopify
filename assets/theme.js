@@ -205,7 +205,24 @@
     qa('[data-option-index], [data-option-select]',form).forEach(input=>input.addEventListener('change',updateVariant));
   });
   const sticky=q('[data-sticky-atc]'), productForm=q('[data-main-product-form]');
-  if(sticky&&productForm&&'IntersectionObserver'in window){new IntersectionObserver(([entry])=>sticky.classList.toggle('is-visible',!entry.isIntersecting),{threshold:.1}).observe(productForm)}
+  // Phone: the bar is the primary purchase control, so it is present from load.
+  // Desktop: it appears once the main form scrolls out of view.
+  // body.has-sticky-atc reserves page padding and lifts the WhatsApp bubble.
+  if(sticky&&productForm){
+    const mq=window.matchMedia('(max-width: 899px)');
+    const setState=show=>{sticky.classList.toggle('is-visible',show);document.body.classList.toggle('has-sticky-atc',show)};
+    let observing=false;
+    const apply=()=>{
+      if(mq.matches){setState(true);return}
+      setState(false);
+      if(!observing&&'IntersectionObserver'in window){
+        observing=true;
+        new IntersectionObserver(([entry])=>{if(!mq.matches)setState(!entry.isIntersecting)},{threshold:.1}).observe(productForm);
+      }
+    };
+    apply();
+    mq.addEventListener?.('change',apply);
+  }
 })();
 
 (()=>{

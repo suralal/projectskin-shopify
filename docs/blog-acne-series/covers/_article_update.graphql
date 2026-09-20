@@ -1,0 +1,7 @@
+
+mutation($id: ID!, $article: ArticleUpdateInput!) {
+  articleUpdate(id: $id, article: $article) {
+    article { id handle image { url } }
+    userErrors { field message }
+  }
+}

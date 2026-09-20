@@ -21,7 +21,7 @@
         <p>{{ section.settings.form_text }}</p>
       </div>
 
-      {% form 'contact', id: 'ProjectSkinConsultation' %}
+      {% form 'contact', id: 'ProjectSkinConsultation', data-clarity-mask: 'true' %}
         {% if form.posted_successfully? %}<div class="psr-form__success" tabindex="-1">{{ section.settings.success_message }}</div>{% endif %}
         {% if form.errors %}<div class="psr-form__errors">{{ form.errors | default_errors }}</div>{% endif %}
         <input type="hidden" name="contact[Request type]" value="Dermatologist consultation">

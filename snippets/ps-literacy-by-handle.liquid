@@ -54,9 +54,9 @@
           <h2>Start with a literacy path</h2>
           <div class="ps-ed__grid">
             <a class="ps-ed__card" href="/pages/acne" style="text-decoration:none;color:inherit"><strong>Acne literacy</strong><p>Breakouts are biology meeting climate — not a cleanliness failure.</p></a>
-            <a class="ps-ed__card" href="/pages/barrier" style="text-decoration:none;color:inherit"><strong>Barrier first</strong><p>When cream fails, the lipid layer is usually the real issue.</p></a>
-            <a class="ps-ed__card" href="/pages/daily-spf" style="text-decoration:none;color:inherit"><strong>Daily SPF</strong><p>In India, photoprotection is structural — not a summer accessory.</p></a>
             <a class="ps-ed__card" href="/pages/journal" style="text-decoration:none;color:inherit"><strong>Seasonal modules</strong><p>Monsoon, festive, and winter change the same biology in different ways.</p></a>
+            <a class="ps-ed__card" href="/pages/consultation" style="text-decoration:none;color:inherit"><strong>Consultation</strong><p>Thirty minutes with a dermatologist — climate, history, and a plan you can keep.</p></a>
+            <a class="ps-ed__card" href="/collections/all" style="text-decoration:none;color:inherit"><strong>Shop the range</strong><p>Start with acne care, then build the routine that fits your climate.</p></a>
           </div>
         </div>
       </div>
@@ -99,7 +99,7 @@
           <div class="rte"><p>Share enough context — concern, order number if relevant, and what you need.</p></div>
           <a href="mailto:hello@projectskin.co">hello@projectskin.co</a>
         </div>
-        {% form 'contact', class: 'ps-contact__form' %}
+        {% form 'contact', class: 'ps-contact__form', data-clarity-mask: 'true' %}
           {% if form.posted_successfully? %}<div class="ps-form-message" role="status">Thanks. We'll be in touch soon.</div>{% endif %}
           {% if form.errors %}<div class="ps-form-message ps-form-message--error">{{ form.errors | default_errors }}</div>{% endif %}
           <div class="ps-field-row">

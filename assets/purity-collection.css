@@ -46,7 +46,7 @@ body.page-type-collection {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--font-body-family, "Instrument Sans", sans-serif);
+  font-family: var(--font-body-family);
   font-size: 11.5px;
   font-weight: 600;
   text-transform: uppercase;
@@ -69,7 +69,7 @@ body.page-type-collection {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: var(--font-body-family, "Instrument Sans", sans-serif);
+  font-family: var(--font-body-family);
   font-size: 13px;
   font-weight: 500;
   color: #4b5563;
@@ -85,7 +85,7 @@ body.page-type-collection {
 }
 
 .ps-collection-hero__title {
-  font-family: var(--font-heading-family, Fraunces, serif);
+  font-family: var(--font-heading-family);
   font-size: clamp(34px, 4.4vw, 56px);
   font-weight: 600;
   font-style: italic;
@@ -103,7 +103,7 @@ body.page-type-collection {
 
 .ps-collection-hero__description p {
   margin: 0;
-  font-family: var(--font-body-family, "Instrument Sans", sans-serif);
+  font-family: var(--font-body-family);
   font-size: 15.5px;
   line-height: 1.62;
   color: #4b5563;
@@ -124,7 +124,7 @@ body.page-type-collection {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-family: var(--font-body-family, "Instrument Sans", sans-serif);
+  font-family: var(--font-body-family);
   font-size: 12.5px;
   font-weight: 500;
   color: #1f473e;
@@ -170,7 +170,7 @@ body.page-type-collection {
   border-radius: 999px;
   background: #ffffff;
   border: 1px solid rgba(31, 71, 62, 0.16);
-  font-family: var(--font-body-family, "Instrument Sans", sans-serif);
+  font-family: var(--font-body-family);
   font-size: 13px;
   font-weight: 500;
   color: #374151;
@@ -228,7 +228,7 @@ body.page-type-collection {
 
 .ps-collection-toolbar__count,
 .ps-grid-counter {
-  font-family: var(--font-body-family, "Instrument Sans", sans-serif);
+  font-family: var(--font-body-family);
   font-size: 13.5px;
   font-weight: 600;
   color: #374151;
@@ -243,7 +243,7 @@ body.page-type-collection {
 }
 
 .ps-sort-label {
-  font-family: var(--font-body-family, "Instrument Sans", sans-serif);
+  font-family: var(--font-body-family);
   font-size: 13px;
   color: #6b7280;
   font-weight: 500;
@@ -254,7 +254,7 @@ body.page-type-collection {
   border: 1px solid rgba(31, 71, 62, 0.18) !important;
   border-radius: 999px !important;
   background: #ffffff url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23374151' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat right 12px center !important;
-  font-family: var(--font-body-family, "Instrument Sans", sans-serif) !important;
+  font-family: var(--font-body-family) !important;
   font-size: 13px !important;
   font-weight: 500 !important;
   color: #374151 !important;
@@ -339,7 +339,7 @@ body.page-type-collection {
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   color: #ffffff;
-  font-family: var(--font-body-family, "Instrument Sans", sans-serif);
+  font-family: var(--font-body-family);
   font-size: 10.5px;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -368,7 +368,7 @@ body.page-type-collection {
   -webkit-backdrop-filter: blur(8px);
   color: #1f473e;
   border: 1px solid rgba(31, 71, 62, 0.14);
-  font-family: var(--font-body-family, "Instrument Sans", sans-serif);
+  font-family: var(--font-body-family);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -384,7 +384,7 @@ body.page-type-collection {
 }
 
 .template-collection .ps-product__title {
-  font-family: var(--font-body-family, "Instrument Sans", sans-serif) !important;
+  font-family: var(--font-body-family) !important;
   font-size: 15.5px !important;
   font-weight: 700 !important;
   line-height: 1.3 !important;
@@ -408,7 +408,7 @@ body.page-type-collection {
   align-items: center !important;
   gap: 5px !important;
   margin-bottom: 6px !important;
-  font-family: var(--font-body-family, "Instrument Sans", sans-serif) !important;
+  font-family: var(--font-body-family) !important;
   font-size: 12px !important;
   line-height: 1 !important;
 }
@@ -430,7 +430,7 @@ body.page-type-collection {
 }
 
 .template-collection .ps-product__concern {
-  font-family: var(--font-body-family, "Instrument Sans", sans-serif) !important;
+  font-family: var(--font-body-family) !important;
   font-size: 12.5px !important;
   line-height: 1.45 !important;
   color: #525c55 !important;
@@ -449,13 +449,19 @@ body.page-type-collection {
 
 .template-collection .ps-product__price-row {
   display: flex !important;
+  flex-wrap: wrap !important;
   align-items: center !important;
   justify-content: space-between !important;
   gap: 8px !important;
 }
 
+.template-collection .ps-product__price > *,
+.template-collection .ps-product__size-badge {
+  white-space: nowrap !important;
+}
+
 .template-collection .ps-product__price {
-  font-family: var(--font-body-family, "Instrument Sans", sans-serif) !important;
+  font-family: var(--font-body-family) !important;
   font-size: 16px !important;
   font-weight: 700 !important;
   color: #111827 !important;
@@ -473,7 +479,7 @@ body.page-type-collection {
 
 .template-collection .ps-product__size-badge {
   display: inline-block !important;
-  font-family: var(--font-body-family, "Instrument Sans", sans-serif) !important;
+  font-family: var(--font-body-family) !important;
   font-size: 11px !important;
   font-weight: 600 !important;
   color: #4b5563 !important;
@@ -488,7 +494,7 @@ body.page-type-collection {
   border-radius: 8px !important;
   background: #111827 !important;
   color: #ffffff !important;
-  font-family: var(--font-body-family, "Instrument Sans", sans-serif) !important;
+  font-family: var(--font-body-family) !important;
   font-size: 12.5px !important;
   font-weight: 600 !important;
   letter-spacing: 0.05em !important;
@@ -555,7 +561,7 @@ body.page-type-collection {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: var(--font-body-family, "Instrument Sans", sans-serif);
+  font-family: var(--font-body-family);
   font-size: 11px;
   font-weight: 600;
   text-transform: uppercase;
@@ -572,7 +578,7 @@ body.page-type-collection {
 }
 
 .ps-concierge-card__heading {
-  font-family: var(--font-heading-family, Fraunces, serif) !important;
+  font-family: var(--font-heading-family) !important;
   font-size: 25px !important;
   font-weight: 600 !important;
   font-style: italic !important;
@@ -583,7 +589,7 @@ body.page-type-collection {
 }
 
 .ps-concierge-card__body {
-  font-family: var(--font-body-family, "Instrument Sans", sans-serif) !important;
+  font-family: var(--font-body-family) !important;
   font-size: 13.5px !important;
   line-height: 1.6 !important;
   color: #d1fae5 !important;
@@ -607,7 +613,7 @@ body.page-type-collection {
   border-radius: 8px;
   background: #ffffff;
   color: #1f473e !important;
-  font-family: var(--font-body-family, "Instrument Sans", sans-serif);
+  font-family: var(--font-body-family);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.03em;
@@ -627,7 +633,7 @@ body.page-type-collection {
   align-items: center;
   justify-content: center;
   gap: 7px;
-  font-family: var(--font-body-family, "Instrument Sans", sans-serif);
+  font-family: var(--font-body-family);
   font-size: 12.5px;
   color: #a7f3d0 !important;
   text-decoration: underline;
@@ -652,14 +658,14 @@ body.page-type-collection {
 }
 
 .ps-grid-empty-state h3 {
-  font-family: var(--font-heading-family, Fraunces, serif);
+  font-family: var(--font-heading-family);
   font-size: 24px;
   color: #171713;
   margin: 0 0 8px;
 }
 
 .ps-grid-empty-state p {
-  font-family: var(--font-body-family, "Instrument Sans", sans-serif);
+  font-family: var(--font-body-family);
   font-size: 14px;
   color: #64748b;
   margin: 0;
@@ -733,7 +739,7 @@ body.page-type-collection {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--font-body-family, "Instrument Sans", sans-serif);
+  font-family: var(--font-body-family);
   font-size: 11.5px;
   font-weight: 600;
   text-transform: uppercase;
@@ -754,7 +760,7 @@ body.page-type-collection {
 }
 
 .ps-regimen-matrix__title {
-  font-family: var(--font-heading-family, Fraunces, serif);
+  font-family: var(--font-heading-family);
   font-size: clamp(28px, 3.4vw, 44px);
   font-weight: 600;
   font-style: italic;
@@ -766,7 +772,7 @@ body.page-type-collection {
 
 .ps-regimen-matrix__desc p {
   margin: 0;
-  font-family: var(--font-body-family, "Instrument Sans", sans-serif);
+  font-family: var(--font-body-family);
   font-size: 15.5px;
   line-height: 1.62;
   color: #4b5563;
@@ -811,7 +817,7 @@ body.page-type-collection {
   border-radius: 6px;
   background: #111827;
   color: #ffffff;
-  font-family: var(--font-body-family, "Instrument Sans", sans-serif);
+  font-family: var(--font-body-family);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -822,7 +828,7 @@ body.page-type-collection {
 }
 
 .ps-regimen-card__frequency {
-  font-family: var(--font-body-family, "Instrument Sans", sans-serif);
+  font-family: var(--font-body-family);
   font-size: 11.5px;
   font-weight: 600;
   color: #1f473e;
@@ -832,7 +838,7 @@ body.page-type-collection {
 }
 
 .ps-regimen-card__product-name {
-  font-family: var(--font-heading-family, Fraunces, serif);
+  font-family: var(--font-heading-family);
   font-size: 20px;
   font-weight: 600;
   color: #171713;
@@ -841,7 +847,7 @@ body.page-type-collection {
 }
 
 .ps-regimen-card__product-sub {
-  font-family: var(--font-body-family, "Instrument Sans", sans-serif);
+  font-family: var(--font-body-family);
   font-size: 12.5px;
   color: #6b7280;
   margin: 0 0 14px;
@@ -856,7 +862,7 @@ body.page-type-collection {
   background: #ffffff;
   border: 1px solid rgba(31, 71, 62, 0.14);
   color: #1f473e;
-  font-family: var(--font-body-family, "Instrument Sans", sans-serif);
+  font-family: var(--font-body-family);
   font-size: 11.5px;
   font-weight: 600;
   margin-bottom: 14px;
@@ -868,7 +874,7 @@ body.page-type-collection {
 }
 
 .ps-regimen-card__action {
-  font-family: var(--font-body-family, "Instrument Sans", sans-serif);
+  font-family: var(--font-body-family);
   font-size: 13px;
   line-height: 1.55;
   color: #4b5563;
@@ -886,7 +892,7 @@ body.page-type-collection {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-family: var(--font-body-family, "Instrument Sans", sans-serif);
+  font-family: var(--font-body-family);
   font-size: 12.5px;
   font-weight: 600;
   color: #1f473e;
@@ -919,7 +925,7 @@ body.page-type-collection {
 
 .ps-regimen-bundle-banner__badge {
   display: inline-block;
-  font-family: var(--font-body-family, "Instrument Sans", sans-serif);
+  font-family: var(--font-body-family);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -929,7 +935,7 @@ body.page-type-collection {
 }
 
 .ps-regimen-bundle-banner__title {
-  font-family: var(--font-heading-family, Fraunces, serif);
+  font-family: var(--font-heading-family);
   font-size: 24px;
   font-weight: 600;
   font-style: italic;
@@ -938,7 +944,7 @@ body.page-type-collection {
 }
 
 .ps-regimen-bundle-banner__text {
-  font-family: var(--font-body-family, "Instrument Sans", sans-serif);
+  font-family: var(--font-body-family);
   font-size: 14px;
   line-height: 1.55;
   color: #4b5563;
@@ -958,7 +964,7 @@ body.page-type-collection {
 }
 
 .ps-regimen-bundle-banner__price {
-  font-family: var(--font-body-family, "Instrument Sans", sans-serif);
+  font-family: var(--font-body-family);
   font-size: 24px;
   font-weight: 700;
   color: #111827;
@@ -971,7 +977,7 @@ body.page-type-collection {
 }
 
 .ps-regimen-bundle-banner__save {
-  font-family: var(--font-body-family, "Instrument Sans", sans-serif);
+  font-family: var(--font-body-family);
   font-size: 11.5px;
   font-weight: 700;
   color: #047857;
@@ -989,7 +995,7 @@ body.page-type-collection {
   border-radius: 8px;
   background: #1f473e;
   color: #ffffff !important;
-  font-family: var(--font-body-family, "Instrument Sans", sans-serif);
+  font-family: var(--font-body-family);
   font-size: 13.5px;
   font-weight: 600;
   letter-spacing: 0.03em;
@@ -1031,7 +1037,7 @@ body.page-type-collection {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--font-body-family, "Instrument Sans", sans-serif);
+  font-family: var(--font-body-family);
   font-size: 11.5px;
   font-weight: 600;
   text-transform: uppercase;
@@ -1052,7 +1058,7 @@ body.page-type-collection {
 }
 
 .ps-collection-faq__heading {
-  font-family: var(--font-heading-family, Fraunces, serif);
+  font-family: var(--font-heading-family);
   font-size: clamp(28px, 3vw, 38px);
   font-weight: 600;
   font-style: italic;
@@ -1064,7 +1070,7 @@ body.page-type-collection {
 
 .ps-collection-faq__copy p {
   margin: 0;
-  font-family: var(--font-body-family, "Instrument Sans", sans-serif);
+  font-family: var(--font-body-family);
   font-size: 15px;
   line-height: 1.6;
   color: #4b5563;
@@ -1081,14 +1087,14 @@ body.page-type-collection {
 
 .ps-collection-faq__support-card strong {
   display: block;
-  font-family: var(--font-body-family, "Instrument Sans", sans-serif);
+  font-family: var(--font-body-family);
   font-size: 14.5px;
   color: #171713;
   margin-bottom: 4px;
 }
 
 .ps-collection-faq__support-card p {
-  font-family: var(--font-body-family, "Instrument Sans", sans-serif);
+  font-family: var(--font-body-family);
   font-size: 13px;
   line-height: 1.5;
   color: #6b7280;
@@ -1099,7 +1105,7 @@ body.page-type-collection {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: var(--font-body-family, "Instrument Sans", sans-serif);
+  font-family: var(--font-body-family);
   font-size: 13px;
   font-weight: 600;
   color: #1f473e;
@@ -1137,7 +1143,7 @@ body.page-type-collection {
   align-items: center;
   justify-content: space-between;
   padding: 22px 24px;
-  font-family: var(--font-body-family, "Instrument Sans", sans-serif);
+  font-family: var(--font-body-family);
   font-size: 16px;
   font-weight: 600;
   color: #171713;
@@ -1197,7 +1203,7 @@ body.page-type-collection {
 
 .ps-collection-faq-item__answer {
   padding: 0 24px 22px;
-  font-family: var(--font-body-family, "Instrument Sans", sans-serif);
+  font-family: var(--font-body-family);
   font-size: 14.5px;
   line-height: 1.65;
   color: #4b5563;
@@ -1255,3 +1261,44 @@ body.page-type-collection {
   }
 }
 
+
+/* ===========================================================================
+   Collection hero, phone widths.
+
+   Measured at 402x686 the hero ran 576px, so the first product card sat at
+   771px — the entire opening screen was brand copy before a single product.
+   The descriptive paragraph (100px) restates what the trust chips already say
+   in a third of the space, so it goes; the rest is tightened spacing. The
+   kicker, title and trust row stay, which is the same furniture the benchmark
+   collection page carries above its grid.
+   =========================================================================== */
+@media (max-width: 749px) {
+  .ps-collection-hero { padding: 20px 0 14px !important; }
+  .ps-collection-hero__description { display: none; }
+  .ps-collection-hero__meta { gap: 6px; }
+  .ps-collection-hero__title { margin: 6px 0 8px; }
+  .ps-collection-hero__trust { gap: 6px 10px; margin-top: 8px; }
+  .ps-collection-hero__trust-item { font-size: 11px; }
+}
+
+/* ---------------------------------------------------------------------------
+   Collection card rating: two defects fixed together.
+
+   1. purity-home.css positions .ps-product__rating as an absolute pill over
+      the media, for the homepage card. The collection override re-renders it
+      as an inline row but never reset `position`, so it stayed absolute and
+      laid out at x=-25 — outside the card's left edge, 208px wide in a ~185px
+      card.
+   2. The theme prints its own score and count, and also ships a Judge.me badge
+      with inline display:none. Judge.me's script overrides that, so the review
+      count appeared twice in the same row.
+   --------------------------------------------------------------------------- */
+.template-collection .ps-product__rating {
+  position: static !important;
+  top: auto !important;
+  z-index: auto !important;
+  border-radius: 0 !important;
+  flex-wrap: wrap !important;
+  max-width: 100% !important;
+}
+.template-collection .ps-product__judgeme-badge { display: none !important; }

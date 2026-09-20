@@ -55,6 +55,11 @@
                   assign fallback_mobile_asset = 'project-skin-hero-kit-mobile.png'
                   assign fallback_width = 3200
                   assign fallback_height = 851
+                when 'banner_ganesh'
+                  assign fallback_asset = 'project-skin-hero-ganesh-desktop.png'
+                  assign fallback_mobile_asset = 'project-skin-hero-ganesh-mobile.png'
+                  assign fallback_width = 3200
+                  assign fallback_height = 892
                 when 'scan_track_adapt'
                   assign fallback_asset = 'project-skin-banner-3.jpg'
                 else
@@ -88,6 +93,8 @@
                   when 'banner_6'
                     assign hero_palette = 'active-boba'
                   when 'banner_kit'
+                    assign hero_palette = 'neutral'
+                  when 'banner_ganesh'
                     assign hero_palette = 'neutral'
                   when 'scan_track_adapt'
                     assign hero_palette = 'scan'
@@ -126,6 +133,8 @@
                     assign hero_product = all_products['active-boba-encapsulated-cream-acne-prone-skin']
                   when 'banner_kit'
                     assign hero_product = all_products['project-skin-complete-4-step-skincare-routine-kit']
+                  when 'banner_ganesh'
+                    assign cta_url = '/discount/MODAK15'
                   when 'scan_track_adapt'
                     assign cta_url = '/pages/the-science'
                   else
@@ -160,7 +169,7 @@
               aria-hidden="{% unless forloop.first %}true{% else %}false{% endunless %}"
               {{ block.shopify_attributes }}
             >
-              <a class="ps-promo-banner__media" href="{{ cta_url }}" tabindex="-1" aria-hidden="true">
+              <a class="ps-promo-banner__media" href="{{ cta_url }}"{% if has_copy %} tabindex="-1" aria-hidden="true"{% endif %}>
                 {% if has_responsive_fallback %}
                   {%- comment -%}
                     Source packshots are 3200px wide (desktop) and 1080px (mobile)
@@ -173,15 +182,14 @@
                   <picture>
                     <source
                       media="(max-width: 989px)"
-                      srcset="{{ hero_mobile }}&width=640 640w, {{ hero_mobile }}&width=828 828w, {{ hero_mobile }}&width=1080 1080w"
-                      sizes="100vw"
+                      srcset="{{ hero_mobile }}"
                     >
                     <img
                       src="{{ hero_desktop }}&width=1600"
                       srcset="{{ hero_desktop }}&width=1280 1280w, {{ hero_desktop }}&width=1600 1600w, {{ hero_desktop }}&width=1920 1920w, {{ hero_desktop }}&width=2400 2400w"
                       sizes="(min-width: 1280px) 1180px, calc(100vw - 48px)"
-                      width="{{ fallback_width }}"
-                      height="{{ fallback_height }}"
+                      width="1620"
+                      height="1215"
                       loading="{{ image_loading }}"
                       decoding="{% if image_priority == 'high' %}sync{% else %}async{% endif %}"
                       {% if image_priority != 'auto' %}fetchpriority="{{ image_priority }}"{% endif %}
@@ -215,7 +223,13 @@
                 </div>
               {% else %}
                 {% if forloop.first %}<h1 class="visually-hidden">{{ image_alt }}</h1>{% endif %}
-                <a class="ps-promo-banner__cta ps-promo-banner__cta--float" href="{{ cta_url }}">{{ cta_label }}</a>
+                {%- comment -%}
+                  The floating price pill used to sit here. On every slide it
+                  landed on the product itself, and it duplicated a SHOP NOW
+                  already baked into the artwork. The whole media area is the
+                  link instead, so the banner stays tappable and reachable by
+                  keyboard without covering the image.
+                {%- endcomment -%}
               {% endif %}
             </article>
           {% endfor %}
@@ -271,6 +285,7 @@
           { "value": "banner_5", "label": "5 · Clean Seal (legacy)" },
           { "value": "banner_6", "label": "6 · Active Boba / Skinphy (desktop + mobile)" },
           { "value": "banner_kit", "label": "7 · Complete kit (desktop + mobile)" },
+          { "value": "banner_ganesh", "label": "8 · Ganesh Chaturthi · MODAK15 (desktop + mobile)" },
           { "value": "scan_track_adapt", "label": "Scan · Track · Adapt" }
         ] },
         { "type": "product", "id": "product", "label": "Shop product" },

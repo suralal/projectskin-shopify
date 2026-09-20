@@ -205,7 +205,7 @@
       <div class="rte"><p>Share enough context — concern, order number if relevant, and what you need. Our team will reply as soon as possible.</p></div>
       <a href="mailto:hello@projectskin.co">hello@projectskin.co</a>
     </div>
-    {% form 'contact', class: 'ps-contact__form' %}
+    {% form 'contact', class: 'ps-contact__form', data-clarity-mask: 'true' %}
       {% if form.posted_successfully? %}<div class="ps-form-message" role="status">Thanks. We'll be in touch soon.</div>{% endif %}
       {% if form.errors %}<div class="ps-form-message ps-form-message--error">{{ form.errors | default_errors }}</div>{% endif %}
       <div class="ps-field-row">

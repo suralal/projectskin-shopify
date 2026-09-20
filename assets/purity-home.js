@@ -76,30 +76,10 @@
     }
 
     syncPromoBoardHeight() {
+      // Keep a stable board height across slides (prevents layout jump).
+      // Aspect ratio is locked in CSS; clear any leftover inline height.
       const board = this.querySelector('.ps-promo-banner__board');
-      if (!board) return;
-      if (window.innerWidth <= 989) {
-        board.style.height = '';
-        return;
-      }
-
-      const active = this.slides[this.index] || this.slides[0];
-      const img = active?.querySelector('.ps-promo-banner__media img');
-      if (!img) return;
-
-      const applyNatural = () => {
-        if (!img.naturalWidth || !img.naturalHeight) return;
-        const width = board.clientWidth || img.clientWidth;
-        if (!width) return;
-        const height = Math.round(width * (img.naturalHeight / img.naturalWidth));
-        board.style.height = `${height}px`;
-      };
-
-      if (img.complete && img.naturalWidth) {
-        applyNatural();
-      } else {
-        img.addEventListener('load', applyNatural, { once: true });
-      }
+      if (board) board.style.height = '';
     }
 
     play() {

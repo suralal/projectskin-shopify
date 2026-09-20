@@ -180,7 +180,7 @@
   .ps-site-footer {
     background-color: #1A1A1A !important;
     color: #FFFFFF !important;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+    font-family: var(--font-system-family) !important;
     width: 100% !important;
     margin-top: 0 !important;
     box-sizing: border-box !important;
@@ -358,11 +358,18 @@
     bottom: 24px;
     right: 24px;
     z-index: 99999;
+    transition: transform 260ms cubic-bezier(.22, 1, .36, 1);
+  }
+
+  /* The PDP sticky Add to Cart shares this corner. The buy button wins, so the
+     bubble lifts clear of it rather than sitting on top. */
+  body.has-sticky-atc .ps-floating-whatsapp {
+    transform: translateY(-78px);
   }
 
   .ps-whatsapp-bubble {
-    width: 56px;
-    height: 56px;
+    width: 46px;
+    height: 46px;
     border-radius: 50%;
     background-color: #25D366;
     display: flex;
@@ -380,8 +387,8 @@
 
   .ps-whatsapp-bubble img {
     display: block;
-    width: 32px;
-    height: 32px;
+    width: 26px;
+    height: 26px;
     object-fit: contain;
   }
 
@@ -406,12 +413,12 @@
       right: 20px;
     }
     .ps-whatsapp-bubble {
-      width: 50px;
-      height: 50px;
+      width: 42px;
+      height: 42px;
     }
     .ps-whatsapp-bubble img {
-      width: 28px;
-      height: 28px;
+      width: 23px;
+      height: 23px;
     }
   }
 </style>

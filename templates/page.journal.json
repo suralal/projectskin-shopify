@@ -85,6 +85,10 @@
         "essays_eyebrow": "Starter essays",
         "essays_heading": "Literacy threads to keep open",
         "essays_text": "Short paths into concerns and actives — the same voice as the playbook.",
+        "show_series": true,
+        "series_eyebrow": "New series",
+        "series_heading": "Acne literacy, explained",
+        "series_text": "Ten research-minded guides on sebum, actives, myths, and marks — written for Indian skin.",
         "show_blog": true,
         "blog_handle": "news"
       }

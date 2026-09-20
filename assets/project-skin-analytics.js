@@ -15,14 +15,24 @@
   var mode = config.mode || 'shopify';
   var page = config.page || {};
   var currency = page.currency || 'USD';
+  var clarityEnabled = !(config.clarity && config.clarity.enabled === false);
   configNode.dataset.analyticsMode = mode;
   configNode.dataset.analyticsStatus = 'initializing';
   var ready = mode === 'shopify';
   var initialized = false;
   var initialEventsSent = false;
+  var clarityTagsSent = false;
+  var privacyResolved = false;
+  var analyticsAllowed = true;
   var lastCheckoutAt = 0;
   var cartState = normalizeCart(page.cart || {});
   var nativeFetch = typeof window.fetch === 'function' ? window.fetch.bind(window) : null;
+  var UPGRADE_EVENTS = {
+    add_to_cart: 'add_to_cart',
+    begin_checkout: 'begin_checkout',
+    generate_lead: 'generate_lead',
+    purchase: 'purchase'
+  };
 
   function debug(label, payload) {
     if (config.debug) console.info('[Project Skin analytics] ' + label, payload || '');
@@ -53,9 +63,12 @@
           body: JSON.stringify({ attributes: captured })
         }).catch(function () {});
       }
-    } catch (e) {}
+      return captured;
+    } catch (e) {
+      return {};
+    }
   }
-  captureUtms();
+  var utmState = captureUtms();
 
   function validGa4Id(value) {
     return /^G-[A-Z0-9]+$/i.test(value || '');
@@ -119,6 +132,155 @@
     };
   }
 
+  function cartValueBucket(value) {
+    var amount = number(value);
+    if (amount <= 0) return 'empty';
+    if (amount < 999) return 'under_999';
+    if (amount < 1999) return '999_1999';
+    if (amount < 3999) return '1999_3999';
+    return '4000_plus';
+  }
+
+  function sanitizeTag(value) {
+    if (value == null || value === '') return null;
+    return String(value).trim().slice(0, 120);
+  }
+
+  function clarityReady() {
+    return clarityEnabled && typeof window.clarity === 'function';
+  }
+
+  function clarityCall() {
+    if (!clarityReady()) return false;
+    try {
+      window.clarity.apply(window, arguments);
+      return true;
+    } catch (error) {
+      debug('Clarity call failed', error);
+      return false;
+    }
+  }
+
+  function claritySet(key, value) {
+    var safeKey = sanitizeTag(key);
+    var safeValue = sanitizeTag(value);
+    if (!safeKey || !safeValue) return;
+    clarityCall('set', safeKey, safeValue);
+  }
+
+  function clarityEvent(name) {
+    var safeName = sanitizeTag(name);
+    if (!safeName) return;
+    clarityCall('event', safeName);
+  }
+
+  function clarityUpgrade(reason) {
+    var safeReason = sanitizeTag(reason) || 'conversion';
+    clarityCall('upgrade', safeReason);
+  }
+
+  function clarityConsent(analyticsAllowed, marketingAllowed) {
+    clarityCall('consentv2', {
+      ad_Storage: marketingAllowed ? 'granted' : 'denied',
+      analytics_Storage: analyticsAllowed ? 'granted' : 'denied'
+    });
+  }
+
+  function applyClarityPageTags() {
+    if (!clarityReady() || clarityTagsSent) return;
+    clarityTagsSent = true;
+
+    claritySet('page_type', page.type || 'unknown');
+    claritySet('template', page.template || page.type || 'unknown');
+    if (page.templateSuffix) claritySet('template_suffix', page.templateSuffix);
+    if (page.path) claritySet('page_path', page.path);
+    claritySet('customer_state', page.customerLoggedIn ? 'logged_in' : 'guest');
+    claritySet('currency', currency);
+    claritySet('cart_value_bucket', cartValueBucket(cartState.value));
+    claritySet('cart_item_count', String(cartState.items.length));
+
+    if (page.productHandle) claritySet('product_handle', page.productHandle);
+    if (page.product && page.product.item_category) claritySet('product_type', page.product.item_category);
+    if (page.product && page.product.item_name) claritySet('product_name', page.product.item_name);
+    if (page.collectionHandle) claritySet('collection_handle', page.collectionHandle);
+    if (page.collectionTitle) claritySet('collection_title', page.collectionTitle);
+    if (page.articleHandle) claritySet('article_handle', page.articleHandle);
+    if (page.blogHandle) claritySet('blog_handle', page.blogHandle);
+    if (page.searchTerm) claritySet('search_term', page.searchTerm);
+
+    Object.keys(utmState || {}).forEach(function (key) {
+      if (utmState[key]) claritySet(key, utmState[key]);
+    });
+
+    debug('Clarity page tags applied', {
+      page_type: page.type,
+      product_handle: page.productHandle,
+      cart_value_bucket: cartValueBucket(cartState.value)
+    });
+  }
+
+  function mirrorClarity(name, parameters, options) {
+    if (!clarityEnabled) return;
+    var opts = options || {};
+    if (!clarityReady()) {
+      whenClarityReady(function () {
+        applyClarityPageTags();
+        mirrorClarity(name, parameters, opts);
+      });
+      return;
+    }
+
+    applyClarityPageTags();
+    clarityEvent(name);
+
+    if (parameters && parameters.item_list_name) {
+      claritySet('item_list_name', parameters.item_list_name);
+    }
+    if (parameters && parameters.search_term) {
+      claritySet('search_term', parameters.search_term);
+    }
+    if (parameters && parameters.lead_source) {
+      claritySet('lead_source', parameters.lead_source);
+    }
+    if (name === 'add_to_cart' || name === 'begin_checkout' || name === 'view_cart') {
+      claritySet('cart_value_bucket', cartValueBucket((parameters && parameters.value) != null ? parameters.value : cartState.value));
+    }
+    if (UPGRADE_EVENTS[name]) {
+      clarityUpgrade(UPGRADE_EVENTS[name]);
+    }
+  }
+
+  function whenClarityReady(callback) {
+    if (clarityReady()) {
+      callback();
+      return;
+    }
+    var tries = 0;
+    var timer = window.setInterval(function () {
+      tries += 1;
+      if (clarityReady()) {
+        window.clearInterval(timer);
+        callback();
+      } else if (tries >= 40) {
+        window.clearInterval(timer);
+        debug('Clarity script not available after waiting.');
+      }
+    }, 250);
+  }
+
+  function maskSensitiveForms() {
+    var forms = document.querySelectorAll('form');
+    Array.prototype.forEach.call(forms, function (form) {
+      if (form.getAttribute('data-clarity-mask') === 'true') return;
+      var sensitive = form.querySelector(
+        '[name="contact[email]"], [name="contact[name]"], [name="contact[phone]"], [name="customer[email]"], [name="customer[password]"], [type="password"], #psComingSoonEmail'
+      );
+      if (sensitive || form.id === 'psComingSoonForm' || form.id === 'ProjectSkinConsultation' || form.id === 'ProjectSkinConsultationPack') {
+        form.setAttribute('data-clarity-mask', 'true');
+      }
+    });
+  }
+
   function publishShopifyCustomEvent(name, parameters) {
     if (!window.Shopify || !Shopify.analytics || typeof Shopify.analytics.publish !== 'function') return;
     try {
@@ -130,6 +292,8 @@
 
   function send(name, parameters, options) {
     var opts = options || {};
+    mirrorClarity(name, parameters, opts);
+
     if (mode === 'shopify') {
       if (!opts.standard) publishShopifyCustomEvent(name, parameters);
       debug((opts.standard ? 'Shopify standard event: ' : 'Shopify custom event: ') + name, parameters);
@@ -159,6 +323,10 @@
       ad_storage: marketingAllowed ? 'granted' : 'denied',
       ad_user_data: marketingAllowed ? 'granted' : 'denied',
       ad_personalization: marketingAllowed ? 'granted' : 'denied'
+    });
+    whenClarityReady(function () {
+      clarityConsent(analyticsAllowed, marketingAllowed);
+      if (analyticsAllowed) applyClarityPageTags();
     });
   }
 
@@ -208,9 +376,13 @@
   function applyCustomerPrivacy() {
     var values = consentValues();
     if (!values) return;
+    privacyResolved = true;
+    analyticsAllowed = Boolean(values.analytics);
     updateConsent(values.analytics, values.marketing);
-    ready = values.analytics && initialized;
-    if (values.analytics) initializeProvider();
+    if (mode !== 'shopify') {
+      ready = values.analytics && initialized;
+      if (values.analytics) initializeProvider();
+    }
     debug('Consent updated', values);
   }
 
@@ -220,12 +392,15 @@
       Shopify.loadFeatures([{ name: 'consent-tracking-api', version: '0.1' }], function (error) {
         if (error) {
           debug('Customer Privacy API could not be loaded.', error);
+          // Still tag Clarity sessions when privacy API is unavailable.
+          whenClarityReady(applyClarityPageTags);
           return;
         }
         applyCustomerPrivacy();
       });
     } else {
       debug('Customer Privacy API is unavailable; external analytics remains disabled.');
+      whenClarityReady(applyClarityPageTags);
     }
   }
 
@@ -255,7 +430,7 @@
   }
 
   function sendInitialEvents() {
-    if (initialEventsSent || !ready) return;
+    if (initialEventsSent || (mode !== 'shopify' && !ready)) return;
     initialEventsSent = true;
 
     send('page_view', {
@@ -373,12 +548,46 @@
       send('routine_step_selected', { step_name: (routineTrigger.textContent || '').trim() }, { standard: false });
     }
 
+    var filterPill = event.target.closest('[data-filter-step], .ps-collection-filter-pill');
+    if (filterPill) {
+      send('collection_filter_click', {
+        filter_value: filterPill.getAttribute('data-filter-step') || (filterPill.textContent || '').trim()
+      }, { standard: false });
+    }
+
+    var skinSmart = event.target.closest('a[href*="/pages/skin-profile"], [data-skin-smart-cta], [data-ps-skin-scan]');
+    if (skinSmart) {
+      send('skin_analysis_click', { page_path: window.location.pathname }, { standard: false });
+      clarityUpgrade('skin_analysis');
+    }
+
+    var whatsapp = event.target.closest('a[href*="api.whatsapp.com"], a[href*="wa.me"], .wa-widget, [class*="whatsapp"]');
+    if (whatsapp) {
+      send('whatsapp_click', { page_path: window.location.pathname }, { standard: false });
+    }
+
+    var comingSoon = event.target.closest('[data-coming-soon], [data-cs-open], .ps-cs-modal__submit');
+    if (comingSoon) {
+      send('coming_soon_intent', {
+        label: (comingSoon.textContent || '').trim().slice(0, 80)
+      }, { standard: false });
+    }
+
     var buyNow = event.target.closest('[data-pdp-buy-now], #flo-buy-now-button, [name="flo-buy-now-button"]');
     if (buyNow && Date.now() - lastCheckoutAt > 1500) {
       lastCheckoutAt = Date.now();
       var buyItems = page.product ? [page.product] : cartState.items;
       var buyValue = page.product ? Number(page.product.price) : cartState.value;
       send('begin_checkout', ecommercePayload(buyItems, buyValue), { standard: true });
+    }
+
+    var atcButton = event.target.closest(
+      'form[action*="/cart/add"] button[type="submit"], form[action*="/cart/add"] input[type="submit"], [data-add-to-cart], .ps-product__atc-form button, .pdp-sticky-atc button[type="submit"], button.pdp-atc, [name="add"]'
+    );
+    if (atcButton && !buyNow) {
+      // Seed Clarity API detection even before /cart/add.js resolves.
+      clarityEvent('add_to_cart');
+      clarityUpgrade('add_to_cart');
     }
 
     var checkout = event.target.closest('[name="checkout"], [data-shopflo-checkout], a[href*="/checkout"]');
@@ -412,20 +621,31 @@
     if (action.indexOf('/contact') !== -1 && form.querySelector('[name="contact[email]"]')) {
       send('generate_lead', { lead_source: 'storefront_form', form_name: form.id || 'contact' }, { standard: false });
     }
+
+    if (form.id === 'psComingSoonForm') {
+      send('generate_lead', { lead_source: 'coming_soon', form_name: 'coming_soon' }, { standard: false });
+    }
   });
 
   window.ProjectSkinAnalytics = {
     track: function (name, parameters) { send(name, parameters, { standard: false }); },
     status: function () {
-      return { mode: mode, ready: ready, initialized: initialized, debug: Boolean(config.debug) };
+      return {
+        mode: mode,
+        ready: ready,
+        initialized: initialized,
+        debug: Boolean(config.debug),
+        clarity: clarityReady()
+      };
     }
   };
 
   configNode.dataset.analyticsStatus = 'active';
+  maskSensitiveForms();
+  initializePrivacy();
+  whenClarityReady(applyClarityPageTags);
 
   if (mode === 'shopify') {
     sendInitialEvents();
-  } else {
-    initializePrivacy();
   }
 })();

@@ -2,35 +2,43 @@
   assign use_product_media = section.settings.use_product_media
   assign media_count = 4
   assign extra_count = 0
-  assign curated_only = false
-  case product.handle
-    when '5-niacinamide-serum-acne-prone-skin'
-      assign extra_count = 9
-      assign curated_only = true
-    when 'calming-moisturiser-acne-prone-skin'
-      assign extra_count = 7
-      assign curated_only = true
-    when 'refreshing-cleanser-acne-prone-skin'
-      assign extra_count = 10
-      assign curated_only = true
-    when 'protecting-sunscreen-acne-prone-skin'
-      assign extra_count = 8
-      assign curated_only = true
-    when 'clear-seal'
-      assign extra_count = 7
-      assign curated_only = true
-    when 'active-boba-encapsulated-cream-acne-prone-skin'
-      assign extra_count = 10
-      assign curated_only = true
-    when 'project-skin-complete-4-step-skincare-routine-kit'
-      assign extra_count = 5
-      assign curated_only = true
-  endcase
-  if curated_only and extra_count > 0
+  assign curated_fallback = false
+
+  comment
+    Curated theme-asset galleries are a fallback only.
+    When Shopify Admin has product media, that wins (so admin image updates show on the site).
+  endcomment
+  if use_product_media == false or product.media.size == 0
+    case product.handle
+      when '5-niacinamide-serum-acne-prone-skin'
+        assign extra_count = 9
+        assign curated_fallback = true
+      when 'calming-moisturiser-acne-prone-skin'
+        assign extra_count = 7
+        assign curated_fallback = true
+      when 'refreshing-cleanser-acne-prone-skin'
+        assign extra_count = 10
+        assign curated_fallback = true
+      when 'protecting-sunscreen-acne-prone-skin'
+        assign extra_count = 8
+        assign curated_fallback = true
+      when 'clear-seal'
+        assign extra_count = 7
+        assign curated_fallback = true
+      when 'active-boba-encapsulated-cream-acne-prone-skin'
+        assign extra_count = 10
+        assign curated_fallback = true
+      when 'project-skin-complete-4-step-skincare-routine-kit'
+        assign extra_count = 5
+        assign curated_fallback = true
+    endcase
+  endif
+
+  if use_product_media and product.media.size > 0
+    assign media_count = product.media.size
+  elsif curated_fallback and extra_count > 0
     assign use_product_media = false
     assign media_count = extra_count
-  elsif use_product_media and product.media.size > 0
-    assign media_count = product.media.size | plus: extra_count
   elsif extra_count > 0
     assign media_count = extra_count
   endif
@@ -52,7 +60,6 @@
           {{ media.preview_image | image_url: width: 220 | image_tag: loading: 'lazy', widths: '110,160,220', sizes: '74px', alt: display_title }}
         </button>
       {% endfor %}
-      {% render 'product-extra-media', product: product, mode: 'gallery-thumbs', display_title: display_title, start_index: product.media.size %}
     {% elsif extra_count > 0 %}
       {% render 'product-extra-media', product: product, mode: 'gallery-thumbs', display_title: display_title, start_index: 0 %}
     {% else %}
@@ -98,7 +105,6 @@
             {% if section.settings.enable_zoom and media.media_type == 'image' %}<button class="pdp-gallery__zoom pdp-thumbnail-gallery__zoom" type="button" data-media-zoom aria-label="Zoom image {{ forloop.index }}">{% render 'icon', name: 'zoom' %}</button>{% endif %}
           </div>
         {% endfor %}
-        {% render 'product-extra-media', product: product, mode: 'gallery-slides', display_title: display_title, enable_zoom: section.settings.enable_zoom, start_index: product.media.size %}
       {% elsif extra_count > 0 %}
         {% render 'product-extra-media', product: product, mode: 'gallery-slides', display_title: display_title, enable_zoom: section.settings.enable_zoom, start_index: 0 %}
       {% else %}
@@ -125,4 +131,23 @@
     <button class="pdp-thumbnail-gallery__arrow pdp-thumbnail-gallery__arrow--next" type="button" data-thumbnail-dir="next" aria-label="Next product image">{% render 'icon', name: 'arrow-right' %}</button>
     <span class="pdp-thumbnail-gallery__counter" data-thumbnail-counter aria-live="polite">1/{{ media_count }}</span>
   </div>
+
+  {%- comment -%}
+    Phone-width media indicator. The thumbnail rail costs ~135px of the first
+    screen and duplicates a swipe gesture that already works, so below 900px it
+    is replaced by these dots.
+  {%- endcomment -%}
+  {% if media_count > 1 %}
+    <div class="pdp-thumbnail-gallery__dots" aria-hidden="true">
+      {% for i in (1..media_count) %}
+        <button
+          class="pdp-thumbnail-gallery__dot{% if forloop.first %} is-active{% endif %}"
+          type="button"
+          tabindex="-1"
+          data-thumbnail-dot="{{ forloop.index0 }}"
+          aria-label="View product image {{ forloop.index }}"
+        ></button>
+      {% endfor %}
+    </div>
+  {% endif %}
 </div>

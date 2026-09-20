@@ -249,11 +249,11 @@
               {% else %}
                 {% assign mobile_fallback_products = collections['all'].products %}
                 {% if block.settings.preset == 'project_skin' %}
-                  {% assign mobile_labels = 'Shop all|Acne care|Pigmentation|Daily SPF|Barrier support|Complete routines' | split: '|' %}
-                  {% assign mobile_urls = '/collections/all|/pages/acne|/pages/pigmentation|/pages/daily-spf|/pages/barrier|/products/project-skin-complete-4-step-skincare-routine-kit' | split: '|' %}
+                  {% assign mobile_labels = 'Shop all|Acne care|Complete routines' | split: '|' %}
+                  {% assign mobile_urls = '/collections/all|/pages/acne|/products/project-skin-complete-4-step-skincare-routine-kit' | split: '|' %}
                 {% elsif block.settings.preset == 'learn' %}
-                  {% assign mobile_labels = 'The Science|Ingredients|Journal|Philosophy|Climate|Consultation|Acne|Pigmentation|Barrier|Daily SPF|Monsoon|Winter' | split: '|' %}
-                  {% assign mobile_urls = '/pages/the-science|/pages/ingredients|/pages/journal|/pages/philosophy|/pages/climate|/pages/consultation|/pages/acne|/pages/pigmentation|/pages/barrier|/pages/daily-spf|/pages/monsoon|/pages/winter' | split: '|' %}
+                  {% assign mobile_labels = 'The Science|Ingredients|Journal|Philosophy|Climate|Consultation|Acne|Monsoon|Winter' | split: '|' %}
+                  {% assign mobile_urls = '/pages/the-science|/pages/ingredients|/pages/journal|/pages/philosophy|/pages/climate|/pages/consultation|/pages/acne|/pages/monsoon|/pages/winter' | split: '|' %}
                 {% elsif block.settings.preset == 'skincare' %}
                   {% assign mobile_labels = 'Cleansers|Toners|Serums|Moisturizers|Sunscreen|Skin treatments' | split: '|' %}
                 {% else %}

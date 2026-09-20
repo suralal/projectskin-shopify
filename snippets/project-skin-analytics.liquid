@@ -3,6 +3,9 @@
   assign ga4_id = settings.ga4_measurement_id | strip
   assign gtm_id = settings.gtm_container_id | strip
   assign active_variant = product.selected_or_first_available_variant
+  assign page_path = request.path
+  assign template_name = template.name | default: request.page_type
+  assign template_suffix = template.suffix | default: ''
 %}
 <script id="ProjectSkinAnalyticsConfig" type="application/json">
   {
@@ -10,13 +13,23 @@
     "ga4MeasurementId": {{ ga4_id | json }},
     "gtmContainerId": {{ gtm_id | json }},
     "debug": {{ settings.analytics_debug_mode | json }},
+    "clarity": {
+      "enabled": true
+    },
     "page": {
       "type": {{ request.page_type | json }},
+      "template": {{ template_name | json }},
+      "templateSuffix": {{ template_suffix | json }},
+      "path": {{ page_path | json }},
       "title": {{ page_title | json }},
       "currency": {{ cart.currency.iso_code | default: shop.currency | json }},
       "customerLoggedIn": {% if customer %}true{% else %}false{% endif %},
       "searchTerm": {% if search.performed %}{{ search.terms | json }}{% else %}null{% endif %},
       "collectionTitle": {% if collection %}{{ collection.title | json }}{% else %}null{% endif %},
+      "collectionHandle": {% if collection %}{{ collection.handle | json }}{% else %}null{% endif %},
+      "articleHandle": {% if article %}{{ article.handle | json }}{% else %}null{% endif %},
+      "blogHandle": {% if blog %}{{ blog.handle | json }}{% else %}null{% endif %},
+      "productHandle": {% if product %}{{ product.handle | json }}{% else %}null{% endif %},
       "product": {% if product and active_variant %}{
         "item_id": {{ active_variant.id | append: '' | json }},
         "item_name": {{ product.title | json }},
@@ -28,6 +41,7 @@
       }{% else %}null{% endif %},
       "cart": {
         "value": {{ cart.total_price | divided_by: 100.0 | json }},
+        "itemCount": {{ cart.item_count | json }},
         "items": [
           {% for item in cart.items %}
             {

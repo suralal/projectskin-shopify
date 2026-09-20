@@ -53,7 +53,7 @@
         <h3>Tell us what your skin is experiencing</h3>
         <p>We use this only to coordinate your appointment.</p>
       </div>
-      {% form 'contact', id: 'ProjectSkinConsultationPack' %}
+      {% form 'contact', id: 'ProjectSkinConsultationPack', data-clarity-mask: 'true' %}
         {% if form.posted_successfully? %}<div class="psr-form__success" tabindex="-1">Thank you. Our consultation team will contact you to confirm the next available appointment.</div>{% endif %}
         {% if form.errors %}<div class="psr-form__errors">{{ form.errors | default_errors }}</div>{% endif %}
         <input type="hidden" name="contact[Request type]" value="Dermatologist consultation">

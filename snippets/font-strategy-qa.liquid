@@ -1,0 +1,91 @@
+{%- comment -%}
+  Font strategy QA helpers. Inert unless a visitor opens a URL with one of:
+    ?font_strategy=brand|hybrid|system  overrides the theme setting for this browser tab (sticky; "reset" clears)
+    ?font_debug=1                       shows a badge with the detected device font and quick switch links ("0" hides)
+  Neither changes anything for other visitors.
+{%- endcomment -%}
+<script>
+  (function () {
+    var root = document.documentElement;
+    var store = window.sessionStorage;
+    var params = new URLSearchParams(location.search);
+    var strategies = ['brand', 'hybrid', 'system'];
+
+    try {
+      var requested = params.get('font_strategy');
+      if (requested === 'reset') store.removeItem('ps-font-strategy');
+      else if (strategies.indexOf(requested) > -1) store.setItem('ps-font-strategy', requested);
+
+      var debug = params.get('font_debug');
+      if (debug === '1') store.setItem('ps-font-debug', '1');
+      else if (debug === '0') store.removeItem('ps-font-debug');
+
+      var override = store.getItem('ps-font-strategy');
+      if (strategies.indexOf(override) > -1) root.setAttribute('data-font-strategy', override);
+      if (store.getItem('ps-font-debug') !== '1') return;
+    } catch (e) {
+      return;
+    }
+
+    function detectNativeFont() {
+      var ctx = document.createElement('canvas').getContext('2d');
+      var sample = 'mmmmmmmmmmlli1WQ@#Rs. 1,699.00';
+      var width = function (family) {
+        ctx.font = '72px ' + family;
+        return ctx.measureText(sample).width;
+      };
+      var native = width('system-ui');
+      var candidates = ['Roboto', 'SamsungOne', 'Samsung Sans', 'SamsungOneUI', 'MiSans', 'Mi Sans', 'OPPOSans', 'HarmonyOS Sans', 'Google Sans Text', 'Google Sans', 'Segoe UI', 'Noto Sans', 'Ubuntu', 'Helvetica Neue', 'Arial'];
+      for (var i = 0; i < candidates.length; i++) {
+        var quoted = '"' + candidates[i] + '"';
+        var installed = width(quoted + ', monospace') !== width('monospace') || width(quoted + ', serif') !== width('serif');
+        if (installed && width(quoted + ', monospace') === native) return candidates[i];
+      }
+      if (/Mac|iPhone|iPad/.test(navigator.userAgent)) return 'San Francisco (Apple system font)';
+      return width('system-ui') === width('sans-serif') ? 'unknown (same as sans-serif)' : 'unknown OEM font';
+    }
+
+    function showBadge() {
+      var active = root.getAttribute('data-font-strategy');
+      var bodyFamily = getComputedStyle(document.body).fontFamily.split(',')[0].replace(/"/g, '');
+      var usesNative = active !== 'brand';
+
+      var badge = document.createElement('div');
+      badge.setAttribute('style', 'position:fixed;left:8px;bottom:8px;z-index:2147483647;max-width:calc(100vw - 16px);padding:8px 10px;border-radius:8px;background:#111;color:#fff;font:12px/1.4 -apple-system,BlinkMacSystemFont,Roboto,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.3)');
+
+      var lines = [
+        'Strategy: ' + active + (store.getItem('ps-font-strategy') ? ' (URL override)' : ' (theme setting)'),
+        'Body font: ' + (usesNative ? detectNativeFont() : bodyFamily + (document.fonts.check('16px "Plus Jakarta Sans"') ? ' (loaded)' : ' (NOT loaded)')),
+        'Viewport: ' + innerWidth + 'px @' + devicePixelRatio + 'x',
+        navigator.userAgent.replace(/^Mozilla\/5\.0 /, '').slice(0, 120)
+      ];
+      lines.forEach(function (text) {
+        var line = document.createElement('div');
+        line.textContent = text;
+        badge.appendChild(line);
+      });
+
+      var links = document.createElement('div');
+      links.setAttribute('style', 'margin-top:6px;display:flex;gap:10px;flex-wrap:wrap');
+      strategies.concat(['hide']).forEach(function (name) {
+        var url = new URL(location.href);
+        url.searchParams.delete('font_strategy');
+        url.searchParams.delete('font_debug');
+        if (name === 'hide') url.searchParams.set('font_debug', '0');
+        else url.searchParams.set('font_strategy', name);
+        var link = document.createElement('a');
+        link.href = url.toString();
+        link.textContent = name === active ? '[' + name + ']' : name;
+        link.setAttribute('style', 'color:#9fe6c9;text-decoration:underline');
+        links.appendChild(link);
+      });
+      badge.appendChild(links);
+      document.body.appendChild(badge);
+    }
+
+    var ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+    window.addEventListener('load', function () {
+      ready.then(showBadge);
+    });
+  })();
+</script>

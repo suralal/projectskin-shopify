@@ -28,6 +28,13 @@
 
 <section class="ps-collection-hero" data-collection-hero>
   <div class="container ps-collection-hero__container">
+    {%- comment -%}
+      The text hero is optional. On the main collection it is replaced by an
+      image banner (ps-promo-banner) so the page opens the way the homepage
+      does. The filter pills below are NOT part of this block — they stay
+      regardless, because they are the page's category navigation.
+    {%- endcomment -%}
+    {%- if section.settings.show_hero_copy -%}
     <div class="ps-collection-hero__main">
       <div class="ps-collection-hero__meta">
         <span class="ps-collection-hero__kicker">
@@ -72,6 +79,7 @@
         </div>
       {% endif %}
     </div>
+    {%- endif -%}
 
     {% if section.settings.enable_quick_filters %}
       <nav class="ps-collection-filters" aria-label="Filter formulations by routine step" data-quick-filters>
@@ -203,6 +211,13 @@
   "tag": "section",
   "class": "section-wrapper",
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_hero_copy",
+      "label": "Show text hero",
+      "default": true,
+      "info": "Turn off when an image banner section sits above this one. Filter pills are unaffected."
+    },
     {
       "type": "text",
       "id": "subheading",

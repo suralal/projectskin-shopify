@@ -1,0 +1,29 @@
+{%- comment -%}
+  The short "what is actually in it" line used on product cards.
+
+  This used to live as an inline case statement inside product-card.liquid only,
+  which meant the bestseller card on the homepage had no way to say what a
+  formula contains. Both cards now render from here so the copy stays in sync.
+
+  Usage: {% render 'product-active-line', product: p %}
+{%- endcomment -%}
+{%- liquid
+  assign active_line = blank
+  case product.handle
+    when 'refreshing-cleanser-acne-prone-skin'
+      assign active_line = '2% Salicylic Acid (BHA)'
+    when '5-niacinamide-serum-acne-prone-skin'
+      assign active_line = '5% Niacinamide + Zinc PCA'
+    when 'clear-seal'
+      assign active_line = 'Liquid Hydrocolloid Shield'
+    when 'active-boba-encapsulated-cream-acne-prone-skin'
+      assign active_line = 'Micro-Encapsulated Actives'
+    when 'calming-moisturiser-acne-prone-skin'
+      assign active_line = 'Ceramide NP Barrier Complex'
+    when 'protecting-sunscreen-acne-prone-skin'
+      assign active_line = 'SPF 50+ PA++++ Hybrid'
+    when 'project-skin-complete-4-step-skincare-routine-kit'
+      assign active_line = 'Complete Routine System'
+  endcase
+-%}
+{{- active_line -}}

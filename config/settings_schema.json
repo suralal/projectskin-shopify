@@ -29,9 +29,18 @@
   {
     "name": "Typography",
     "settings": [
-      { "type": "checkbox", "id": "use_project_skin_fonts", "label": "Use included Project Skin typography", "default": true },
-      { "type": "font_picker", "id": "font_body", "label": "Body font fallback", "default": "assistant_n4" },
-      { "type": "font_picker", "id": "font_heading", "label": "Heading font fallback", "default": "assistant_n4" },
+      {
+        "type": "select",
+        "id": "font_strategy",
+        "label": "Font strategy",
+        "options": [
+          { "value": "brand", "label": "Brand: Plus Jakarta Sans + Bai Jamjuree" },
+          { "value": "hybrid", "label": "Hybrid: device font for text, Bai Jamjuree headings" },
+          { "value": "system", "label": "System: device font everywhere" }
+        ],
+        "default": "brand",
+        "info": "Device font = San Francisco on Apple, Roboto (or the phone maker's font) on Android, Segoe UI on Windows."
+      },
       { "type": "range", "id": "body_size", "label": "Body text size", "min": 13, "max": 20, "step": 1, "unit": "px", "default": 15 }
     ]
   },

@@ -32,11 +32,8 @@
         <a class="psr-button" href="#ConcernMechanism-{{ concern_key }}">{{ section.settings.primary_label | default: 'See the mechanism' }}</a>
         <a class="psr-button psr-button--secondary" href="#ConcernShop-{{ concern_key }}">{{ section.settings.secondary_label | default: 'Shop formulas' }}</a>
       </div>
-      <nav class="psr-concern__switch" aria-label="Other concerns">
-        <a href="/pages/acne"{% if concern_key == 'acne' %} aria-current="page"{% endif %}>Acne</a>
-        <a href="/pages/pigmentation"{% if concern_key == 'pigmentation' %} aria-current="page"{% endif %}>Pigmentation</a>
-        <a href="/pages/barrier"{% if concern_key == 'barrier' %} aria-current="page"{% endif %}>Barrier</a>
-        <a href="/pages/daily-spf"{% if concern_key == 'spf' %} aria-current="page"{% endif %}>Daily SPF</a>
+      <nav class="psr-concern__switch" aria-label="Other concerns" hidden>
+        <a href="/pages/acne" aria-current="page">Acne</a>
       </nav>
     </div>
   </div>

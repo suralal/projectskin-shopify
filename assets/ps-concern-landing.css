@@ -1,4 +1,4 @@
-/* Concern literacy landing — black type on white, natural photography */
+/* Concern shop landing — commerce-first, compact media, mobile sticky CTA */
 .ps-concern {
   --ps-concern-ink: #111111;
   --ps-concern-muted: #5c5c5c;
@@ -10,60 +10,79 @@
   --ps-concern-accent-soft: #333333;
   color: var(--ps-concern-ink);
   background: var(--ps-concern-surface);
+  padding-bottom: 88px;
 }
 .ps-concern * { box-sizing: border-box; }
 .ps-concern__wrap {
-  width: min(100% - 48px, 1180px);
+  width: min(100% - 40px, 1180px);
   margin-inline: auto;
 }
 
-/* —— Hero —— */
+/* —— Hero (compact) —— */
+.ps-concern__banner {
+  display: none;
+}
+.ps-concern__collection-intro {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.ps-concern__grid-kit {
+  display: none;
+}
 .ps-concern__hero {
-  padding: clamp(40px, 6vw, 72px) 0 clamp(48px, 7vw, 80px);
+  padding: clamp(28px, 4vw, 48px) 0 clamp(24px, 4vw, 40px);
   background: var(--ps-concern-paper);
 }
 .ps-concern__hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: clamp(28px, 4vw, 56px);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.75fr);
+  gap: clamp(20px, 3vw, 40px);
   align-items: center;
 }
 .ps-concern__kicker {
-  margin: 0 0 14px;
+  margin: 0 0 10px;
   color: var(--ps-concern-accent-soft);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
-.ps-concern__hero h1 {
-  margin: 0 0 16px;
-  max-width: 14ch;
+.ps-concern__hero h1,
+.ps-concern__hero-heading {
+  margin: 0 0 12px;
+  max-width: 18ch;
   font-family: var(--font-heading-family);
-  font-size: clamp(36px, 4.6vw, 56px);
-  font-weight: 500;
+  font-size: clamp(28px, 3.8vw, 44px);
+  font-weight: 600;
   letter-spacing: -0.025em;
-  line-height: 1.08;
+  line-height: 1.12;
 }
 .ps-concern__lede {
-  margin: 0 0 28px;
-  max-width: 42ch;
+  margin: 0 0 20px;
+  max-width: 48ch;
   color: var(--ps-concern-muted);
-  font-size: 16px;
-  line-height: 1.65;
+  font-size: 15px;
+  line-height: 1.6;
 }
 .ps-concern__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 28px;
+  gap: 10px;
+  margin-bottom: 18px;
 }
 .ps-concern__btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
-  padding: 0 24px;
+  min-height: 44px;
+  padding: 0 20px;
   border-radius: 999px;
   border: 1px solid transparent;
   background: var(--ps-concern-accent);
@@ -71,7 +90,7 @@
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
-  transition: opacity 180ms ease, transform 180ms ease;
+  transition: opacity 180ms ease;
 }
 .ps-concern__btn:hover { opacity: 0.88; }
 .ps-concern__btn--ghost {
@@ -82,7 +101,7 @@
 .ps-concern__trust {
   display: flex;
   flex-wrap: wrap;
-  gap: 18px 28px;
+  gap: 12px 20px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -90,208 +109,520 @@
 .ps-concern__trust li {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   color: var(--ps-concern-muted);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 500;
 }
 .ps-concern__trust-icon {
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   background: var(--ps-concern-soft);
   color: var(--ps-concern-ink);
-  font-size: 14px;
+  font-size: 11px;
 }
 .ps-concern__hero-media {
   position: relative;
-  border-radius: 4px;
+  border-radius: 8px;
   overflow: hidden;
-  aspect-ratio: 4 / 5;
-  background: #d8d8d8;
+  max-height: 320px;
+  aspect-ratio: 4 / 3;
+  background: #ececec;
 }
 .ps-concern__hero-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 18%;
+  object-position: center 20%;
   display: block;
-}
-.ps-concern__pin {
-  position: absolute;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: #fff;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  text-shadow: 0 1px 8px rgba(0,0,0,.45);
-  pointer-events: none;
-}
-.ps-concern__pin::before {
-  content: "";
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 0 4px rgba(255,255,255,.35);
-  flex-shrink: 0;
-}
-.ps-concern__pin--1 { top: 18%; left: 8%; }
-.ps-concern__pin--2 { top: 34%; right: 10%; flex-direction: row-reverse; }
-.ps-concern__pin--3 { top: 52%; left: 6%; }
-.ps-concern__pin--4 { top: 68%; right: 12%; flex-direction: row-reverse; }
-.ps-concern__insight {
-  position: absolute;
-  left: 16px;
-  right: 16px;
-  bottom: 16px;
-  z-index: 3;
-  padding: 14px 16px;
-  border-radius: 4px;
-  background: rgba(255,255,255,.92);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 12px 28px rgba(0,0,0,.12);
-}
-.ps-concern__insight strong {
-  display: block;
-  margin-bottom: 10px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--ps-concern-ink);
-}
-.ps-concern__meter {
-  display: grid;
-  gap: 8px;
-}
-.ps-concern__meter-row {
-  display: grid;
-  grid-template-columns: 88px 1fr;
-  gap: 10px;
-  align-items: center;
-  font-size: 11px;
-  color: var(--ps-concern-muted);
-}
-.ps-concern__meter-bar {
-  height: 6px;
-  border-radius: 999px;
-  background: rgba(17,17,17,.1);
-  overflow: hidden;
-}
-.ps-concern__meter-bar > span {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: #111;
 }
 
-/* —— Shared section chrome —— */
+.ps-concern__switch {
+  display: none;
+}
+
+/* —— Sections —— */
 .ps-concern__section {
-  padding: clamp(56px, 8vw, 88px) 0;
+  padding: clamp(36px, 5vw, 64px) 0;
 }
-.ps-concern__section--soft { background: var(--ps-concern-soft); }
-.ps-concern__section--ink {
-  background: #111;
-  color: #fff;
+.ps-concern__section--shop {
+  background: var(--ps-concern-soft);
+  padding-top: clamp(28px, 4vw, 48px);
 }
+.ps-concern__section--soft { background: #fafafa; }
 .ps-concern__section-head {
   display: flex;
-  align-items: end;
   justify-content: space-between;
-  gap: 24px;
-  margin-bottom: clamp(28px, 4vw, 40px);
+  gap: 20px;
+  align-items: end;
+  margin-bottom: 24px;
 }
 .ps-concern__section-head h2,
-.ps-concern__copy h2 {
-  margin: 10px 0 0;
+.ps-concern__learn-head h2 {
+  margin: 0 0 8px;
   font-family: var(--font-heading-family);
-  font-size: clamp(28px, 3.4vw, 42px);
-  font-weight: 500;
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 600;
   letter-spacing: -0.02em;
-  line-height: 1.12;
+  line-height: 1.15;
 }
 .ps-concern__section-head p,
-.ps-concern__copy p {
-  margin: 12px 0 0;
+.ps-concern__learn-head p {
+  margin: 0;
   max-width: 48ch;
   color: var(--ps-concern-muted);
-  font-size: 15px;
-  line-height: 1.65;
+  font-size: 14px;
+  line-height: 1.55;
 }
 .ps-concern__link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  flex-shrink: 0;
   color: var(--ps-concern-ink);
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 650;
   text-decoration: none;
   white-space: nowrap;
-  border-bottom: 1px solid currentColor;
-  padding-bottom: 2px;
 }
-.ps-concern__link:hover { opacity: 0.7; }
 
-/* —— Diagnosis —— */
-.ps-concern__diag-grid {
+/* —— Kit highlight —— */
+.ps-concern__kit {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 28px;
-  margin-bottom: 28px;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 14px;
   align-items: center;
+  margin-bottom: 18px;
+  padding: 10px 12px;
+  border: 1px solid var(--ps-concern-line);
+  border-radius: 10px;
+  background: #fff;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
 }
-.ps-concern__diag-visual {
-  position: relative;
-  border-radius: 4px;
+.ps-concern__kit:hover {
+  border-color: #111;
+  box-shadow: 0 10px 28px rgba(0,0,0,.06);
+}
+.ps-concern__kit-media {
   overflow: hidden;
-  aspect-ratio: 5 / 4;
-  background: #ddd;
+  border-radius: 8px;
+  aspect-ratio: 1 / 1;
+  background: #f0f0f0;
 }
-.ps-concern__diag-visual img {
+.ps-concern__kit-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
-.ps-concern__badge {
-  position: absolute;
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: rgba(255,255,255,.94);
-  color: var(--ps-concern-ink);
+.ps-concern__kit-eyebrow {
+  display: block;
+  margin-bottom: 6px;
+  color: #1f6b57;
   font-size: 11px;
   font-weight: 700;
-  box-shadow: 0 6px 16px rgba(0,0,0,.12);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
-.ps-concern__badge--1 { top: 18%; left: 22%; }
-.ps-concern__badge--2 { top: 28%; right: 24%; }
-.ps-concern__badge--3 { bottom: 30%; left: 28%; }
-.ps-concern__badge--4 { bottom: 22%; right: 20%; }
-.ps-concern__diag-cards {
+.ps-concern__kit-copy strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 14px;
+  line-height: 1.25;
+}
+.ps-concern__kit-copy p {
+  margin: 0 0 6px;
+  color: var(--ps-concern-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.ps-concern__kit-price {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 650;
+}
+.ps-concern__kit-price s {
+  margin-left: 6px;
+  color: var(--ps-concern-muted);
+  font-weight: 500;
+}
+.ps-concern__kit-cta {
+  display: inline-flex;
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* —— Product grid (Dr Sheth–style compact cards) —— */
+.ps-concern__product-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  /* 10px was tuned for the compact card, whose tinted media wells supplied the
+     separation. The full card needs room between containers. */
+  gap: 24px;
+}
+/* These rules used to strip the card chrome — correct while the grid rendered
+   the compact variant, which carried its own tinted well. The grid now uses the
+   same full card as the collection page, so it takes the same container: white
+   on a hairline border with a soft lift. Without this the cards were white on a
+   white section with no border or radius, i.e. not cards at all. */
+.ps-concern__product-grid .product-card,
+.ps-concern__product-grid .ps-product {
+  background: #fff;
+  border: 1px solid rgba(31, 71, 62, 0.12);
+  border-radius: 18px;
+  padding: 16px 16px 20px;
+  overflow: visible;
+  height: 100%;
+  box-shadow: 0 4px 18px rgba(31, 71, 62, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.22s ease;
+}
+.ps-concern__product-grid .product-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(31, 71, 62, 0.3);
+  box-shadow: 0 18px 42px rgba(31, 71, 62, 0.1), 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+.ps-concern__product-grid .product-card .product-card__media {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  margin-bottom: 14px;
+  aspect-ratio: 3 / 4;
+}
+.ps-concern__product-grid .ps-product--compact .ps-product__media,
+.ps-concern__product-grid .ps-product--compact .product-card__media {
+  aspect-ratio: 1 / 1 !important;
+  width: 100%;
+  max-height: 190px;
+  border-radius: 8px;
+  border: 0;
+  background: #f3f1ed;
+  overflow: hidden;
+}
+.ps-concern__product-grid .ps-product--compact[data-product-palette="serum"] .ps-product__media { background: #efe8f4; }
+.ps-concern__product-grid .ps-product--compact[data-product-palette="sunscreen"] .ps-product__media { background: #f7f0d8; }
+.ps-concern__product-grid .ps-product--compact[data-product-palette="moisturiser"] .ps-product__media { background: #e8f0ea; }
+.ps-concern__product-grid .ps-product--compact[data-product-palette="cleanser"] .ps-product__media { background: #e7eef5; }
+.ps-concern__product-grid .ps-product--compact[data-product-palette="active-boba"] .ps-product__media { background: #f3e9e4; }
+.ps-concern__product-grid .ps-product--compact[data-product-palette="clean-seal"] .ps-product__media { background: #eeeae3; }
+.ps-concern__product-grid .ps-product--compact[data-product-palette="brand"] .ps-product__media { background: #ebe8e2; }
+
+.ps-concern__product-grid .ps-product--compact .ps-product__media-link--simple {
+  display: grid;
+  place-items: center;
+}
+.ps-concern__product-grid .ps-product--compact .ps-product__image,
+.ps-concern__product-grid .ps-product--compact .ps-product__gallery-image,
+.ps-concern__product-grid .ps-product--compact .product-card__primary {
+  object-fit: contain !important;
+  object-position: center bottom !important;
+  width: 78% !important;
+  height: 78% !important;
+  max-width: 78%;
+  max-height: 78%;
+  margin: auto;
+  padding: 0 !important;
+  background: transparent !important;
+  /* Transparent packshots should float on the pastel well — never a white plate. */
+  mix-blend-mode: normal;
+  filter: drop-shadow(0 10px 18px rgba(28, 24, 20, 0.12));
+  position: relative !important;
+  inset: auto !important;
+  opacity: 1 !important;
+}
+.ps-concern__product-grid .ps-product--compact .ps-product__rating,
+.ps-concern__product-grid .ps-product--compact .jdgm-widget,
+.ps-concern__product-grid .ps-product--compact .jdgm-preview-badge,
+.ps-concern__product-grid .ps-product--compact .ps-card-step-badge,
+.ps-concern__product-grid .ps-product--compact .ps-card-active-badge {
+  display: none !important;
+}
+.ps-product__rating-pill {
+  position: absolute;
+  z-index: 4;
+  left: 6px;
+  bottom: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 22px;
+  min-height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0,0,0,.1);
+  color: #111;
+  font-size: 10px;
+  font-weight: 650;
+  line-height: 1;
+  font-style: normal;
+  pointer-events: none;
+}
+.ps-product__rating-pill__star,
+.ps-product__rating-pill__score,
+.ps-product__rating-pill__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  font-style: normal;
+  line-height: 1;
+  vertical-align: middle;
+}
+.ps-product__rating-pill__star {
+  color: #111;
+  font-size: 9px;
+  transform: translateY(-0.5px);
+}
+.ps-product__rating-pill__score {
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: -0.01em;
+}
+.ps-product__rating-pill__count {
+  color: #6b6b6b;
+  font-weight: 600;
+  font-size: 9px;
+}
+.ps-product__size-pill {
+  position: absolute;
+  z-index: 4;
+  right: 6px;
+  bottom: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  min-height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0,0,0,.1);
+  color: #333;
+  font-size: 10px;
+  font-weight: 650;
+  line-height: 1;
+  pointer-events: none;
+}
+.ps-concern__product-grid .ps-product--compact .ps-product__content {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  padding: 8px 2px 0;
+  text-align: left;
+}
+.ps-concern__product-grid .ps-product--compact .ps-product__step-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  min-height: 18px;
+  margin: 0 auto 2px;
+  padding: 0 8px;
+  border-radius: 3px;
+  background: #c45c26;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-transform: none;
+}
+.ps-concern__product-grid .ps-product--compact .ps-product__title,
+.ps-concern__product-grid .ps-product--compact .product-card__title {
+  margin: 0;
+  font-family: var(--font-body-family);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+.ps-concern__product-grid .ps-product--compact .ps-product__title a {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: #111;
+  text-decoration: none;
+}
+.ps-concern__product-grid .ps-product--compact .ps-product__concern {
+  margin: 0;
+  min-height: 0;
+  color: #8a5a3a;
+  font-size: 11px;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ps-concern__product-grid .ps-product--compact .ps-product__meta {
+  margin-top: 6px;
+  display: grid;
+  gap: 8px;
+}
+.ps-concern__product-grid .ps-product--compact .ps-product__price-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+}
+.ps-concern__product-grid .ps-product--compact .ps-product__price,
+.ps-concern__product-grid .ps-product--compact .product-card__price {
+  font-size: 15px;
+  font-weight: 750;
+}
+.ps-concern__product-grid .ps-product--compact .ps-product__price strong {
+  font-weight: 750;
+}
+.ps-concern__product-grid .ps-product--compact .ps-product__atc-form {
+  margin: 0;
+}
+.ps-concern__product-grid .ps-product--compact .ps-product__atc,
+.ps-concern__product-grid .ps-product--compact .ps-product__atc--link {
+  width: 100%;
+  min-height: 36px;
+  border-radius: 4px;
+  border: 0;
+  background: #111;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 650;
+  text-align: center;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-transform: none;
+}
+
+/* —— Routine steps —— */
+.ps-concern__mech-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.ps-concern__mech-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 12px;
+  border: 1px solid var(--ps-concern-line);
+  border-radius: 12px;
+  background: #fff;
+  text-decoration: none;
+  color: inherit;
+  text-align: center;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+.ps-concern__mech-card:hover {
+  border-color: #111;
+  transform: translateY(-2px);
+}
+.ps-concern__mech-card figure,
+.ps-concern__mech-media {
+  display: grid;
+  place-items: center;
+  margin: 0 0 12px;
+  overflow: hidden;
+  border-radius: 8px;
+  aspect-ratio: 1 / 1;
+  background: #ebe8e2;
+}
+.ps-concern__mech-card[data-product-palette="serum"] figure { background: #efe8f4; }
+.ps-concern__mech-card[data-product-palette="sunscreen"] figure { background: #f7f0d8; }
+.ps-concern__mech-card[data-product-palette="moisturiser"] figure { background: #e8f0ea; }
+.ps-concern__mech-card[data-product-palette="cleanser"] figure { background: #e7eef5; }
+.ps-concern__mech-card[data-product-palette="active-boba"] figure { background: #f3e9e4; }
+.ps-concern__mech-card[data-product-palette="clean-seal"] figure { background: #eeeae3; }
+.ps-concern__mech-card img {
+  width: 72%;
+  height: 72%;
+  max-width: 72%;
+  max-height: 72%;
+  margin: auto;
+  object-fit: contain;
+  object-position: center bottom;
+  display: block;
+  background: transparent;
+  filter: drop-shadow(0 10px 18px rgba(28, 24, 20, 0.12));
+}
+.ps-concern__mech-card .ps-concern__step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  min-height: 18px;
+  margin: 0 auto 8px;
+  padding: 0 8px;
+  border-radius: 3px;
+  background: #c45c26;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+.ps-concern__mech-card h3 {
+  margin: 0 0 2px;
+  font-size: 16px;
+  font-weight: 650;
+}
+.ps-concern__mech-card em {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--ps-concern-accent-soft);
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 600;
+}
+.ps-concern__mech-card p {
+  margin: 0 0 10px;
+  color: var(--ps-concern-muted);
+  font-size: 12px;
+  line-height: 1.45;
+  flex: 1;
+}
+.ps-concern__mech-price {
+  font-size: 12px;
+  font-weight: 650;
+}
+
+/* —— Literacy (compact) —— */
+.ps-concern__learn-head { margin-bottom: 20px; }
+.ps-concern__diag-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 28px;
 }
 .ps-concern__diag-card {
-  text-align: center;
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 12px;
+  border: 1px solid var(--ps-concern-line);
+  border-radius: 10px;
+  background: #fff;
 }
 .ps-concern__diag-card figure {
-  margin: 0 auto 14px;
-  width: min(100%, 148px);
-  aspect-ratio: 1;
-  border-radius: 50%;
+  margin: 0;
   overflow: hidden;
-  background: #e8e8e8;
-  border: 1px solid var(--ps-concern-line);
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  background: #eee;
 }
 .ps-concern__diag-card img {
   width: 100%;
@@ -301,317 +632,601 @@
 }
 .ps-concern__diag-card strong {
   display: block;
-  margin-bottom: 6px;
-  font-size: 14px;
-  font-weight: 650;
+  margin-bottom: 4px;
+  font-size: 13px;
 }
 .ps-concern__diag-card span {
-  display: block;
   color: var(--ps-concern-muted);
-  font-size: 13px;
+  font-size: 12px;
   line-height: 1.45;
 }
 
-/* —— Why —— */
-.ps-concern__why-grid {
+.ps-concern__why-compact {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: clamp(24px, 4vw, 48px);
-  align-items: center;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 24px;
+  align-items: start;
+}
+.ps-concern__why-compact h3 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.ps-concern__why-compact > div > p {
+  margin: 0 0 12px;
+  color: var(--ps-concern-muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.ps-concern__why-compact blockquote {
+  margin: 0;
+  padding: 12px 14px;
+  border-left: 3px solid #111;
+  background: #fff;
+  color: var(--ps-concern-ink);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
 }
 .ps-concern__why-points {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px 20px;
-  margin-top: 28px;
-}
-.ps-concern__why-point {
-  display: grid;
-  grid-template-columns: 44px 1fr;
-  gap: 12px;
-  align-items: start;
-}
-.ps-concern__why-point i {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: #fff;
-  color: var(--ps-concern-ink);
-  border: 1px solid var(--ps-concern-line);
-  font-style: normal;
-  font-size: 13px;
-  font-weight: 700;
-}
-.ps-concern__why-point strong {
-  display: block;
-  margin-bottom: 4px;
-  font-size: 14px;
-}
-.ps-concern__why-point span {
-  color: var(--ps-concern-muted);
-  font-size: 13px;
-  line-height: 1.45;
-}
-.ps-concern__why-quote {
-  position: relative;
-  border-radius: 4px;
-  overflow: hidden;
-  aspect-ratio: 4 / 5;
-  background: #cfcfcf;
-}
-.ps-concern__why-quote img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 22%;
-  display: block;
-}
-.ps-concern__why-quote figcaption {
-  position: absolute;
-  inset: auto 0 0;
-  padding: 28px 24px;
-  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, .78));
-  color: #fff;
-  font-family: var(--font-heading-family);
-  font-size: clamp(22px, 2.4vw, 30px);
-  font-style: italic;
-  font-weight: 500;
-  line-height: 1.25;
-}
-
-/* —— Mechanism —— */
-.ps-concern__mech-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
-  position: relative;
-}
-.ps-concern__mech-card {
-  position: relative;
-  min-width: 0;
-}
-.ps-concern__mech-card figure {
-  margin: 0 0 16px;
-  border-radius: 4px;
-  overflow: hidden;
-  aspect-ratio: 4 / 5;
-  background: #f2f2f2;
-  border: 1px solid var(--ps-concern-line);
-}
-.ps-concern__mech-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  display: block;
-}
-.ps-concern__mech-card .ps-concern__step {
-  display: block;
-  margin-bottom: 6px;
-  color: var(--ps-concern-muted);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-}
-.ps-concern__mech-card h3 {
-  margin: 0 0 4px;
-  font-size: 20px;
-  font-weight: 650;
-}
-.ps-concern__mech-card em {
-  display: block;
-  margin-bottom: 8px;
-  color: var(--ps-concern-accent-soft);
-  font-style: normal;
-  font-size: 13px;
-  font-weight: 600;
-}
-.ps-concern__mech-card p {
-  margin: 0;
-  color: var(--ps-concern-muted);
-  font-size: 13px;
-  line-height: 1.5;
-}
-.ps-concern__mech-card:not(:last-child)::after {
-  content: "→";
-  position: absolute;
-  top: 28%;
-  right: -14px;
-  z-index: 1;
-  color: rgba(17,17,17,.28);
-  font-size: 18px;
-}
-
-/* —— Lifestyle band —— */
-.ps-concern__band {
-  display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  gap: 0;
-  align-items: stretch;
-  overflow: hidden;
-}
-.ps-concern__band-media {
-  min-height: 360px;
-  background: #1a1a1a;
-}
-.ps-concern__band-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 20%;
-  display: block;
-}
-.ps-concern__band-copy {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: clamp(36px, 6vw, 72px) clamp(28px, 5vw, 64px);
-}
-.ps-concern__band-copy h2 {
-  margin: 0 0 14px;
-  font-family: var(--font-heading-family);
-  font-size: clamp(32px, 4vw, 48px);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-}
-.ps-concern__band-copy > p {
-  margin: 0 0 32px;
-  max-width: 36ch;
-  color: rgba(255,255,255,.72);
-  font-size: 16px;
-  line-height: 1.6;
-}
-.ps-concern__band-stats {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px 24px;
+  gap: 10px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.ps-concern__band-stats li {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 14px;
-  font-weight: 500;
+.ps-concern__why-points li {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--ps-concern-line);
+  border-radius: 10px;
+  background: #fff;
 }
-.ps-concern__band-stats i {
+.ps-concern__why-points i {
   display: grid;
   place-items: center;
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  border: 1px solid rgba(255,255,255,.35);
+  background: var(--ps-concern-soft);
   font-style: normal;
-  font-size: 14px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.ps-concern__why-points strong {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 13px;
+}
+.ps-concern__why-points span {
+  color: var(--ps-concern-muted);
+  font-size: 12px;
+  line-height: 1.4;
 }
 
 /* —— Promise —— */
 .ps-concern__promise {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: clamp(28px, 5vw, 64px);
-  align-items: center;
+  gap: 24px;
 }
 .ps-concern__promise h2 {
   margin: 0;
-  max-width: 12ch;
+  max-width: 16ch;
   font-family: var(--font-heading-family);
-  font-size: clamp(32px, 4vw, 48px);
-  font-weight: 500;
+  font-size: clamp(26px, 3.4vw, 36px);
+  font-weight: 600;
   letter-spacing: -0.02em;
-  line-height: 1.1;
+  line-height: 1.15;
 }
 .ps-concern__promise-list {
   display: grid;
-  gap: 22px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .ps-concern__promise-list li {
   display: grid;
-  grid-template-columns: 52px 1fr;
-  gap: 16px;
+  grid-template-columns: 40px 1fr;
+  gap: 12px;
   align-items: start;
+  padding: 14px;
+  border: 1px solid var(--ps-concern-line);
+  border-radius: 10px;
+  background: #fff;
 }
 .ps-concern__promise-list i {
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   background: var(--ps-concern-soft);
-  color: var(--ps-concern-ink);
-  border: 1px solid var(--ps-concern-line);
   font-style: normal;
-  font-size: 18px;
+  font-size: 14px;
   font-weight: 700;
 }
 .ps-concern__promise-list strong {
   display: block;
   margin-bottom: 4px;
-  font-size: 16px;
+  font-size: 14px;
 }
 .ps-concern__promise-list span {
   color: var(--ps-concern-muted);
-  font-size: 14px;
-  line-height: 1.5;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+/* —— Sticky mobile shop bar —— */
+.ps-concern__sticky {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  padding: 10px 72px 10px 12px;
+  padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  background: rgba(255,255,255,.94);
+  border-top: 1px solid var(--ps-concern-line);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 -8px 24px rgba(0,0,0,.06);
+}
+.ps-concern__sticky-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: min(100%, 1180px);
+  margin-inline: auto;
+}
+.ps-concern__sticky strong {
+  display: block;
+  font-size: 13px;
+}
+.ps-concern__sticky span {
+  display: block;
+  color: var(--ps-concern-muted);
+  font-size: 11px;
+  line-height: 1.3;
+}
+.ps-concern__sticky .ps-concern__btn {
+  min-height: 40px;
+  padding: 0 18px;
+  flex-shrink: 0;
+}
+
+@media (min-width: 861px) {
+  .ps-concern__sticky { display: none; }
+  .ps-concern { padding-bottom: 0; }
 }
 
 @media (max-width: 1100px) {
-  .ps-concern__mech-grid,
-  .ps-concern__diag-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ps-concern__mech-card:not(:last-child)::after { display: none; }
+  .ps-concern__product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ps-concern__mech-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ps-concern__promise-list { grid-template-columns: 1fr; }
 }
+
 @media (max-width: 860px) {
-  .ps-concern__wrap { width: min(100% - 32px, 1180px); }
+  .ps-concern__wrap { width: min(100% - 28px, 1180px); }
   .ps-concern__hero-grid,
-  .ps-concern__diag-grid,
-  .ps-concern__why-grid,
-  .ps-concern__band,
-  .ps-concern__promise { grid-template-columns: 1fr; }
-  .ps-concern__section-head { align-items: flex-start; flex-direction: column; }
-  .ps-concern__band-media { min-height: 280px; aspect-ratio: 4 / 3; }
-  .ps-concern__pin { font-size: 10px; }
-  .ps-concern__hero h1 { max-width: none; }
+  .ps-concern__why-compact,
+  .ps-concern__kit {
+    grid-template-columns: 1fr;
+  }
+  .ps-concern__product-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 12px;
+    overflow: visible;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+  .ps-concern__product-grid > * {
+    flex: none;
+    width: auto;
+    min-width: 0;
+  }
+  .ps-concern__product-grid .ps-product--compact .ps-product__media,
+  .ps-concern__product-grid .ps-product--compact .product-card__media {
+    max-height: none;
+    aspect-ratio: 1 / 1;
+    background: #f3f3f3;
+    border-radius: 0;
+  }
+  .ps-concern__product-grid .ps-product--compact .ps-product__image,
+  .ps-concern__product-grid .ps-product--compact .ps-product__gallery-image,
+  .ps-concern__product-grid .ps-product--compact .product-card__primary {
+    width: 78% !important;
+    height: 78% !important;
+    max-width: 78%;
+    max-height: 78%;
+  }
+  .ps-concern__diag-cards { grid-template-columns: 1fr; }
+
+  /* —— Mobile collection layout (banner → title → grid) —— */
+  .ps-concern--mobile-shop-first {
+    padding-bottom: 24px;
+    background: #fff;
+  }
+  .ps-concern--mobile-shop-first .ps-concern__banner {
+    display: block;
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: #eceae6;
+  }
+  .ps-concern--mobile-shop-first .ps-concern__banner-media {
+    aspect-ratio: 16 / 10;
+    max-height: 42vh;
+  }
+  .ps-concern--mobile-shop-first .ps-concern__banner-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+  .ps-concern--mobile-shop-first .ps-concern__banner-copy {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+    max-width: 46%;
+    pointer-events: none;
+  }
+  .ps-concern--mobile-shop-first .ps-concern__banner-eyebrow {
+    margin: 0 0 4px;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: #111;
+  }
+  .ps-concern--mobile-shop-first .ps-concern__banner-title {
+    margin: 0;
+    font-family: var(--font-heading-family);
+    font-size: clamp(22px, 6.5vw, 30px);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.05;
+    text-transform: uppercase;
+    color: #111;
+  }
+  .ps-concern--mobile-shop-first .ps-concern__hero,
+  .ps-concern--mobile-shop-first .ps-concern__section-head--desktop,
+  .ps-concern--mobile-shop-first .ps-concern__kit,
+  .ps-concern--mobile-shop-first .ps-concern__sticky {
+    display: none !important;
+  }
+  .ps-concern--mobile-shop-first .ps-concern__collection-intro {
+    display: flex;
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 22px 0 8px;
+    padding: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+  }
+  .ps-concern--mobile-shop-first .ps-concern__collection-title {
+    margin: 0;
+    font-family: var(--font-body-family, inherit);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .ps-concern--mobile-shop-first .ps-concern__collection-title::after {
+    content: '';
+    display: block;
+    width: 36px;
+    height: 3px;
+    margin: 10px auto 0;
+    background: #111;
+  }
+  .ps-concern--mobile-shop-first .ps-concern__product-count {
+    margin: 0;
+    align-self: flex-start;
+    width: 100%;
+    color: #6b6b6b;
+    font-size: 12px;
+    font-weight: 500;
+    text-align: left;
+  }
+  .ps-concern--mobile-shop-first .ps-concern__section--shop {
+    padding-top: 0;
+    padding-bottom: clamp(28px, 5vw, 48px);
+    background: #fff;
+  }
+  .ps-concern--mobile-shop-first .ps-concern__grid-kit {
+    display: contents;
+  }
+  .ps-concern--mobile-shop-first .ps-concern__grid-kit > * {
+    width: 100%;
+  }
+  .ps-concern--mobile-shop-first .ps-concern__product-grid .ps-product--compact {
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .ps-concern--mobile-shop-first .ps-concern__product-grid .ps-product--compact .ps-product__title,
+  .ps-concern--mobile-shop-first .ps-concern__product-grid .ps-product--compact .product-card__title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
 }
+
 @media (max-width: 560px) {
-  .ps-concern__diag-cards,
-  .ps-concern__why-points,
-  .ps-concern__mech-grid,
-  .ps-concern__band-stats { grid-template-columns: 1fr; }
+  .ps-concern__mech-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ps-concern__actions { width: 100%; }
+  .ps-concern__actions .ps-concern__btn { flex: 1 1 auto; }
+  .ps-concern--mobile-shop-first .ps-concern__banner-media {
+    aspect-ratio: 16 / 11;
+    max-height: 38vh;
+  }
 }
 
+/* ===========================================================================
+   Concern landing polish.
 
-/* Concern switcher */
-.ps-concern__switch {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 28px;
+   Measured against the benchmark concern page at 1440px: the hero ran 408px
+   with the media only ~40% of the row, so it read as text beside a small inset
+   rather than a designed opening; the products heading was left-aligned with
+   no visual anchor; and the kit upsell was a thin full-width strip that
+   matched nothing else on the page.
+
+   Layout and emphasis only — no content removed, so the page keeps the
+   editorial that earns its concern-query rankings.
+   =========================================================================== */
+
+/* 1. Hero: give the image real presence instead of a small inset. */
+@media (min-width: 860px) {
+  .ps-concern__hero-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(28px, 4vw, 56px);
+  }
+  .ps-concern__hero-media {
+    max-height: 380px;
+    aspect-ratio: 5 / 4;
+    border-radius: 12px;
+  }
 }
-.ps-concern__switch a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 34px;
-  padding: 0 14px;
-  border-radius: 999px;
-  border: 1px solid var(--ps-concern-line);
-  color: var(--ps-concern-muted);
-  font-size: 12px;
-  font-weight: 600;
-  text-decoration: none;
-  background: #fff;
+
+/* 2. Products heading: centred with an accent rule, the way the benchmark
+      anchors its concern grid. The "shop all" link moves under the heading
+      rather than floating opposite it. */
+@media (min-width: 860px) {
+  .ps-concern__section-head--desktop {
+    display: block;
+    text-align: center;
+    max-width: 720px;
+    margin-inline: auto;
+  }
+  .ps-concern__section-head--desktop h2 { margin-bottom: 0; }
+  .ps-concern__section-head--desktop h2::after {
+    content: "";
+    display: block;
+    width: 54px;
+    height: 2px;
+    margin: 14px auto 0;
+    background: var(--ps-concern-accent, #1f473e);
+  }
+  .ps-concern__section-head--desktop .ps-concern__section-sub {
+    margin-top: 14px;
+  }
+  .ps-concern__link--desktop {
+    display: inline-flex;
+    margin-top: 16px;
+  }
 }
-.ps-concern__switch a[aria-current="page"] {
-  background: #111;
-  border-color: #111;
-  color: #fff;
+
+/* 3. Kit upsell: a deliberate "best value" card rather than a stray row. */
+.ps-concern__kit {
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 24px;
+  margin-bottom: 28px;
+  padding: 20px 24px;
+  border-radius: 18px;
+  border-color: color-mix(in srgb, var(--ps-concern-accent, #1f473e) 26%, transparent);
+  background: color-mix(in srgb, var(--ps-concern-accent, #1f473e) 4%, #fff);
 }
-.ps-concern__switch a:hover { color: var(--ps-concern-ink); }
-.ps-concern__switch a[aria-current="page"]:hover { color: #fff; }
+.ps-concern__kit-media { border-radius: 10px; }
+
+@media (max-width: 859px) {
+  .ps-concern__kit {
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 14px;
+    padding: 12px 14px;
+  }
+}
+
+/* ===========================================================================
+   Desktop banner opening (concerns that ship a wide crop).
+
+   Phones already open with banner → title → products. Desktop opened with a
+   story hero instead: 468px of copy beside a portrait before any product.
+   Where a concern has a desktop banner crop, desktop now opens the same way
+   the phone does, so the first scroll is shopping rather than reading.
+   =========================================================================== */
+@media (min-width: 860px) {
+  .ps-concern--desktop-banner .ps-concern__banner {
+    display: block;
+    position: relative;
+    margin-bottom: 4px;
+  }
+  .ps-concern--desktop-banner .ps-concern__banner-media {
+    aspect-ratio: 3200 / 851;
+    /* No height cap. A max-height overrides the aspect-ratio once the banner
+       is wide enough to exceed it: the box became 4.21 while the artwork is
+       3.77, so object-fit: cover sliced the top and bottom off — the
+       "CLEAN / EFFECTIVE / DERMATOLOGICALLY TESTED" row was cut in half above
+       ~1580px. The homepage banner sets no cap either. */
+    max-height: none;
+    overflow: hidden;
+    border-radius: 14px;
+    width: min(100% - 60px, 1360px);
+    margin-inline: auto;
+  }
+  .ps-concern--desktop-banner .ps-concern__banner-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  /* The banner carries the concern; the story hero would repeat it. */
+  .ps-concern--desktop-banner .ps-concern__hero { display: none; }
+  /* The "Targeted / Acne care" caption is styled only inside the phone media
+     query. On desktop it fell out unstyled — full-bleed to the viewport edge,
+     under the centred banner. The artwork already carries its own headline, so
+     the caption is a phone-only device and is dropped here rather than
+     restyled. The page H1 lives in the products section, so nothing semantic
+     is lost. */
+  .ps-concern--desktop-banner .ps-concern__banner-copy { display: none; }
+  /* Products start straight after, so the section above them loses its top pad. */
+  .ps-concern--desktop-banner .ps-concern__section:first-of-type { padding-top: 26px; }
+}
+
+/* ===========================================================================
+   Desktop-banner concerns: tighten the run-in to the products.
+
+   Measured at 1440: the banner ended at y=464 and the first product began at
+   y=972 — 508px of interstitial. The sub-line restated the kit card sitting
+   directly beneath it, and "Shop acne products →" pointed at a grid 300px
+   further down the same page. The kit card was 1180px wide, 232px tall and
+   empty across its right two-thirds.
+   =========================================================================== */
+@media (min-width: 860px) {
+  /* Eyebrow, title and rule carry the section; the rest repeated what follows. */
+  .ps-concern--desktop-banner .ps-concern__section-sub,
+  .ps-concern--desktop-banner .ps-concern__link--desktop { display: none; }
+
+  .ps-concern--desktop-banner .ps-concern__section-head--desktop {
+    margin-bottom: 22px;
+  }
+
+  /* Denser kit card, with the CTA pulled right so the empty half is used. */
+  .ps-concern--desktop-banner .ps-concern__kit {
+    grid-template-columns: 132px minmax(0, 1fr);
+    gap: 22px;
+    padding: 16px 22px;
+    align-items: center;
+  }
+  .ps-concern--desktop-banner .ps-concern__kit-copy {
+    position: relative;
+    padding-right: 170px;
+  }
+  .ps-concern--desktop-banner .ps-concern__kit-desc { margin-bottom: 4px; }
+  .ps-concern--desktop-banner .ps-concern__kit-cta {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 148px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    background: #111;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+  }
+}
+
+/* ===========================================================================
+   Desktop-banner concerns adopt the collection page's shopping layout.
+
+   Collection:  banner(w1408) → pills → count/sort toolbar → grid(326px cards)
+   Concern was: banner(w1360) → "Shop acne care" heading → kit band → grid(277px)
+
+   Filter pills are deliberately not carried over: this page is already
+   filtered to one concern, so six products across five step pills would leave
+   most buckets at a count of one.
+   =========================================================================== */
+@media (min-width: 860px) {
+  /* Match the collection's content width, so cards land at ~326px not 277px. */
+  .ps-concern--desktop-banner .ps-concern__wrap {
+    width: min(100% - 64px, 1376px);
+  }
+  /* The homepage banner has no max-width — its shell is calc(100% - 32px), so
+     it keeps stretching past 1440. Capping this one at 1408 made it identical
+     at 1440 but visibly narrower on any larger display, centred inside growing
+     margins. Matched to the homepage behaviour. */
+  .ps-concern--desktop-banner .ps-concern__banner-media {
+    width: calc(100% - 32px);
+    max-width: none;
+  }
+
+  /* The banner names the concern and sells the kit; both were restated below. */
+  .ps-concern--desktop-banner .ps-concern__section-head--desktop,
+  .ps-concern--desktop-banner .ps-concern__kit { display: none; }
+
+  /* Surface the page heading + count as the collection's toolbar band.
+     The markup already carries both — it was screen-reader-only. */
+  .ps-concern--desktop-banner .ps-concern__collection-intro {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 0;
+    margin: 0 0 26px;
+    clip: auto;
+    clip-path: none;
+    overflow: visible;
+    white-space: normal;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(31, 71, 62, 0.1);
+  }
+  .ps-concern--desktop-banner .ps-concern__collection-title {
+    margin: 0;
+    font-size: clamp(26px, 2.4vw, 34px);
+    line-height: 1.1;
+  }
+  .ps-concern--desktop-banner .ps-concern__product-count {
+    margin: 0;
+    color: #6b6b6b;
+    font-size: 14px;
+  }
+  /* Products start right after the toolbar. */
+  .ps-concern--desktop-banner .ps-concern__section--shop { padding-top: 30px; }
+}
+
+/* ===========================================================================
+   Phone banner for concerns that ship designed artwork.
+
+   The mobile banner was built for a lifestyle photograph: a 16/11 crop with a
+   "Targeted / <concern>" caption overlaid at the midpoint, over the empty part
+   of the image. A designed banner behaves differently — it fills the frame and
+   carries its own headline — so on this concern the caption landed on top of
+   "KIT / CLEANLER. CLEARER" and the packshots, and the 16/11 crop sliced the
+   word "KIT" off the top of a 4:3 asset.
+
+   (The --desktop-banner class marks "this concern has designed artwork"; it
+   governs both breakpoints, despite the name.)
+   =========================================================================== */
+@media (max-width: 859px) {
+  /* The artwork already says it; the overlay only collided with it. */
+  .ps-concern--desktop-banner .ps-concern__banner-copy { display: none; }
+
+  /* Match the asset's own ratio so nothing is cropped. */
+  .ps-concern--desktop-banner .ps-concern__banner-media {
+    aspect-ratio: 1620 / 1215;
+    max-height: none;
+  }
+}

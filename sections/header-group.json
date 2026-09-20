@@ -8,8 +8,8 @@
         "science": { "type": "announcement", "settings": { "text": "Science-led skincare engineered for Indian skin.", "link_label": "Explore the science", "link": "/pages/the-science" } },
         "consult": { "type": "announcement", "settings": { "text": "Not sure where to begin? Speak with a dermatologist.", "link_label": "Book a consultation", "link": "/pages/consultation" } }
       },
-      "block_order": ["science", "consult"],
-      "settings": { "speed": 6 }
+      "block_order": ["consult", "science"],
+      "settings": { "layout": "marquee", "marquee_speed": 34, "speed": 6 }
     },
     "header": {
       "type": "header",

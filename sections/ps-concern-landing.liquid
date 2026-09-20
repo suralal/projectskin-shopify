@@ -1,6 +1,6 @@
 {% comment %}
-  Shared Shop-by-Concern literacy landing (acne, pigmentation, barrier, daily SPF).
-  Narrative-first. No product grid — shop via secondary CTA.
+  Shop-by-concern landing (acne, pigmentation, barrier, daily SPF).
+  Commerce-first: shop grid above literacy, compact media, mobile sticky CTA.
 {% endcomment %}
 {{ 'ps-concern-landing.css' | asset_url | stylesheet_tag }}
 
@@ -25,10 +25,12 @@
   if section.settings.primary_label != blank
     assign primary_label = section.settings.primary_label
   else
-    assign primary_label = 'Keep reading'
+    assign primary_label = shop_cta_label | default: 'Shop products'
   endif
   if section.settings.secondary_label != blank
     assign secondary_label = section.settings.secondary_label
+  else
+    assign secondary_label = 'How it works'
   endif
   if section.settings.secondary_link != blank
     assign secondary_link = section.settings.secondary_link
@@ -72,33 +74,81 @@
   if section.settings.promise_heading != blank
     assign promise_heading = section.settings.promise_heading
   endif
+
+  assign shop_anchor = '#ConcernShop-' | append: section.id
+  assign learn_anchor = '#ConcernLearn-' | append: section.id
+  assign kit_product = all_products['project-skin-complete-4-step-skincare-routine-kit']
+  assign product_count = 0
+  for handle in product_handle_list
+    assign handle_clean = handle | strip
+    if handle_clean != blank and all_products[handle_clean] != blank
+      assign product_count = product_count | plus: 1
+    endif
+  endfor
 %}
 
 <section
-  class="ps-concern psr-route-fallback psr-route-fallback--concern-{{ concern_key }}"
+  class="ps-concern ps-concern--shop ps-concern--mobile-shop-first{% if collection_banner_desktop_asset != blank %} ps-concern--desktop-banner{% endif %} psr-route-fallback psr-route-fallback--concern-{{ concern_key }}"
   data-ps-concern="{{ concern_key }}"
   id="ConcernLanding-{{ section.id }}"
 >
+  {%- comment -%} Mobile: collection-style banner → title → products. Desktop: story hero. {%- endcomment -%}
+  <div class="ps-concern__banner">
+    <div class="ps-concern__banner-media">
+      {%- if collection_banner_desktop_asset != blank and section.settings.hero_image == blank -%}
+        {%- comment -%}
+          The desktop crop is 3200x851; the phone crop is 4:3. One <img> cannot
+          serve both without letterboxing, so the two are art-directed.
+        {%- endcomment -%}
+        <picture>
+          <source media="(min-width: 990px)" srcset="{{ collection_banner_desktop_asset | asset_url }}&width=2400 2400w, {{ collection_banner_desktop_asset | asset_url }}&width=1600 1600w" sizes="100vw">
+          <img
+            src="{{ collection_banner_asset | asset_url }}&width=1200"
+            srcset="{{ collection_banner_asset | asset_url }}&width=800 800w, {{ collection_banner_asset | asset_url }}&width=1200 1200w"
+            sizes="100vw"
+            width="1620"
+            height="1215"
+            alt="{{ concern_banner_label | escape }}"
+            loading="eager"
+            fetchpriority="high"
+          >
+        </picture>
+      {%- else -%}
+        {% render 'purity-image',
+          image: section.settings.hero_image,
+          fallback_asset: collection_banner_asset,
+          fallback_width: 1200,
+          fallback_height: 675,
+          alt: concern_banner_label,
+          sizes: '100vw',
+          loading: 'eager',
+          fetchpriority: 'high'
+        %}
+      {%- endif -%}
+    </div>
+    <div class="ps-concern__banner-copy">
+      <p class="ps-concern__banner-eyebrow">Targeted</p>
+      <p class="ps-concern__banner-title">{{ concern_banner_label }}</p>
+    </div>
+  </div>
+
   <div class="ps-concern__hero">
     <div class="ps-concern__wrap ps-concern__hero-grid">
       <div class="ps-concern__copy">
         <p class="ps-concern__kicker">{{ concern_eyebrow }}</p>
-        <h1>{{ concern_title }}</h1>
+        <p class="ps-concern__hero-heading">{{ concern_title }}</p>
         <p class="ps-concern__lede">{{ concern_lede }}</p>
         <div class="ps-concern__actions">
-          <a class="ps-concern__btn" href="#ConcernMechanism-{{ section.id }}">{{ primary_label }}</a>
-          <a class="ps-concern__btn ps-concern__btn--ghost" href="{{ secondary_link }}">{{ secondary_label }}</a>
+          <a class="ps-concern__btn ps-concern__btn--shop-primary" href="{{ shop_anchor }}">{{ primary_label }}</a>
+          <a class="ps-concern__btn ps-concern__btn--ghost ps-concern__btn--learn" href="{{ learn_anchor }}">{{ secondary_label }}</a>
         </div>
         <ul class="ps-concern__trust">
           <li><span class="ps-concern__trust-icon" aria-hidden="true">◎</span>{{ trust_1 }}</li>
           <li><span class="ps-concern__trust-icon" aria-hidden="true">◎</span>{{ trust_2 }}</li>
           <li><span class="ps-concern__trust-icon" aria-hidden="true">◎</span>{{ trust_3 }}</li>
         </ul>
-        <nav class="ps-concern__switch" aria-label="Other concerns">
-          <a href="/pages/acne"{% if concern_key == 'acne' %} aria-current="page"{% endif %}>Acne</a>
-          <a href="/pages/pigmentation"{% if concern_key == 'pigmentation' %} aria-current="page"{% endif %}>Pigmentation</a>
-          <a href="/pages/barrier"{% if concern_key == 'barrier' %} aria-current="page"{% endif %}>Barrier</a>
-          <a href="/pages/daily-spf"{% if concern_key == 'spf' %} aria-current="page"{% endif %}>Daily SPF</a>
+        <nav class="ps-concern__switch" aria-label="Shop by concern" hidden>
+          <a href="/pages/acne" aria-current="page">Acne</a>
         </nav>
       </div>
 
@@ -106,50 +156,161 @@
         {% render 'purity-image',
           image: section.settings.hero_image,
           fallback_asset: hero_asset,
-          fallback_width: 880,
-          fallback_height: 1100,
+          fallback_width: 720,
+          fallback_height: 540,
           alt: concern_title,
-          sizes: '(min-width: 900px) 42vw, 92vw',
-          loading: 'eager',
-          fetchpriority: 'high'
+          sizes: '(min-width: 861px) 34vw, 92vw',
+          loading: 'lazy',
+          fetchpriority: 'low'
         %}
-        <span class="ps-concern__pin ps-concern__pin--1">{{ pin_1 }}</span>
-        <span class="ps-concern__pin ps-concern__pin--2">{{ pin_2 }}</span>
-        <span class="ps-concern__pin ps-concern__pin--3">{{ pin_3 }}</span>
-        <span class="ps-concern__pin ps-concern__pin--4">{{ pin_4 }}</span>
-        <div class="ps-concern__insight">
-          <strong>Skin insight</strong>
-          <div class="ps-concern__meter">
-            <div class="ps-concern__meter-row"><span>{{ meter_1_label }}</span><div class="ps-concern__meter-bar"><span style="width:{{ meter_1_width }}"></span></div></div>
-            <div class="ps-concern__meter-row"><span>{{ meter_2_label }}</span><div class="ps-concern__meter-bar"><span style="width:{{ meter_2_width }}"></span></div></div>
-            <div class="ps-concern__meter-row"><span>{{ meter_3_label }}</span><div class="ps-concern__meter-bar"><span style="width:{{ meter_3_width }}"></span></div></div>
-            <div class="ps-concern__meter-row"><span>{{ meter_4_label }}</span><div class="ps-concern__meter-bar"><span style="width:{{ meter_4_width }}"></span></div></div>
-          </div>
-        </div>
       </div>
     </div>
   </div>
 
-  <div class="ps-concern__section" id="ConcernDiagnosis-{{ section.id }}">
+  <div class="ps-concern__section ps-concern__section--shop" id="ConcernShop-{{ section.id }}">
     <div class="ps-concern__wrap">
-      <div class="ps-concern__diag-grid">
-        <div class="ps-concern__diag-visual">
-          {% render 'purity-image',
-            image: section.settings.diagnosis_image,
-            fallback_asset: diagnosis_asset,
-            fallback_width: 1400,
-            fallback_height: 1000,
-            alt: diagnosis_heading,
-            sizes: '(min-width: 900px) 46vw, 92vw',
-            loading: 'lazy'
-          %}
-          <span class="ps-concern__badge ps-concern__badge--1">01</span>
-          <span class="ps-concern__badge ps-concern__badge--2">02</span>
-          <span class="ps-concern__badge ps-concern__badge--3">03</span>
-          <span class="ps-concern__badge ps-concern__badge--4">04</span>
+      <header class="ps-concern__collection-intro">
+        <h1 class="ps-concern__collection-title">{{ concern_short_name }}</h1>
+        {% if product_count > 0 %}
+          <p class="ps-concern__product-count">{{ product_count }} products</p>
+        {% endif %}
+      </header>
+
+      <div class="ps-concern__section-head ps-concern__section-head--desktop">
+        <div>
+          <p class="ps-concern__kicker">Shop now</p>
+          <h2>{{ products_heading }}</h2>
+          <p class="ps-concern__section-sub">{{ products_text }}</p>
         </div>
-        <div class="ps-concern__copy">
-          <p class="ps-concern__kicker">Diagnosis first</p>
+        {% if shop_cta_handle != blank and all_products[shop_cta_handle] != blank %}
+          <a class="ps-concern__link ps-concern__link--desktop" href="{{ all_products[shop_cta_handle].url }}">{{ shop_cta_label }} <span aria-hidden="true">→</span></a>
+        {% endif %}
+      </div>
+
+      {% if kit_product != blank and product_handles contains 'project-skin-complete-4-step-skincare-routine-kit' %}
+        <a class="ps-concern__kit" href="{{ kit_product.url }}">
+          <div class="ps-concern__kit-media">
+            {% if kit_product.featured_image %}
+              {{ kit_product.featured_image | image_url: width: 640 | image_tag: loading: 'lazy', sizes: '(min-width: 860px) 220px, 34vw', alt: kit_product.title }}
+            {% else %}
+              {% render 'purity-image', fallback_asset: 'project-skin-routine-kit.jpg', fallback_width: 640, fallback_height: 800, alt: kit_product.title, sizes: '(min-width: 860px) 220px, 34vw', loading: 'lazy' %}
+            {% endif %}
+          </div>
+          <div class="ps-concern__kit-copy">
+            <span class="ps-concern__kit-eyebrow">Best value · Full routine</span>
+            <strong>{{ kit_product.title }}</strong>
+            <p class="ps-concern__kit-desc">Cleanse, treat, moisturise, and protect in one system matched to this concern.</p>
+            <span class="ps-concern__kit-price">{{ kit_product.price | money }}{% if kit_product.compare_at_price > kit_product.price %} <s>{{ kit_product.compare_at_price | money }}</s>{% endif %}</span>
+            <span class="ps-concern__kit-cta">View kit</span>
+          </div>
+        </a>
+      {% endif %}
+
+      <div class="ps-concern__product-grid">
+        {% for handle in product_handle_list %}
+          {% assign handle_clean = handle | strip %}
+          {% if handle_clean != blank %}
+            {% assign concern_product = all_products[handle_clean] %}
+            {% if concern_product != blank %}
+              {% if handle_clean == 'project-skin-complete-4-step-skincare-routine-kit' %}
+                <div class="ps-concern__grid-kit">
+                  {% render 'product-card', product: concern_product %}
+                </div>
+              {% else %}
+                {% render 'product-card', product: concern_product %}
+              {% endif %}
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%}
+    "Build your routine" is optional per concern page. The hero's "How it works"
+    CTA points at #ConcernLearn, not this block, so hiding it breaks no anchor.
+  {%- endcomment -%}
+  {%- if section.settings.show_mechanism -%}
+  <div class="ps-concern__section" id="ConcernMechanism-{{ section.id }}">
+    <div class="ps-concern__wrap">
+      <div class="ps-concern__section-head">
+        <div>
+          <p class="ps-concern__kicker">Build your routine</p>
+          <h2>{{ mechanism_heading }}</h2>
+          <p>{{ mechanism_text }}</p>
+        </div>
+      </div>
+      <div class="ps-concern__mech-grid">
+        {% for i in (1..4) %}
+          {% liquid
+            case i
+              when 1
+                assign step = mech_1_step
+                assign title = mech_1_title
+                assign em = mech_1_em
+                assign text = mech_1_text
+                assign asset = mech_1_asset
+                assign handle = mech_1_handle
+              when 2
+                assign step = mech_2_step
+                assign title = mech_2_title
+                assign em = mech_2_em
+                assign text = mech_2_text
+                assign asset = mech_2_asset
+                assign handle = mech_2_handle
+              when 3
+                assign step = mech_3_step
+                assign title = mech_3_title
+                assign em = mech_3_em
+                assign text = mech_3_text
+                assign asset = mech_3_asset
+                assign handle = mech_3_handle
+              when 4
+                assign step = mech_4_step
+                assign title = mech_4_title
+                assign em = mech_4_em
+                assign text = mech_4_text
+                assign asset = mech_4_asset
+                assign handle = mech_4_handle
+            endcase
+            assign step_product = all_products[handle]
+            assign mech_palette = 'brand'
+            case handle
+              when 'refreshing-cleanser-acne-prone-skin'
+                assign mech_palette = 'cleanser'
+              when '5-niacinamide-serum-acne-prone-skin'
+                assign mech_palette = 'serum'
+              when 'calming-moisturiser-acne-prone-skin'
+                assign mech_palette = 'moisturiser'
+              when 'protecting-sunscreen-acne-prone-skin'
+                assign mech_palette = 'sunscreen'
+              when 'active-boba-encapsulated-cream-acne-prone-skin'
+                assign mech_palette = 'active-boba'
+              when 'clear-seal'
+                assign mech_palette = 'clean-seal'
+            endcase
+          %}
+          <a class="ps-concern__mech-card" data-product-palette="{{ mech_palette }}" href="{% if step_product != blank %}{{ step_product.url }}{% else %}{{ shop_anchor }}{% endif %}">
+            <figure class="ps-concern__mech-media">{% render 'purity-image', fallback_asset: asset, fallback_width: 900, fallback_height: 900, alt: title, sizes: '(min-width: 900px) 18vw, 40vw', loading: 'lazy' %}</figure>
+            <span class="ps-concern__step">{{ step }}</span>
+            <h3>{{ title }}</h3>
+            <em>{{ em }}</em>
+            <p>{{ text }}</p>
+            {% if step_product != blank %}
+              <span class="ps-concern__mech-price">{{ step_product.price | money }} · Shop</span>
+            {% endif %}
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  {%- endif -%}
+
+  <div class="ps-concern__section ps-concern__section--soft" id="ConcernLearn-{{ section.id }}">
+    <div class="ps-concern__wrap">
+      <div class="ps-concern__learn-head">
+        <div>
+          <p class="ps-concern__kicker">Quick literacy</p>
           <h2>{{ diagnosis_heading }}</h2>
           <p>{{ diagnosis_text }}</p>
         </div>
@@ -157,123 +318,47 @@
 
       <div class="ps-concern__diag-cards">
         <article class="ps-concern__diag-card">
-          <figure>{% render 'purity-image', fallback_asset: signal_1_asset, fallback_width: 900, fallback_height: 900, alt: signal_1_title, sizes: '148px', loading: 'lazy' %}</figure>
-          <strong>{{ signal_1_title }}</strong>
-          <span>{{ signal_1_text }}</span>
+          <figure>{% render 'purity-image', fallback_asset: signal_1_asset, fallback_width: 320, fallback_height: 320, alt: signal_1_title, sizes: '72px', loading: 'lazy' %}</figure>
+          <div>
+            <strong>{{ signal_1_title }}</strong>
+            <span>{{ signal_1_text }}</span>
+          </div>
         </article>
         <article class="ps-concern__diag-card">
-          <figure>{% render 'purity-image', fallback_asset: signal_2_asset, fallback_width: 900, fallback_height: 900, alt: signal_2_title, sizes: '148px', loading: 'lazy' %}</figure>
-          <strong>{{ signal_2_title }}</strong>
-          <span>{{ signal_2_text }}</span>
+          <figure>{% render 'purity-image', fallback_asset: signal_2_asset, fallback_width: 320, fallback_height: 320, alt: signal_2_title, sizes: '72px', loading: 'lazy' %}</figure>
+          <div>
+            <strong>{{ signal_2_title }}</strong>
+            <span>{{ signal_2_text }}</span>
+          </div>
         </article>
         <article class="ps-concern__diag-card">
-          <figure>{% render 'purity-image', fallback_asset: signal_3_asset, fallback_width: 900, fallback_height: 900, alt: signal_3_title, sizes: '148px', loading: 'lazy' %}</figure>
-          <strong>{{ signal_3_title }}</strong>
-          <span>{{ signal_3_text }}</span>
+          <figure>{% render 'purity-image', fallback_asset: signal_3_asset, fallback_width: 320, fallback_height: 320, alt: signal_3_title, sizes: '72px', loading: 'lazy' %}</figure>
+          <div>
+            <strong>{{ signal_3_title }}</strong>
+            <span>{{ signal_3_text }}</span>
+          </div>
         </article>
         <article class="ps-concern__diag-card">
-          <figure>{% render 'purity-image', fallback_asset: signal_4_asset, fallback_width: 900, fallback_height: 900, alt: signal_4_title, sizes: '148px', loading: 'lazy' %}</figure>
-          <strong>{{ signal_4_title }}</strong>
-          <span>{{ signal_4_text }}</span>
+          <figure>{% render 'purity-image', fallback_asset: signal_4_asset, fallback_width: 320, fallback_height: 320, alt: signal_4_title, sizes: '72px', loading: 'lazy' %}</figure>
+          <div>
+            <strong>{{ signal_4_title }}</strong>
+            <span>{{ signal_4_text }}</span>
+          </div>
         </article>
       </div>
-    </div>
-  </div>
 
-  <div class="ps-concern__section ps-concern__section--soft" id="ConcernWhy-{{ section.id }}">
-    <div class="ps-concern__wrap ps-concern__why-grid">
-      <div>
-        <div class="ps-concern__copy">
-          <p class="ps-concern__kicker">Biology + climate</p>
-          <h2>{{ why_heading }}</h2>
-          <p>{{ why_text }}</p>
-        </div>
-        <div class="ps-concern__why-points">
-          <div class="ps-concern__why-point"><i aria-hidden="true">01</i><div><strong>{{ why_1_title }}</strong><span>{{ why_1_text }}</span></div></div>
-          <div class="ps-concern__why-point"><i aria-hidden="true">02</i><div><strong>{{ why_2_title }}</strong><span>{{ why_2_text }}</span></div></div>
-          <div class="ps-concern__why-point"><i aria-hidden="true">03</i><div><strong>{{ why_3_title }}</strong><span>{{ why_3_text }}</span></div></div>
-          <div class="ps-concern__why-point"><i aria-hidden="true">04</i><div><strong>{{ why_4_title }}</strong><span>{{ why_4_text }}</span></div></div>
-        </div>
-      </div>
-      <figure class="ps-concern__why-quote">
-        {% render 'purity-image',
-          image: section.settings.why_image,
-          fallback_asset: why_asset,
-          fallback_width: 900,
-          fallback_height: 1125,
-          alt: '',
-          sizes: '(min-width: 900px) 40vw, 92vw',
-          loading: 'lazy'
-        %}
-        <figcaption>{{ why_quote }}</figcaption>
-      </figure>
-    </div>
-  </div>
-
-  <div class="ps-concern__section" id="ConcernMechanism-{{ section.id }}">
-    <div class="ps-concern__wrap">
-      <div class="ps-concern__section-head">
+      <div class="ps-concern__why-compact">
         <div>
-          <p class="ps-concern__kicker">Mechanism of fix</p>
-          <h2>{{ mechanism_heading }}</h2>
-          <p>{{ mechanism_text }}</p>
+          <p class="ps-concern__kicker">Why it happens here</p>
+          <h3>{{ why_heading }}</h3>
+          <p>{{ why_text }}</p>
+          <blockquote>{{ why_quote }}</blockquote>
         </div>
-        <a class="ps-concern__link" href="/pages/ingredients">View full ingredient library <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="ps-concern__mech-grid">
-        <article class="ps-concern__mech-card">
-          <figure>{% render 'purity-image', fallback_asset: mech_1_asset, fallback_width: 900, fallback_height: 1200, alt: mech_1_title, sizes: '22vw', loading: 'lazy' %}</figure>
-          <span class="ps-concern__step">{{ mech_1_step }}</span>
-          <h3>{{ mech_1_title }}</h3>
-          <em>{{ mech_1_em }}</em>
-          <p>{{ mech_1_text }}</p>
-        </article>
-        <article class="ps-concern__mech-card">
-          <figure>{% render 'purity-image', fallback_asset: mech_2_asset, fallback_width: 900, fallback_height: 1200, alt: mech_2_title, sizes: '22vw', loading: 'lazy' %}</figure>
-          <span class="ps-concern__step">{{ mech_2_step }}</span>
-          <h3>{{ mech_2_title }}</h3>
-          <em>{{ mech_2_em }}</em>
-          <p>{{ mech_2_text }}</p>
-        </article>
-        <article class="ps-concern__mech-card">
-          <figure>{% render 'purity-image', fallback_asset: mech_3_asset, fallback_width: 900, fallback_height: 1200, alt: mech_3_title, sizes: '22vw', loading: 'lazy' %}</figure>
-          <span class="ps-concern__step">{{ mech_3_step }}</span>
-          <h3>{{ mech_3_title }}</h3>
-          <em>{{ mech_3_em }}</em>
-          <p>{{ mech_3_text }}</p>
-        </article>
-        <article class="ps-concern__mech-card">
-          <figure>{% render 'purity-image', fallback_asset: mech_4_asset, fallback_width: 900, fallback_height: 1200, alt: mech_4_title, sizes: '22vw', loading: 'lazy' %}</figure>
-          <span class="ps-concern__step">{{ mech_4_step }}</span>
-          <h3>{{ mech_4_title }}</h3>
-          <em>{{ mech_4_em }}</em>
-          <p>{{ mech_4_text }}</p>
-        </article>
-      </div>
-    </div>
-  </div>
-
-  <div class="ps-concern__section ps-concern__section--ink" style="padding: 0;">
-    <div class="ps-concern__band">
-      <div class="ps-concern__band-media">
-        {% render 'purity-image',
-          image: section.settings.band_image,
-          fallback_asset: band_asset,
-          fallback_width: 1536,
-          fallback_height: 1024,
-          alt: '',
-          sizes: '(min-width: 900px) 48vw, 100vw',
-          loading: 'lazy'
-        %}
-      </div>
-      <div class="ps-concern__band-copy">
-        <h2>{{ band_heading }}</h2>
-        <p>{{ band_text }}</p>
-        <ul class="ps-concern__band-stats">
-          <li><i aria-hidden="true">◎</i>{{ band_1 }}</li>
-          <li><i aria-hidden="true">◎</i>{{ band_2 }}</li>
-          <li><i aria-hidden="true">◎</i>{{ band_3 }}</li>
-          <li><i aria-hidden="true">◎</i>{{ band_4 }}</li>
+        <ul class="ps-concern__why-points">
+          <li><i aria-hidden="true">01</i><div><strong>{{ why_1_title }}</strong><span>{{ why_1_text }}</span></div></li>
+          <li><i aria-hidden="true">02</i><div><strong>{{ why_2_title }}</strong><span>{{ why_2_text }}</span></div></li>
+          <li><i aria-hidden="true">03</i><div><strong>{{ why_3_title }}</strong><span>{{ why_3_text }}</span></div></li>
+          <li><i aria-hidden="true">04</i><div><strong>{{ why_4_title }}</strong><span>{{ why_4_text }}</span></div></li>
         </ul>
       </div>
     </div>
@@ -287,13 +372,24 @@
         <li><i aria-hidden="true">◎</i><div><strong>Transparent ingredients</strong><span>Named actives, honest concentrations, and a clear role for each line.</span></div></li>
         <li><i aria-hidden="true">◎</i><div><strong>Designed for Indian skin</strong><span>Heat, humidity, hard water, and UV are part of the formula brief.</span></div></li>
       </ul>
+      <a class="ps-concern__btn" href="{{ shop_anchor }}">{{ primary_label }}</a>
+    </div>
+  </div>
+
+  <div class="ps-concern__sticky" aria-label="Shop this concern">
+    <div class="ps-concern__sticky-inner">
+      <div>
+        <strong>{{ primary_label }}</strong>
+        <span>{{ products_text }}</span>
+      </div>
+      <a class="ps-concern__btn" href="{{ shop_anchor }}">Shop</a>
     </div>
   </div>
 </section>
 
 {% schema %}
 {
-  "name": "Concern literacy",
+  "name": "Concern shop",
   "tag": "section",
   "class": "section-wrapper",
   "settings": [
@@ -313,27 +409,28 @@
     { "type": "text", "id": "eyebrow", "label": "Hero eyebrow override" },
     { "type": "textarea", "id": "heading", "label": "Hero heading override" },
     { "type": "textarea", "id": "text", "label": "Hero text override" },
-    { "type": "text", "id": "primary_label", "label": "Primary CTA", "default": "Keep reading" },
-    { "type": "text", "id": "secondary_label", "label": "Secondary CTA" },
-    { "type": "url", "id": "secondary_link", "label": "Secondary CTA link" },
+    { "type": "text", "id": "primary_label", "label": "Primary CTA", "default": "Shop products" },
+    { "type": "text", "id": "secondary_label", "label": "Secondary CTA", "default": "How it works" },
+    { "type": "url", "id": "secondary_link", "label": "Secondary CTA link (optional)" },
     { "type": "text", "id": "trust_1", "label": "Trust 1 override" },
     { "type": "text", "id": "trust_2", "label": "Trust 2 override" },
     { "type": "text", "id": "trust_3", "label": "Trust 3 override" },
     { "type": "image_picker", "id": "hero_image", "label": "Hero image" },
-    { "type": "image_picker", "id": "diagnosis_image", "label": "Diagnosis image" },
+    { "type": "image_picker", "id": "diagnosis_image", "label": "Diagnosis image (unused — kept for theme editor)" },
     { "type": "text", "id": "diagnosis_heading", "label": "Diagnosis heading override" },
     { "type": "textarea", "id": "diagnosis_text", "label": "Diagnosis text override" },
     { "type": "text", "id": "why_heading", "label": "Why heading override" },
     { "type": "textarea", "id": "why_text", "label": "Why text override" },
     { "type": "textarea", "id": "why_quote", "label": "Why quote override" },
-    { "type": "image_picker", "id": "why_image", "label": "Why image" },
+    { "type": "image_picker", "id": "why_image", "label": "Why image (unused — kept for theme editor)" },
+    { "type": "checkbox", "id": "show_mechanism", "label": "Show \"Build your routine\" section", "default": true },
     { "type": "text", "id": "mechanism_heading", "label": "Mechanism heading override" },
     { "type": "textarea", "id": "mechanism_text", "label": "Mechanism text override" },
-    { "type": "image_picker", "id": "band_image", "label": "Lifestyle band image" },
+    { "type": "image_picker", "id": "band_image", "label": "Lifestyle band image (unused)" },
     { "type": "text", "id": "band_heading", "label": "Band heading override" },
     { "type": "textarea", "id": "band_text", "label": "Band text override" },
     { "type": "text", "id": "promise_heading", "label": "Promise heading override" }
   ],
-  "presets": [{ "name": "Concern literacy" }]
+  "presets": [{ "name": "Concern shop" }]
 }
 {% endschema %}

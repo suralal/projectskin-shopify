@@ -4,11 +4,13 @@
       "type": "ps-concern-landing",
       "settings": {
         "concern_key": "acne",
-        "primary_label": "See the mechanism",
-        "secondary_label": "Shop acne range",
-        "secondary_link": "/collections/all"
+        "show_mechanism": false,
+        "primary_label": "Shop acne products",
+        "secondary_label": "How it works"
       }
     }
   },
-  "order": ["landing"]
+  "order": [
+    "landing"
+  ]
 }

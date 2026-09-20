@@ -1,6 +1,8 @@
 # Project Skin analytics setup
 
-The theme supports one analytics provider at a time. Keeping a single owner for GA4 prevents duplicate page views, cart events, and purchases.
+The theme supports one analytics provider at a time for Google. Microsoft Clarity runs alongside it as a behavioral layer (session recordings, heatmaps, custom tags/events).
+
+Keeping a single owner for GA4 prevents duplicate page views, cart events, and purchases.
 
 ## Recommended: Shopify Google & YouTube app
 
@@ -11,6 +13,41 @@ The theme supports one analytics provider at a time. Keeping a single owner for 
 5. Test the storefront with Google Analytics DebugView and Shopify Pixel Helper.
 
 This is the preferred production setup because Shopify can measure the complete checkout journey, including purchase events that happen outside the theme.
+
+## Microsoft Clarity (Shopify app + theme bridge)
+
+Clarity is installed via the **Microsoft Clarity** Shopify app. The theme bridge in `assets/project-skin-analytics.js` optimizes what you can filter and prioritize.
+
+### Already automated by the theme
+
+- **Consent sync** — Shopify Customer Privacy → Clarity `consentv2` (`analytics_Storage` / `ad_Storage`)
+- **Page tags** — `page_type`, `template`, `product_handle`, `product_type`, `collection_handle`, `article_handle`, `customer_state`, `cart_value_bucket`, UTMs
+- **Mirrored events** — every storefront analytics event also fires `clarity('event', …)`
+- **Session upgrade** — `add_to_cart`, `begin_checkout`, `generate_lead`, `purchase`, and skin-analysis clicks call `clarity('upgrade', …)` so conversion journeys survive sampling
+- **PII masking** — contact, consultation, coming-soon, and PDP question forms use `data-clarity-mask="true"` (plus automatic form detection)
+
+### Clarity dashboard checklist (manual, once)
+
+1. **Settings → Setup** — enable Consent Mode (cookies off until consent) so the theme `consentv2` signal is respected.
+2. **Settings → Setup** — keep bot filtering on.
+3. **Settings → Integrations** — connect Google Analytics so recordings link to GA sessions.
+4. **Filters / Smart events** — confirm events like `add_to_cart`, `begin_checkout`, `skin_analysis_click`, `whatsapp_click` appear after a test journey.
+5. **Funnels** — create:
+   - Home → PDP → ATC → Checkout
+   - Journal/Article → PDP → ATC
+   - Skin analysis → PDP → ATC
+6. Review heatmaps weekly on: homepage promo, PDP ATC/Buy now, collection filters, cart, blog article layout, WhatsApp widget.
+
+### Verify in the browser
+
+1. Open the storefront, accept cookies if prompted.
+2. DevTools → Network → confirm `clarity.ms/collect` requests.
+3. Console:
+
+```js
+clarity('metadata', (d, upgrade, consent) => console.log({ upgrade, consent }), false, true, true);
+ProjectSkinAnalytics.status();
+```
 
 ## Advanced: GTM custom pixel
 
@@ -50,6 +87,11 @@ The storefront integration supports:
 - `search` and `view_search_results`
 - `login` and `sign_up`
 - `generate_lead`
+- `collection_filter_click`
+- `skin_analysis_click`
+- `whatsapp_click`
+- `coming_soon_intent`
+- `account_panel_open` / `search_panel_open` / `routine_step_selected`
 
 The custom pixel adds checkout-safe events:
 

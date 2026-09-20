@@ -1,4 +1,6 @@
 {% liquid
+  assign default_brand_desc = 'Science-backed acne skincare engineered for Indian skin. Real active concentrations, lightweight barrier-first formulas, and dermatologist guidance.'
+
   if request.page_type == 'index'
     assign seo_title = 'Project Skin™ – Science-Backed Acne Skincare Online in India'
   elsif request.page_type == 'collection'
@@ -6,8 +8,22 @@
       assign seo_title = 'Targeted Acne Care & Barrier Formulations for Indian Skin | Project Skin'
     elsif collection.metafields.seo.title != blank
       assign seo_title = collection.metafields.seo.title
+    elsif collection.metafields.global.title_tag != blank
+      assign seo_title = collection.metafields.global.title_tag
     else
       assign seo_title = collection.title | append: ' | Clinical Skincare for Indian Skin – Project Skin'
+    endif
+  elsif request.page_type == 'article' and article
+    if article.metafields.global.title_tag != blank
+      assign seo_title = article.metafields.global.title_tag.value | default: article.metafields.global.title_tag
+    else
+      assign seo_title = article.title | append: ' | Project Skin Journal'
+    endif
+  elsif request.page_type == 'blog' and blog
+    if blog.metafields.global.title_tag != blank
+      assign seo_title = blog.metafields.global.title_tag.value | default: blog.metafields.global.title_tag
+    else
+      assign seo_title = blog.title | append: ' | Project Skin Journal'
     endif
   else
     assign seo_title = page_title
@@ -15,15 +31,16 @@
       assign meta_tags = current_tags | join: ', '
       assign seo_title = seo_title | append: ' – ' | append: meta_tags
     endif
-    unless seo_title contains shop.name
+    unless seo_title contains shop.name or seo_title contains 'Project Skin'
       assign seo_title = seo_title | append: ' – ' | append: shop.name
     endunless
   endif
 
-  assign default_brand_desc = 'Science-backed acne skincare engineered for Indian skin. Real active concentrations, lightweight barrier-first formulas, and dermatologist guidance.'
   if request.page_type == 'collection'
     if collection.metafields.seo.description != blank
       assign seo_description = collection.metafields.seo.description | strip_html | strip_newlines | truncate: 160
+    elsif collection.metafields.global.description_tag != blank
+      assign seo_description = collection.metafields.global.description_tag.value | default: collection.metafields.global.description_tag | strip_html | strip_newlines | truncate: 160
     elsif collection.handle == 'all' or collection.title == 'Products' or collection.title == blank
       assign seo_description = 'Shop dermatologist-formulated acne care & barrier repair engineered for Indian humidity and UV. Active niacinamide, salicylic acid, ceramides, and SPF 50+.'
     elsif collection.description != blank
@@ -31,11 +48,37 @@
     else
       assign seo_description = 'Explore clinical skincare formulations engineered for Indian skin by Project Skin. Cleanse, treat, hydrate, and protect with proven actives.'
     endif
+  elsif request.page_type == 'article' and article
+    if article.metafields.global.description_tag != blank
+      assign seo_description = article.metafields.global.description_tag.value | default: article.metafields.global.description_tag | strip_html | strip_newlines | truncate: 160
+    elsif article.excerpt != blank
+      assign seo_description = article.excerpt | strip_html | strip_newlines | truncate: 160
+    else
+      assign seo_description = article.content | strip_html | strip_newlines | truncate: 160
+    endif
+  elsif request.page_type == 'blog' and blog
+    if blog.metafields.global.description_tag != blank
+      assign seo_description = blog.metafields.global.description_tag.value | default: blog.metafields.global.description_tag | strip_html | strip_newlines | truncate: 160
+    else
+      assign seo_description = 'Science-led skincare education from Project Skin Journal — acne literacy, ingredients, seasons, and routines for Indian skin.'
+    endif
   else
     assign seo_description = page_description | default: shop.description | default: default_brand_desc | strip_html | strip_newlines | truncate: 160
   endif
 
-  assign share_image = page_image | default: collection.image | default: collection.products.first.featured_image | default: settings.share_image
+  if request.page_type == 'article' and article and article.image
+    assign share_image = article.image
+  else
+    assign share_image = page_image | default: collection.image | default: collection.products.first.featured_image | default: settings.share_image
+  endif
+
+  if request.page_type == 'article'
+    assign og_type = 'article'
+  elsif request.page_type == 'product'
+    assign og_type = 'product'
+  else
+    assign og_type = 'website'
+  endif
 %}
 <title>{{ seo_title | escape }}</title>
 {% if seo_description != blank %}<meta name="description" content="{{ seo_description | escape }}">{% endif %}
@@ -97,11 +140,20 @@
 <meta property="og:site_name" content="{{ shop.name | escape }}">
 <meta property="og:url" content="{{ canonical_url }}">
 <meta property="og:title" content="{{ seo_title | escape }}">
-<meta property="og:type" content="{% if request.page_type == 'product' %}product{% else %}website{% endif %}">
+<meta property="og:type" content="{{ og_type }}">
 {% if seo_description != blank %}<meta property="og:description" content="{{ seo_description | escape }}">{% endif %}
 {% if share_image %}
   <meta property="og:image" content="https:{{ share_image | image_url: width: 1200 }}">
   <meta property="og:image:width" content="1200">
+{% endif %}
+{% if request.page_type == 'article' and article %}
+  <meta property="article:published_time" content="{{ article.published_at | date: '%Y-%m-%dT%H:%M:%SZ' }}">
+  <meta property="article:modified_time" content="{{ article.updated_at | date: '%Y-%m-%dT%H:%M:%SZ' }}">
+  <meta property="article:author" content="{{ article.author | escape }}">
+  <meta property="article:section" content="{{ blog.title | escape }}">
+  {% for tag in article.tags limit: 8 %}
+    <meta property="article:tag" content="{{ tag | escape }}">
+  {% endfor %}
 {% endif %}
 
 <!-- Twitter Card Metadata -->

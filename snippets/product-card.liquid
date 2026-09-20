@@ -2,24 +2,54 @@
   assign p = product
   assign ratio = settings.card_image_ratio | default: 'portrait'
   assign gallery_assets = blank
+  assign packshot_asset = blank
+  assign compact_shop = compact_shop | default: false
+  if compact_shop
+    assign ratio = 'square'
+    assign simple_media = true
+  endif
 
+  comment
+    Transparent packshots for compact shop cards (pastel media wells).
+    Prefer these over Shopify admin JPEGs that bake in a white square.
+  endcomment
   case p.handle
     when '5-niacinamide-serum-acne-prone-skin'
-      assign gallery_assets = 'product-serum-1-card.png|product-serum-2-card.png|product-serum-3-card.png|product-serum-4-card.png|product-serum-5-card.png|product-serum-6-card.png|product-serum-7-card.png|product-serum-8-card.png|product-serum-9-card.png'
+      assign packshot_asset = 'product-serum-packshot.png'
     when 'calming-moisturiser-acne-prone-skin'
-      assign gallery_assets = 'product-moisturiser-1-card.png|product-moisturiser-2-card.png|product-moisturiser-3-card.png|product-moisturiser-4-card.png|product-moisturiser-5-card.png|product-moisturiser-6-card.png|product-moisturiser-7-card.png'
+      assign packshot_asset = 'product-moisturiser-packshot.png'
     when 'refreshing-cleanser-acne-prone-skin'
-      assign gallery_assets = 'product-cleanser-2-card.png|product-cleanser-1-card.png|product-cleanser-3-card.png|product-cleanser-4-card.png|product-cleanser-5-card.png|product-cleanser-6-card.png|product-cleanser-7-card.png|product-cleanser-8-card.png|product-cleanser-9-card.png|product-cleanser-10-card.png'
+      assign packshot_asset = 'product-cleanser-packshot.png'
     when 'protecting-sunscreen-acne-prone-skin'
-      assign gallery_assets = 'product-sunscreen-1-card.png|product-sunscreen-2-card.png|product-sunscreen-3-card.png|product-sunscreen-4-card.png|product-sunscreen-5-card.png|product-sunscreen-6-card.png|product-sunscreen-7-card.png|product-sunscreen-8-card.png'
+      assign packshot_asset = 'product-sunscreen-packshot.png'
     when 'clear-seal'
-      assign gallery_assets = 'product-clear-seal-1-card.png|product-clear-seal-2-card.png|product-clear-seal-3-card.png|product-clear-seal-4-card.png|product-clear-seal-5-card.png|product-clear-seal-6-card.png|product-clear-seal-7-card.png'
+      assign packshot_asset = 'product-clear-seal-packshot.png'
     when 'active-boba-encapsulated-cream-acne-prone-skin'
-      assign gallery_assets = 'product-active-boba-1-card.png|product-active-boba-2-card.png|product-active-boba-3-card.png|product-active-boba-4-card.png|product-active-boba-5-card.png|product-active-boba-6-card.png|product-active-boba-7-card.png|product-active-boba-8-card.png|product-active-boba-9-card.png|product-active-boba-10-card.png'
-    when 'project-skin-complete-4-step-skincare-routine-kit'
-      assign gallery_assets = 'project-skin-routine-kit.png|project-skin-routine-kit.jpg'
+      assign packshot_asset = 'product-active-boba-packshot.png'
   endcase
 
+  if compact_shop and packshot_asset != blank
+    assign gallery_assets = packshot_asset
+  elsif p.images.size == 0
+    case p.handle
+      when '5-niacinamide-serum-acne-prone-skin'
+        assign gallery_assets = 'product-serum-1-card.png|product-serum-2-card.png|product-serum-3-card.png|product-serum-4-card.png|product-serum-5-card.png|product-serum-6-card.png|product-serum-7-card.png|product-serum-8-card.png|product-serum-9-card.png'
+      when 'calming-moisturiser-acne-prone-skin'
+        assign gallery_assets = 'product-moisturiser-1-card.png|product-moisturiser-2-card.png|product-moisturiser-3-card.png|product-moisturiser-4-card.png|product-moisturiser-5-card.png|product-moisturiser-6-card.png|product-moisturiser-7-card.png'
+      when 'refreshing-cleanser-acne-prone-skin'
+        assign gallery_assets = 'product-cleanser-2-card.png|product-cleanser-1-card.png|product-cleanser-3-card.png|product-cleanser-4-card.png|product-cleanser-5-card.png|product-cleanser-6-card.png|product-cleanser-7-card.png|product-cleanser-8-card.png|product-cleanser-9-card.png|product-cleanser-10-card.png'
+      when 'protecting-sunscreen-acne-prone-skin'
+        assign gallery_assets = 'product-sunscreen-1-card.png|product-sunscreen-2-card.png|product-sunscreen-3-card.png|product-sunscreen-4-card.png|product-sunscreen-5-card.png|product-sunscreen-6-card.png|product-sunscreen-7-card.png|product-sunscreen-8-card.png'
+      when 'clear-seal'
+        assign gallery_assets = 'product-clear-seal-1-card.png|product-clear-seal-2-card.png|product-clear-seal-3-card.png|product-clear-seal-4-card.png|product-clear-seal-5-card.png|product-clear-seal-6-card.png|product-clear-seal-7-card.png'
+      when 'active-boba-encapsulated-cream-acne-prone-skin'
+        assign gallery_assets = 'product-active-boba-1-card.png|product-active-boba-2-card.png|product-active-boba-3-card.png|product-active-boba-4-card.png|product-active-boba-5-card.png|product-active-boba-6-card.png|product-active-boba-7-card.png|product-active-boba-8-card.png|product-active-boba-9-card.png|product-active-boba-10-card.png'
+      when 'project-skin-complete-4-step-skincare-routine-kit'
+        assign gallery_assets = 'project-skin-routine-kit.png|project-skin-routine-kit.jpg'
+    endcase
+  endif
+%}
+{% liquid
   assign gallery_list = gallery_assets | split: '|'
   assign gallery_count = 0
   if gallery_assets != blank
@@ -42,50 +72,47 @@
   assign product_step = 'treat'
   assign step_number = blank
   assign step_label = blank
-  assign active_badge = blank
 
   case p.handle
     when 'refreshing-cleanser-acne-prone-skin'
       assign product_step = 'cleanse'
       assign step_number = '01'
       assign step_label = 'CLEANSE'
-      assign active_badge = '2% Salicylic Acid (BHA)'
     when '5-niacinamide-serum-acne-prone-skin'
       assign product_step = 'treat'
       assign step_number = '02'
       assign step_label = 'TREAT'
-      assign active_badge = '5% Niacinamide + Zinc PCA'
     when 'clear-seal'
       assign product_step = 'treat'
       assign step_number = '02'
       assign step_label = 'SPOT TREAT'
-      assign active_badge = 'Liquid Hydrocolloid Shield'
     when 'active-boba-encapsulated-cream-acne-prone-skin'
       assign product_step = 'treat'
       assign step_number = '02'
       assign step_label = 'NIGHT TREAT'
-      assign active_badge = 'Micro-Encapsulated Actives'
     when 'calming-moisturiser-acne-prone-skin'
       assign product_step = 'moisturise'
       assign step_number = '03'
       assign step_label = 'MOISTURISE'
-      assign active_badge = 'Ceramide NP Barrier Complex'
     when 'protecting-sunscreen-acne-prone-skin'
       assign product_step = 'protect'
       assign step_number = '04'
       assign step_label = 'PROTECT'
-      assign active_badge = 'SPF 50+ PA++++ Hybrid'
     when 'project-skin-complete-4-step-skincare-routine-kit'
       assign product_step = 'routine'
       assign step_number = 'SYSTEM'
       assign step_label = '4-STEP REGIMEN'
-      assign active_badge = 'Complete Routine System'
   endcase
+
+  capture active_badge
+    render 'product-active-line', product: p
+  endcapture
+  assign active_badge = active_badge | strip
 %}
 {% capture card_palette %}{% render 'product-palette-name', product: p %}{% endcapture %}
 {% assign card_palette = card_palette | strip %}
 <article
-  class="product-card ps-product{% if simple_media %} ps-product--edu{% endif %}{% if has_gallery %} has-card-gallery{% endif %}"
+  class="product-card ps-product{% if simple_media %} ps-product--edu{% endif %}{% if compact_shop %} ps-product--compact{% endif %}{% if has_gallery %} has-card-gallery{% endif %}"
   style="--card-ratio:{% case ratio %}{% when 'square' %}1/1{% when 'landscape' %}4/3{% else %}3/4{% endcase %}"
   data-product-palette="{{ card_palette }}"
   data-product-step="{{ product_step }}"
@@ -103,10 +130,10 @@
         {% if gallery_assets != blank %}
           {% assign first_asset = gallery_list | first %}
           <img
-            class="product-card__primary ps-product__image ps-product__gallery-image is-active"
+            class="product-card__primary ps-product__image ps-product__gallery-image is-active{% if compact_shop and packshot_asset != blank %} ps-product__image--packshot{% endif %}"
             src="{{ first_asset | asset_url }}"
-            width="756"
-            height="1024"
+            width="{% if compact_shop and packshot_asset != blank %}900{% else %}756{% endif %}"
+            height="{% if compact_shop and packshot_asset != blank %}900{% else %}1024{% endif %}"
             loading="lazy"
             alt="{{ p.title | escape }}"
           >
@@ -184,53 +211,6 @@
     </purity-card-gallery>
     {% endif %}
 
-    {% if step_label != blank %}
-      <div class="ps-card-step-badge" aria-label="Step {{ step_number }}: {{ step_label }}">
-        {% if step_number != blank %}<span class="ps-card-step-badge__num">{{ step_number }}</span>{% endif %}
-        <span class="ps-card-step-badge__label">{{ step_label }}</span>
-      </div>
-    {% endif %}
-
-    {% if active_badge != blank %}
-      <div class="ps-card-active-badge">
-        <span>{{ active_badge }}</span>
-      </div>
-    {% endif %}
-  </div>
-
-  <div class="product-card__content ps-product__content">
-    {% if settings.card_tags %}
-      <div class="ps-product__tags">
-        {% if p.type != blank %}
-          <span>{{ p.type }}</span>
-        {% endif %}
-        {% assign shown_tags = 0 %}
-        {% for tag in card_tags %}
-          {% assign tag_down = tag | downcase %}
-          {% if tag_down contains 'badge:' or tag_down contains 'label:' %}
-            {% continue %}
-          {% endif %}
-          {% if p.type != blank and tag == p.type %}
-            {% continue %}
-          {% endif %}
-          {% if shown_tags >= 2 %}
-            {% break %}
-          {% endif %}
-          <span>{{ tag }}</span>
-          {% assign shown_tags = shown_tags | plus: 1 %}
-        {% endfor %}
-      </div>
-    {% endif %}
-
-    {% if settings.card_vendor and p.vendor != blank and p.vendor != shop.name %}
-      <small class="product-card__vendor">{{ p.vendor }}</small>
-    {% endif %}
-
-    {% capture card_display_title %}{% render 'product-display-title', product: p %}{% endcapture %}
-    {% capture card_concern_line %}{% render 'product-concern-line', product: p %}{% endcapture %}
-    {% assign card_display_title = card_display_title | strip %}
-    {% assign card_concern_line = card_concern_line | strip %}
-
     {% liquid
       assign variant_size = blank
       if p.selected_or_first_available_variant.title != blank and p.selected_or_first_available_variant.title != 'Default Title'
@@ -238,57 +218,125 @@
       else
         case p.handle
           when 'project-skin-complete-4-step-skincare-routine-kit'
-            assign variant_size = '4-Piece Full Regimen'
+            assign variant_size = '4-Piece'
           when 'clear-seal'
             assign variant_size = '20 ml'
           when '5-niacinamide-serum-acne-prone-skin'
             assign variant_size = '30 ml'
           when 'calming-moisturiser-acne-prone-skin'
-            assign variant_size = '60 gms'
+            assign variant_size = '60 g'
           when 'protecting-sunscreen-acne-prone-skin'
-            assign variant_size = '60 gms'
+            assign variant_size = '60 g'
           when 'refreshing-cleanser-acne-prone-skin'
             assign variant_size = '100 ml'
           when 'active-boba-encapsulated-cream-acne-prone-skin'
-            assign variant_size = '70 gms'
+            assign variant_size = '70 g'
         endcase
       endif
 
       assign card_rating_score = '5.0'
-      assign card_review_count = '(1)'
+      assign card_review_count = '1'
       case p.handle
         when '5-niacinamide-serum-acne-prone-skin'
-          assign card_review_count = '(2)'
+          assign card_review_count = '2'
         when 'calming-moisturiser-acne-prone-skin'
-          assign card_review_count = '(2)'
+          assign card_review_count = '2'
         when 'refreshing-cleanser-acne-prone-skin'
-          assign card_review_count = '(2)'
+          assign card_review_count = '2'
         when 'clear-seal'
-          assign card_review_count = '(1)'
+          assign card_review_count = '1'
         when 'protecting-sunscreen-acne-prone-skin'
-          assign card_review_count = '(1)'
+          assign card_review_count = '1'
         when 'active-boba-encapsulated-cream-acne-prone-skin'
-          assign card_review_count = '(1)'
+          assign card_review_count = '1'
         when 'project-skin-complete-4-step-skincare-routine-kit'
           assign card_rating_score = '4.9'
-          assign card_review_count = '(9+ reviews)'
+          assign card_review_count = '9+'
       endcase
     %}
+
+    {% unless compact_shop %}
+      {% if step_label != blank %}
+        <div class="ps-card-step-badge" aria-label="Step {{ step_number }}: {{ step_label }}">
+          {% if step_number != blank %}<span class="ps-card-step-badge__num">{{ step_number }}</span>{% endif %}
+          <span class="ps-card-step-badge__label">{{ step_label }}</span>
+        </div>
+      {% endif %}
+
+      {% if active_badge != blank %}
+        <div class="ps-card-active-badge">
+          <span>{{ active_badge }}</span>
+        </div>
+      {% endif %}
+    {% endunless %}
+
+    {% if compact_shop %}
+      <div class="ps-product__rating-pill" aria-label="{{ card_rating_score }} out of 5 from {{ card_review_count }} reviews">
+        <span class="ps-product__rating-pill__star" aria-hidden="true">★</span>
+        <strong class="ps-product__rating-pill__score">{{ card_rating_score }}</strong>
+        <span class="ps-product__rating-pill__count">({{ card_review_count }})</span>
+      </div>
+      {% if variant_size != blank %}
+        <span class="ps-product__size-pill">{{ variant_size }}</span>
+      {% endif %}
+    {% endif %}
+  </div>
+
+  <div class="product-card__content ps-product__content">
+    {% unless compact_shop %}
+      {% if settings.card_tags %}
+        <div class="ps-product__tags">
+          {% if p.type != blank %}
+            <span>{{ p.type }}</span>
+          {% endif %}
+          {% assign shown_tags = 0 %}
+          {% for tag in card_tags %}
+            {% assign tag_down = tag | downcase %}
+            {% if tag_down contains 'badge:' or tag_down contains 'label:' %}
+              {% continue %}
+            {% endif %}
+            {% if p.type != blank and tag == p.type %}
+              {% continue %}
+            {% endif %}
+            {% if shown_tags >= 2 %}
+              {% break %}
+            {% endif %}
+            <span>{{ tag }}</span>
+            {% assign shown_tags = shown_tags | plus: 1 %}
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% if settings.card_vendor and p.vendor != blank and p.vendor != shop.name %}
+        <small class="product-card__vendor">{{ p.vendor }}</small>
+      {% endif %}
+    {% endunless %}
+
+    {% capture card_display_title %}{% render 'product-display-title', product: p %}{% endcapture %}
+    {% capture card_concern_line %}{% render 'product-concern-line', product: p %}{% endcapture %}
+    {% assign card_display_title = card_display_title | strip %}
+    {% assign card_concern_line = card_concern_line | strip %}
+
+    {% if compact_shop and step_label != blank %}
+      <span class="ps-product__step-tag">{{ step_label | downcase | capitalize }}</span>
+    {% endif %}
 
     <h3 class="product-card__title ps-product__title">
       <a href="{{ p.url }}">{{ card_display_title }}</a>
     </h3>
 
-    <div class="ps-product__rating" aria-label="{{ card_rating_score }} out of 5 stars">
-      <span class="ps-product__rating-stars" aria-hidden="true">★★★★★</span>
-      <span class="ps-product__rating-score">{{ card_rating_score }}</span>
-      <span class="ps-product__rating-count">{{ card_review_count }}</span>
-      {% if p.metafields.judgeme.badge != blank %}
-        <div class="jdgm-widget jdgm-preview-badge ps-product__judgeme-badge" data-id="{{ p.id }}" style="display:none;">
-          {{ p.metafields.judgeme.badge }}
-        </div>
-      {% endif %}
-    </div>
+    {% unless compact_shop %}
+      <div class="ps-product__rating" aria-label="{{ card_rating_score }} out of 5 stars">
+        <span class="ps-product__rating-stars" aria-hidden="true">★★★★★</span>
+        <span class="ps-product__rating-score">{{ card_rating_score }}</span>
+        <span class="ps-product__rating-count">({{ card_review_count }})</span>
+        {% if p.metafields.judgeme.badge != blank %}
+          <div class="jdgm-widget jdgm-preview-badge ps-product__judgeme-badge" data-id="{{ p.id }}" style="display:none;">
+            {{ p.metafields.judgeme.badge }}
+          </div>
+        {% endif %}
+      </div>
+    {% endunless %}
 
     <p class="ps-product__concern">{% if card_concern_line != blank %}{{ card_concern_line }}{% else %}&nbsp;{% endif %}</p>
 
@@ -300,9 +348,11 @@
             <s class="ps-product__compare-price">{{ p.compare_at_price | money }}</s>
           {% endif %}
         </div>
-        {% if variant_size != blank %}
-          <span class="ps-product__size-badge">{{ variant_size }}</span>
-        {% endif %}
+        {% unless compact_shop %}
+          {% if variant_size != blank %}
+            <span class="ps-product__size-badge">{{ variant_size }}</span>
+          {% endif %}
+        {% endunless %}
       </div>
 
       {% if settings.card_quick_add and p.available %}

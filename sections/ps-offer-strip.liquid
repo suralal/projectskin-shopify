@@ -1,0 +1,62 @@
+{%- comment -%}
+  Always-on offer strip, designed to sit directly under the hero.
+
+  The hero is a rotating carousel, so an offer placed inside a slide is only on
+  screen for a fraction of each rotation. This strip restates the live offer at
+  the moment purchase intent forms, and never rotates away.
+{%- endcomment -%}
+{%- liquid
+  assign offer_text = section.settings.text | strip
+  assign offer_code = section.settings.code | strip
+  assign offer_note = section.settings.note | strip
+  assign offer_eyebrow = section.settings.eyebrow | strip
+-%}
+{%- if offer_text != blank -%}
+  {%- capture offer_body -%}
+    {%- if offer_eyebrow != blank -%}
+      <span class="ps-offer-strip__eyebrow"><span class="ps-offer-strip__dot" aria-hidden="true"></span>{{ offer_eyebrow }}</span>
+    {%- endif -%}
+    <span class="ps-offer-strip__text">{{ offer_text }}</span>
+    {%- if offer_code != blank -%}
+      <span class="ps-offer-strip__code">{{ offer_code }}</span>
+    {%- endif -%}
+    {%- if offer_note != blank -%}
+      <span class="ps-offer-strip__note">{{ offer_note }}</span>
+    {%- endif -%}
+  {%- endcapture -%}
+  <div
+    class="ps-offer-strip ps-offer-strip--{{ section.settings.tone }}"
+    style="--ps-offer-pad-top: {{ section.settings.padding_top }}px; --ps-offer-pad-bottom: {{ section.settings.padding_bottom }}px"
+  >
+    <div class="ps-wrap">
+      {%- if section.settings.link != blank -%}
+        <a class="ps-offer-strip__inner" href="{{ section.settings.link }}">{{ offer_body }}</a>
+      {%- else -%}
+        <div class="ps-offer-strip__inner">{{ offer_body }}</div>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Offer strip",
+  "tag": "section",
+  "class": "section-wrapper",
+  "settings": [
+    { "type": "paragraph", "content": "Sits under the hero and stays visible. Leave Offer text empty to hide the strip entirely." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Limited time" },
+    { "type": "text", "id": "text", "label": "Offer text", "default": "15% off your first routine" },
+    { "type": "text", "id": "code", "label": "Discount code", "info": "Leave empty for an automatic discount with no code." },
+    { "type": "text", "id": "note", "label": "Reassurance note", "default": "Applied automatically at checkout" },
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "select", "id": "tone", "label": "Tone", "default": "accent", "options": [
+      { "value": "accent", "label": "Accent" },
+      { "value": "neutral", "label": "Neutral" }
+    ] },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 4 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 8 }
+  ],
+  "presets": [{ "name": "Offer strip" }]
+}
+{% endschema %}

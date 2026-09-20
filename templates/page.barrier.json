@@ -4,9 +4,8 @@
       "type": "ps-concern-landing",
       "settings": {
         "concern_key": "barrier",
-        "primary_label": "See the mechanism",
-        "secondary_label": "Shop the range",
-        "secondary_link": "/collections/all"
+        "primary_label": "Shop barrier products",
+        "secondary_label": "How it works"
       }
     }
   },

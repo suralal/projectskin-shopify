@@ -25,9 +25,10 @@
         </div>
       </div>
       <div class="ps-ed__media">
+        {% assign ed_hero_fallback = section.settings.fallback_asset | default: 'project-skin-philosophy-people.jpg' %}
         {% render 'purity-image',
           image: section.settings.image,
-          fallback_asset: section.settings.fallback_asset | default: 'project-skin-philosophy-people.jpg',
+          fallback_asset: ed_hero_fallback,
           fallback_width: 880,
           fallback_height: 1100,
           alt: section.settings.heading,
@@ -68,9 +69,10 @@
     <div class="ps-ed__section ps-ed__section--soft">
       <div class="ps-ed__wrap ps-ed__split">
         <div class="ps-ed__media">
+          {% assign ed_split_fallback = section.settings.split_fallback | default: 'psr-science-mission-scan.jpg' %}
           {% render 'purity-image',
             image: section.settings.split_image,
-            fallback_asset: section.settings.split_fallback | default: 'psr-science-mission-scan.jpg',
+            fallback_asset: ed_split_fallback,
             fallback_width: 1400,
             fallback_height: 1000,
             alt: section.settings.split_heading,

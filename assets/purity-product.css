@@ -16,7 +16,7 @@ body.page-type-product,
 .pdp-gram {
   background: #fff;
   color: #252422;
-  font-family: "Instrument Sans", "Purity Sans", var(--font-body-family), sans-serif;
+  font-family: var(--font-body-family);
   font-size: 16px;
   font-weight: 500;
   line-height: 1.625;
@@ -320,7 +320,7 @@ body.page-type-product,
 .pdp-concern {
   margin: 0 0 8px;
   color: var(--pdp-accent, #1f5146);
-  font-family: "Instrument Sans", "Purity Sans", var(--font-body-family), sans-serif;
+  font-family: var(--font-body-family);
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -330,14 +330,14 @@ body.page-type-product,
   margin: 0 0 14px;
   max-width: 38ch;
   color: #4f4e4a;
-  font-family: "Instrument Sans", "Purity Sans", var(--font-body-family), sans-serif;
+  font-family: var(--font-body-family);
   font-size: 15px;
   font-weight: 500;
   line-height: 1.45;
 }
 .pdp-info__header h1 {
   margin: 0 0 10px;
-  font-family: Fraunces, "Purity Editorial", var(--font-heading-family), Georgia, serif;
+  font-family: var(--font-heading-family);
   font-size: clamp(30px, calc(30px + (16 * ((100vw - 575px) / 835))), 46px);
   font-style: italic;
   font-weight: 400;
@@ -355,7 +355,7 @@ body.page-type-product,
 .pdp-edu > .pdp-eyebrow { margin: 0 0 6px; }
 .pdp-edu > h2 {
   margin: 0 0 18px;
-  font-family: Fraunces, "Purity Editorial", var(--font-heading-family), Georgia, serif;
+  font-family: var(--font-heading-family);
   font-size: clamp(22px, 2.4vw, 28px);
   font-style: italic;
   font-weight: 400;
@@ -391,7 +391,7 @@ body.page-type-product,
   text-transform: uppercase;
 }
 .pdp-edu__card strong {
-  font-family: "Instrument Sans", "Purity Sans", var(--font-body-family), sans-serif;
+  font-family: var(--font-body-family);
   font-size: 15px;
   font-weight: 700;
   line-height: 1.3;
@@ -424,7 +424,7 @@ body.page-type-product,
 }
 .pdp-outcome strong {
   color: var(--pdp-accent, #1f5146);
-  font-family: "Instrument Sans", "Purity Sans", sans-serif;
+  font-family: var(--font-body-family);
   font-size: 22px;
   font-weight: 700;
   line-height: 1.1;
@@ -462,7 +462,7 @@ body.page-type-product,
 }
 .pdp-experience__card h3 {
   margin: 0 0 8px;
-  font-family: Fraunces, "Purity Editorial", Georgia, serif;
+  font-family: var(--font-heading-family);
   font-size: 24px;
   font-style: italic;
   font-weight: 400;
@@ -527,7 +527,7 @@ body.page-type-product,
 }
 .pdp-diff__card h3 {
   margin: 0 0 12px;
-  font-family: Fraunces, "Purity Editorial", Georgia, serif;
+  font-family: var(--font-heading-family);
   font-size: 26px;
   font-style: italic;
   font-weight: 400;
@@ -665,7 +665,7 @@ body.page-type-product,
 
 .pdp-diff-tabs .pdp-experience__card h3 {
   margin: 0 0 12px;
-  font-family: Fraunces, "Purity Editorial", Georgia, serif;
+  font-family: var(--font-heading-family);
   font-size: 26px;
   font-style: italic;
   font-weight: 400;
@@ -764,7 +764,7 @@ body.page-type-product,
 }
 .pdp-matrix-title {
   margin: 0 0 10px;
-  font-family: Fraunces, "Purity Editorial", Georgia, serif;
+  font-family: var(--font-heading-family);
   font-size: clamp(26px, 3.2vw, 36px);
   font-style: italic;
   font-weight: 400;
@@ -940,7 +940,7 @@ body.page-type-product,
   flex-wrap: wrap;
   gap: 7px;
   margin-bottom: 20px;
-  font-family: "Instrument Sans", "Purity Sans", var(--font-body-family), sans-serif;
+  font-family: var(--font-body-family);
   font-size: 16px;
   font-weight: 500;
   line-height: 1.625;
@@ -989,7 +989,7 @@ body.page-type-product,
 }
 .pdp-price {
   margin-bottom: 5px;
-  font-family: "Instrument Sans", "Purity Sans", var(--font-body-family), sans-serif;
+  font-family: var(--font-body-family);
   font-size: 24px;
   font-weight: 400;
   line-height: normal;
@@ -1002,7 +1002,7 @@ body.page-type-product,
 .pdp-swatches legend,
 .pdp-variants legend {
   margin-bottom: 10px;
-  font-family: "Instrument Sans", "Purity Sans", var(--font-body-family), sans-serif;
+  font-family: var(--font-body-family);
   font-size: 16px;
   font-weight: 500;
 }
@@ -1071,7 +1071,7 @@ body.page-type-product,
   background: var(--pdp-accent, #1f5146);
   color: #fff;
   padding: 11px 28px;
-  font-family: "Instrument Sans", "Purity Sans", var(--font-body-family), sans-serif;
+  font-family: var(--font-body-family);
   font-size: 16px;
   font-weight: 500;
   letter-spacing: 0;
@@ -1089,7 +1089,7 @@ body.page-type-product,
   border-radius: 999px;
   background: #fff;
   color: var(--pdp-accent, #1f5146);
-  font-family: "Instrument Sans", "Purity Sans", var(--font-body-family), sans-serif;
+  font-family: var(--font-body-family);
   font-size: 16px;
   font-weight: 500;
   letter-spacing: 0;
@@ -1111,7 +1111,7 @@ body.page-type-product,
 .pdp-benefits { margin: 25px 0; padding: 20px; border: 1px solid #ded9d0; border-radius: 9px; }
 .pdp-benefits h2 {
   margin: 0;
-  font-family: Fraunces, "Purity Editorial", var(--font-heading-family), Georgia, serif;
+  font-family: var(--font-heading-family);
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
@@ -1121,7 +1121,7 @@ body.page-type-product,
 .pdp-action h2,
 .pdp-pairs h2 {
   margin: 0;
-  font-family: Fraunces, "Purity Editorial", var(--font-heading-family), Georgia, serif;
+  font-family: var(--font-heading-family);
   font-size: 22px;
   font-style: italic;
   font-weight: 400;
@@ -1159,7 +1159,7 @@ body.page-type-product,
 .pdp-pickup { display: flex; gap: 12px; margin: 24px 0; padding: 16px 0; border-top: 1px solid #e3ded5; border-bottom: 1px solid #e3ded5; }
 .pdp-pickup__pin { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--pdp-accent-mist, #eef4f1); color: var(--pdp-accent, #1f5146); }
 .pdp-pickup strong {
-  font-family: "Instrument Sans", "Purity Sans", var(--font-body-family), sans-serif;
+  font-family: var(--font-body-family);
   font-size: 16px;
   font-weight: 500;
 }
@@ -1180,7 +1180,7 @@ body.page-type-product,
   min-height: 54px;
   cursor: pointer;
   list-style: none;
-  font-family: Fraunces, "Purity Editorial", var(--font-heading-family), Georgia, serif;
+  font-family: var(--font-heading-family);
   font-size: 22px;
   font-style: italic;
   font-weight: 400;
@@ -1193,7 +1193,7 @@ body.page-type-product,
 .pdp-accordions summary span,
 .pdp-result-accordions summary span,
 .pdp-faq__items summary span {
-  font-family: "Instrument Sans", "Purity Sans", sans-serif;
+  font-family: var(--font-body-family);
   font-size: 18px;
   font-style: normal;
   font-weight: 400;
@@ -1207,7 +1207,7 @@ body.page-type-product,
 .pdp-faq__items details > div {
   padding: 0 28px 18px 0;
   color: #676159;
-  font-family: "Instrument Sans", "Purity Sans", var(--font-body-family), sans-serif;
+  font-family: var(--font-body-family);
   font-size: 16px;
   font-weight: 500;
   line-height: 1.625;
@@ -1229,7 +1229,7 @@ body.page-type-product,
 }
 .pdp-faq__items summary {
   padding: 18px 22px;
-  font-family: "Instrument Sans", "Purity Sans", sans-serif;
+  font-family: var(--font-body-family);
   font-size: 16px;
   font-weight: 600;
   font-style: normal;
@@ -1251,7 +1251,7 @@ body.page-type-product,
 .pdp-pair strong {
   display: block;
   overflow: hidden;
-  font-family: "Instrument Sans", "Purity Sans", var(--font-body-family), sans-serif;
+  font-family: var(--font-body-family);
   font-size: 16px;
   font-weight: 500;
   text-overflow: ellipsis;
@@ -1265,7 +1265,7 @@ body.page-type-product,
   border-radius: 999px;
   background: var(--pdp-accent, #1f5146);
   color: #fff;
-  font-family: "Instrument Sans", "Purity Sans", sans-serif;
+  font-family: var(--font-body-family);
   font-size: 12px;
   font-weight: 500;
 }
@@ -1381,7 +1381,7 @@ body.page-type-product,
   border-radius: 999px;
   background: #fff;
   color: #1d1d1f;
-  font-family: "Instrument Sans", "Purity Sans", sans-serif;
+  font-family: var(--font-body-family);
   font-size: 13px;
   font-weight: 500;
   line-height: 1;
@@ -1465,7 +1465,7 @@ body.page-type-product,
 .pdp-question-dialog { padding: 38px; }
 .pdp-question-dialog h2 {
   margin: 0 0 24px;
-  font-family: Fraunces, "Purity Editorial", var(--font-heading-family), Georgia, serif;
+  font-family: var(--font-heading-family);
   font-size: 40px;
   font-style: italic;
   font-weight: 400;
@@ -1491,7 +1491,7 @@ body.page-type-product,
 .pdp-philosophy h2,
 .pdp-faq h2 {
   margin: 0;
-  font-family: Fraunces, "Purity Editorial", var(--font-heading-family), Georgia, serif;
+  font-family: var(--font-heading-family);
   font-size: clamp(44px, 4vw, 62px);
   font-style: italic;
   font-weight: 400;
@@ -1525,7 +1525,7 @@ body.page-type-product,
   min-height: 70px;
   padding: 0 68px;
   color: var(--pdp-accent, #1f5146);
-  font-family: Fraunces, "Purity Editorial", var(--font-heading-family), Georgia, serif;
+  font-family: var(--font-heading-family);
   font-size: 18px;
   font-style: italic;
   font-weight: 400;
@@ -1538,7 +1538,7 @@ body.page-type-product,
   height: 20px;
   border: 1px solid var(--pdp-accent, #1f5146);
   border-radius: 50%;
-  font-family: "Instrument Sans", "Purity Sans", sans-serif;
+  font-family: var(--font-body-family);
   font-size: 10px;
   font-style: normal;
   font-weight: 500;
@@ -1555,7 +1555,7 @@ body.page-type-product,
   bottom: 21px;
   left: 24px;
   color: #fff;
-  font-family: Fraunces, "Purity Editorial", var(--font-heading-family), Georgia, serif;
+  font-family: var(--font-heading-family);
   font-size: 25px;
   font-style: italic;
   font-weight: 400;
@@ -1641,7 +1641,7 @@ body.page-type-product,
 }
 .pdp-actives__head h2 {
   margin: 0;
-  font-family: "Instrument Sans", "Purity Sans", sans-serif;
+  font-family: var(--font-body-family);
   font-size: clamp(28px, 3vw, 40px);
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -1691,7 +1691,7 @@ body.page-type-product,
   text-align: center;
 }
 .pdp-active-tile__overlay strong {
-  font-family: "Instrument Sans", "Purity Sans", sans-serif;
+  font-family: var(--font-body-family);
   font-size: clamp(20px, 2.2vw, 28px);
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -1758,7 +1758,7 @@ body.page-type-product,
 }
 .pdp-active-dialog h3 {
   margin: 0 0 12px;
-  font-family: Fraunces, "Purity Editorial", Georgia, serif;
+  font-family: var(--font-heading-family);
   font-size: 34px;
   font-style: italic;
   font-weight: 400;
@@ -1807,7 +1807,7 @@ body.page-type-product,
 }
 .pdp-reviews-head h2 {
   margin: 0;
-  font-family: Fraunces, "Purity Editorial", Georgia, serif;
+  font-family: var(--font-heading-family);
   font-size: clamp(38px, 4.2vw, 54px);
   font-style: italic;
   font-weight: 400;
@@ -1835,7 +1835,7 @@ body.page-type-product,
   border: 1px solid #111827;
   border-radius: 9999px;
   padding: 10px 24px;
-  font-family: "Instrument Sans", sans-serif;
+  font-family: var(--font-body-family);
   font-size: 14px;
   font-weight: 500;
   letter-spacing: 0.01em;
@@ -1886,7 +1886,7 @@ body.page-type-product,
   width: min(1140px, calc(100% - 48px));
   margin: 0 auto;
   padding-inline: 16px;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font-system-family);
   color: #111827;
 }
 
@@ -1895,7 +1895,7 @@ body.page-type-product,
   margin-bottom: 36px;
 }
 .phd-reviews-head h2 {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  font-family: var(--font-system-family) !important;
   font-size: clamp(26px, 3vw, 34px) !important;
   font-weight: 500 !important;
   font-style: normal !important;
@@ -2426,7 +2426,7 @@ body.page-type-product,
   display: flex !important;
   align-items: center !important;
   gap: 8px !important;
-  font-family: "Instrument Sans", sans-serif !important;
+  font-family: var(--font-body-family) !important;
 }
 .jdgm-rev-widg__summary-average {
   font-size: 22px !important;
@@ -2494,7 +2494,7 @@ body.page-type-product,
   position: fixed;
   inset: 0;
   z-index: 2147483647 !important;
-  font-family: var(--font-body-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif) !important;
+  font-family: var(--font-body-family) !important;
 }
 
 .jdgm-review-widget-modal:not([style*="display: none"]):not([style*="display:none"]),
@@ -2554,7 +2554,7 @@ body.page-type-product,
 }
 
 .jdgm-write-review-modal__product-title {
-  font-family: Fraunces, "Purity Editorial", Georgia, serif !important;
+  font-family: var(--font-heading-family) !important;
   font-size: 19px !important;
   font-weight: 500 !important;
   color: #111827 !important;
@@ -2700,7 +2700,7 @@ body.page-type-product,
 }
 .pdp-reviews-fallback__score strong {
   display: block;
-  font-family: Fraunces, "Purity Editorial", var(--font-heading-family), Georgia, serif;
+  font-family: var(--font-heading-family);
   font-size: clamp(48px, 6vw, 64px);
   font-style: italic;
   font-weight: 400;
@@ -2854,7 +2854,7 @@ body.page-type-product,
 }
 .pdp-reviews-fallback__card h3 {
   margin: 0;
-  font-family: Fraunces, "Purity Editorial", var(--font-heading-family), Georgia, serif;
+  font-family: var(--font-heading-family);
   font-size: 20px;
   font-style: italic;
   font-weight: 400;
@@ -2926,7 +2926,7 @@ body.page-type-product,
   text-align: center;
 }
 .pdp-related .pdp-section-head h2 {
-  font-family: Fraunces, Georgia, serif;
+  font-family: var(--font-heading-family);
   font-size: clamp(28px, 2.8vw, 40px);
   font-style: italic;
   font-weight: 400;
@@ -3056,7 +3056,7 @@ body.page-type-product,
 }
 .pdp-steps .pdp-step h3 {
   margin: 0 0 6px;
-  font-family: Fraunces, "Purity Editorial", var(--font-heading-family), Georgia, serif;
+  font-family: var(--font-heading-family);
   font-size: 19px;
   font-style: italic;
   font-weight: 400;
@@ -3111,7 +3111,7 @@ body.page-type-product,
 .pdp-step h3,
 .pdp-commitments h3 {
   margin: 0 0 12px;
-  font-family: Fraunces, "Purity Editorial", var(--font-heading-family), Georgia, serif;
+  font-family: var(--font-heading-family);
   font-size: 22px;
   font-style: italic;
   font-weight: 400;
@@ -3143,18 +3143,18 @@ body.page-type-product,
   gap: 35px;
   min-height: 79px;
   padding: 0 34px;
-  font-family: Fraunces, "Purity Editorial", var(--font-heading-family), Georgia, serif;
+  font-family: var(--font-heading-family);
   font-size: 20px;
   font-style: italic;
   font-weight: 400;
   white-space: nowrap;
 }
-.pdp-text-marquee b { font-family: "Instrument Sans", "Purity Sans", sans-serif; font-size: 10px; font-style: normal; }
+.pdp-text-marquee b { font-family: var(--font-body-family); font-size: 10px; font-style: normal; }
 .pdp-reviews__summary { display: flex; align-items: flex-end; justify-content: space-between; padding-bottom: 28px; border-bottom: 1px solid #ded9d0; }
 .pdp-reviews__summary p { margin: 0 0 6px; font-size: 16px; font-weight: 500; }
 .pdp-reviews__summary strong {
   display: block;
-  font-family: Fraunces, "Purity Editorial", var(--font-heading-family), Georgia, serif;
+  font-family: var(--font-heading-family);
   font-size: 56px;
   font-style: italic;
   font-weight: 400;
@@ -3170,7 +3170,7 @@ body.page-type-product,
   background: var(--pdp-accent, #1f5146);
   color: #fff;
   padding: 0 22px;
-  font-family: "Instrument Sans", "Purity Sans", sans-serif;
+  font-family: var(--font-body-family);
   font-size: 16px;
   font-weight: 500;
 }
@@ -3227,6 +3227,12 @@ body.page-type-product,
 
 @media (max-width: 899px) {
   .page-width-pdp { width: min(100% - 36px, 760px); }
+  /* Sticky ATC is redundant below desktop: primary ATC opens Shopflo Flo Cart,
+     and the bar collides with WhatsApp + bottom trust content. */
+  .pdp-sticky-atc {
+    display: none !important;
+    pointer-events: none !important;
+  }
   .pdp-breadcrumb { min-height: 48px; }
   .pdp-main__grid { grid-template-columns: 1fr; gap: 34px; }
   .pdp-gallery { flex-wrap: nowrap; width: 100vw; margin-left: calc(50% - 50vw); padding: 0 14px 5px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
@@ -3324,12 +3330,6 @@ body.page-type-product,
   .pdp-philosophy__media { min-height: 300px; }
   .pdp-faq__grid { gap: 32px; }
   .pdp-gram__rail { grid-auto-columns: 72vw; }
-  .pdp-sticky-atc { bottom: 10px; padding: 8px; }
-  .pdp-sticky-atc__inner { grid-template-columns: 1fr auto; gap: 8px; }
-  .pdp-sticky-atc__product img { display: none; }
-  .pdp-sticky-atc form { display: block; }
-  .pdp-sticky-atc form .pdp-quantity { display: none; }
-  .pdp-sticky-atc .pdp-atc { min-width: 150px; padding-inline: 18px; font-size: 14px; }
   .pdp-question-dialog { padding: 34px 20px 24px; }
 }
 
@@ -3343,3 +3343,181 @@ body.page-type-product,
 }
 
 /* pdp-type-sync */
+
+/* Dots are a phone-width affordance only; the thumbnail rail serves desktop. */
+.pdp-thumbnail-gallery__dots { display: none; }
+
+/* The active, stated directly under the product name.
+   Named __actives, not .pdp-actives — that bare class is the actives SECTION
+   further down the page and styling it here restyled the whole section. */
+.pdp-info__actives {
+  margin: 6px 0 0;
+  color: var(--psr-forest, #0f6e56);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+/* ===========================================================================
+   PDP phone-width commerce layer.
+
+   Measured before this block at 402x874: gallery occupied 578px (66% of the
+   first screen), price landed 94px below the fold and Add to Cart 325px below
+   it, with no sticky bar to fall back on — one reachable purchase control on a
+   10,525px page. These rules reclaim the fold and keep a buy button on screen.
+   =========================================================================== */
+@media (max-width: 899px) {
+  /* --- Sticky purchase bar, matching the benchmark ------------------------
+     Full-bleed and flush to the bottom edge; price large on the left, one wide
+     uppercase button on the right. No thumbnail, no product name, no quantity
+     stepper — the bar answers "how much" and "buy" and nothing else. On phones
+     it is present from load rather than appearing after the main form scrolls
+     away, because it is the primary purchase control at this width. */
+  .pdp-sticky-atc {
+    display: block !important;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    margin: 0;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+    border: 0;
+    border-top: 1px solid #e6e1d9;
+    border-radius: 0;
+    background: #fff;
+    box-shadow: 0 -6px 24px rgba(35, 31, 26, .08);
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto !important;
+  }
+  /* Out-specifies .pdp-main--thumbnails .pdp-sticky-atc__inner. */
+  /* Price left with room to breathe, button right at its natural size — the
+     reference gives the button ~40% of the bar, not two thirds. */
+  .pdp-main--thumbnails .pdp-sticky-atc__inner,
+  .pdp-sticky-atc__inner {
+    grid-template-columns: 1fr auto;
+    gap: 14px;
+    align-items: center;
+  }
+  .pdp-sticky-atc__product { display: block; min-width: 0; }
+  /* The name is already the H1; repeating it here only steals width. */
+  .pdp-sticky-atc__product img,
+  .pdp-sticky-atc__product strong { display: none; }
+  .pdp-sticky-atc__product span {
+    display: block;
+    color: #2c2c2a;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+  .pdp-sticky-atc form { grid-template-columns: minmax(0, 1fr); }
+  /* Quantity still posts its default of 1; the stepper lives in the main form. */
+  .pdp-sticky-atc .pdp-quantity { display: none; }
+  .pdp-sticky-atc .pdp-atc {
+    width: auto;
+    min-width: 172px;
+    min-height: 48px;
+    padding-inline: 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+
+  /* --- One purchase control, not three ------------------------------------
+     The sticky bar is always on screen at this width, so the in-page Add to
+     Cart repeated it verbatim — and the price was printed three times in one
+     viewport (body, button label, bar). The in-page row and its quantity
+     stepper go; quantity is adjustable in the cart drawer. Variant selection
+     stays in the page and syncs to the bar's form. */
+  .pdp-buy-row,
+  .pdp-buy-now { display: none; }
+  /* Keep the last of the page clear of a bar that is always on screen. */
+  body.has-sticky-atc { padding-bottom: 74px; }
+
+  /* --- Gallery: dots replace the thumbnail rail ---------------------------
+     The rail cost ~135px and duplicated a swipe gesture that already works.
+     Arrows and the 1/N counter go with it — four affordances for one gallery
+     is three too many on a touch screen. */
+  /* The thumbnail rail and the 1/N counter go; the arrows stay, because the
+     reference keeps them and they are the only non-gesture way to step media. */
+  .pdp-thumbnail-gallery__thumbs,
+  .pdp-thumbnail-gallery__counter { display: none !important; }
+  .pdp-gallery--thumbnails {
+    grid-template-areas: "stage" "dots";
+    gap: 10px;
+  }
+  .pdp-thumbnail-gallery__dots {
+    display: flex;
+    grid-area: dots;
+    align-items: center;
+    /* Centred, not stretched. Filling the column made each dash 34px — twice
+       the reference's — so the indicator read as a segmented bar rather than
+       a discreet position cue. */
+    justify-content: center;
+    gap: 12px;
+    min-height: 14px;
+    padding-inline: 2px;
+  }
+  .pdp-thumbnail-gallery__dot {
+    /* Fixed 17px to match the reference, but allowed to shrink (never grow) so
+       a product with many media still fits the row instead of overflowing. */
+    flex: 0 1 17px;
+    min-width: 5px;
+    height: 3px;
+    padding: 0;
+    border: 0;
+    border-radius: 2px;
+    background: #d7d2cb;
+    transition: background-color 200ms ease;
+  }
+  .pdp-thumbnail-gallery__dot.is-active { background: #2c2c2a; }
+
+  /* --- Buy decision above the explainer ---------------------------------
+     Safari's visible viewport is ~690px, not the 874px screen height, so every
+     line above the price is expensive. The mechanism sentence is a two-line
+     explainer: valuable, but it is not part of the buy decision, so it drops
+     below the price rather than pushing it off screen. */
+  .pdp-info__header { display: flex; flex-direction: column; }
+  .pdp-concern   { order: 1; }
+  .pdp-info__header h1 { order: 2; }
+  .pdp-info__actives { order: 3; }
+  .pdp-rating    { order: 4; }
+  .pdp-price     { order: 5; }
+  .pdp-mechanism { order: 6; }
+  .pdp-tax       { order: 7; }
+
+  /* --- Gallery sized by width, not viewport height ---------------------
+     A vh cap is wrong here: iOS Safari resolves vh against the full screen,
+     ignoring its own chrome, so the box came out ~402px tall inside a ~690px
+     visible viewport and a 3:4 image letterboxed with white side gutters.
+     A square derived from the element's own width is predictable everywhere
+     and fills the column edge to edge, which is what the benchmark does. */
+  .pdp-thumbnail-gallery__stage {
+    aspect-ratio: 1 / 1;
+    height: auto;
+  }
+  .pdp-thumbnail-gallery__slide img {
+    height: 100%;
+    /* The packshots are 4:5 portrait. `cover` in a square stage sliced 90px
+       off the top and bottom of the bottle. `contain` was wrong only while the
+       stage was a short 46vh box, where it letterboxed sideways — in a square
+       it centres the bottle with ~36px either side, invisible against the
+       white stage. */
+    object-fit: contain;
+  }
+}
+
+@media (max-width: 749px) {
+  /* The breadcrumb reads "Home / <the page you are on>" — 48px for no
+     navigational value at phone width. */
+  .pdp-breadcrumb { display: none; }
+}
+
+/* A high score off a handful of reviews reads as no traction, so below the
+   threshold the stars stand alone and Judge.me's count is withheld. */
+.pdp-rating--thin .jdgm-prev-badge__text { display: none !important; }

@@ -65,6 +65,50 @@
     </div>
   </div>
 
+  {% if section.settings.show_series %}
+    <div class="psr-section psr-section--linen">
+      <div class="container">
+        <div class="psr-section__head">
+          <div>
+            <span class="psr-kicker">{{ section.settings.series_eyebrow }}</span>
+            <h2>{{ section.settings.series_heading }}</h2>
+          </div>
+          <p>{{ section.settings.series_text }}</p>
+        </div>
+        <div class="psr-journal-hub__series">
+          {% liquid
+            assign series_handles = 'sebum-and-acne,why-acne-worsens-during-adolescence,microencapsulated-acne-actives-does-delivery-matter,salicylic-acid-for-acne-how-does-it-work,why-acne-causes-post-inflammatory-hyperpigmentation,skincare-and-acne,why-switching-products-every-week-doesnt-help,can-you-combine-acne-actives,acne-myths,types-of-acne' | split: ','
+          %}
+            {% for handle in series_handles %}
+            {% assign series_article = articles[handle] %}
+            {% if series_article == blank %}
+              {% continue %}
+            {% endif %}
+            <a class="psr-journal-hub__series-card" href="{{ series_article.url }}">
+              {% if series_article.image %}
+                <span class="psr-journal-hub__series-media">
+                  {{ series_article.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '400,700,900', sizes: '(min-width: 900px) 22vw, 46vw', alt: series_article.title }}
+                </span>
+              {% endif %}
+              <span class="psr-journal-hub__series-copy">
+                <span class="psr-kicker">Acne literacy</span>
+                <strong>{{ series_article.title }}</strong>
+                <span>{{ series_article.excerpt_or_content | strip_html | truncatewords: 16 }}</span>
+              </span>
+            </a>
+          {% endfor %}
+        </div>
+        <div class="psr-journal-hub__series-share">
+          <span>Share the series</span>
+          <a href="https://api.whatsapp.com/send?text={{ section.settings.series_heading | url_encode }}%20{{ request.origin }}/pages/journal" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="https://twitter.com/intent/tweet?text={{ section.settings.series_heading | url_encode }}&url={{ request.origin }}/pages/journal" target="_blank" rel="noopener">X</a>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ request.origin }}/pages/journal" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="{{ blogs.news.url | default: '/blogs/news' }}">Browse all posts</a>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+
   {% if section.settings.show_blog %}
     {% assign journal_blog = blogs[section.settings.blog_handle] | default: blogs.news %}
     {% if journal_blog != blank and journal_blog.articles_count > 0 %}
@@ -78,7 +122,7 @@
             <a class="psr-text-link" href="{{ journal_blog.url }}">View all <span aria-hidden="true">↗</span></a>
           </div>
           <div class="psr-journal-hub__posts">
-            {% for article in journal_blog.articles limit: 3 %}
+            {% for article in journal_blog.articles limit: 9 %}
               <article class="psr-journal-hub__post">
                 {% if article.image %}
                   <a class="psr-journal-hub__post-media" href="{{ article.url }}">
@@ -116,6 +160,10 @@
     { "type": "text", "id": "essays_eyebrow", "label": "Essays eyebrow", "default": "Starter essays" },
     { "type": "text", "id": "essays_heading", "label": "Essays heading", "default": "Literacy threads to keep open" },
     { "type": "textarea", "id": "essays_text", "label": "Essays text", "default": "Short paths into concerns and actives — the same voice as the playbook." },
+    { "type": "checkbox", "id": "show_series", "label": "Show acne literacy series", "default": true },
+    { "type": "text", "id": "series_eyebrow", "label": "Series eyebrow", "default": "New series" },
+    { "type": "text", "id": "series_heading", "label": "Series heading", "default": "Acne literacy, explained" },
+    { "type": "textarea", "id": "series_text", "label": "Series text", "default": "Ten research-minded guides on sebum, actives, myths, and marks — written for Indian skin." },
     { "type": "checkbox", "id": "show_blog", "label": "Show published blog posts", "default": true },
     { "type": "text", "id": "blog_handle", "label": "Blog handle", "default": "news" }
   ],

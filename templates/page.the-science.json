@@ -189,11 +189,11 @@
           }
         }
       },
-      "block_order": ["acne", "pigmentation", "barrier", "spf"],
+      "block_order": ["acne"],
       "settings": {
-        "eyebrow": "Shop by concern — literacy first",
-        "heading": "Understand the biology. Then choose the formula.",
-        "text": "Each concern page diagnoses first, explains the mechanism, names the actives, then shows the products."
+        "eyebrow": "Shop by concern",
+        "heading": "Start with acne — then choose the formula.",
+        "text": "Acne is the concern we’re focused on first: diagnose the biology, name the actives, then shop the routine."
       }
     },
     "mission": {

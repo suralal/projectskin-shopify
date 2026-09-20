@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -100,6 +109,7 @@
         "accordion_ingredients"
       ],
       "settings": {
+        "gallery_layout": "thumbnails",
         "use_product_media": true,
         "use_custom_content": false,
         "title_override": "",
@@ -108,14 +118,18 @@
         "concern_line": "",
         "mechanism_line": "",
         "use_judgeme_rating": true,
+        "show_rating": false,
         "rating": "5.0",
         "review_count": "2",
         "show_demo_swatches": false,
+        "show_variant_picker": true,
         "swatch_1_label": "Orange",
         "swatch_1_color": "#e66b23",
         "swatch_2_label": "Green",
         "swatch_2_color": "#667853",
         "inventory_text": "In stock and ready to ship",
+        "inventory_tone": "available",
+        "show_purchase_options": false,
         "one_time_label": "One Time Purchase",
         "subscribe_label": "Subscribe and save",
         "subscribe_price": "$36.00",
@@ -124,30 +138,24 @@
         "show_dynamic_checkout": true,
         "shipping_text": "",
         "returns_text": "",
+        "product_description": "",
         "gift_text": "",
         "benefits_heading": "Top Benefits",
         "action_heading": "See in Action",
+        "show_pickup": false,
         "pickup_heading": "Pickup availability",
         "pickup_text": "Check availability at your nearest store.",
-        "show_pickup": false,
         "pairs_heading": "Pairs Well With",
         "help_heading": "Need product guidance?",
         "help_text": "Speak with our consultation team.",
         "help_button": "Ask a product question",
         "question_heading": "Ask a question",
         "disclaimer": "",
-        "sticky_add_to_cart": true,
-        "gallery_layout": "thumbnails",
-        "show_rating": false,
-        "show_variant_picker": true,
-        "show_purchase_options": false,
-        "product_description": "",
-        "inventory_tone": "available"
+        "sticky_add_to_cart": true
       }
     },
     "experience": {
       "type": "pdp-experience",
-      "disabled": true,
       "blocks": {
         "for_skin": {
           "type": "item",
@@ -174,7 +182,12 @@
           }
         }
       },
-      "block_order": ["for_skin", "feel", "finish"],
+      "block_order": [
+        "for_skin",
+        "feel",
+        "finish"
+      ],
+      "disabled": true,
       "settings": {
         "product_handles": "",
         "use_formula_catalog": true,
@@ -249,22 +262,26 @@
           }
         }
       },
-      "block_order": ["niacinamide", "sepicontrol", "pentavitin", "pdrn"],
+      "block_order": [
+        "niacinamide",
+        "sepicontrol",
+        "pentavitin",
+        "pdrn"
+      ],
       "settings": {
+        "product_handles": "",
+        "use_formula_catalog": true,
         "eyebrow": "Formula",
         "heading": "Active ingredients",
         "copy": "<p>Named actives, functional concentrations, and a clear reason each one is in the formula.</p>",
         "ingredients_label": "Explore the ingredient library",
         "ingredients_link": "/pages/ingredients",
         "padding_top": 64,
-        "padding_bottom": 40,
-        "product_handles": "",
-        "use_formula_catalog": true
+        "padding_bottom": 40
       }
     },
     "steps": {
       "type": "pdp-steps",
-      "disabled": true,
       "blocks": {
         "step_cleanse": {
           "type": "step",
@@ -288,7 +305,12 @@
           }
         }
       },
-      "block_order": ["step_cleanse", "step_treat", "step_seal"],
+      "block_order": [
+        "step_cleanse",
+        "step_treat",
+        "step_seal"
+      ],
+      "disabled": true,
       "settings": {
         "product_handles": "",
         "use_formula_catalog": true,
@@ -327,7 +349,12 @@
           }
         }
       },
-      "block_order": ["clinical", "transparent", "indian_skin", "cruelty"],
+      "block_order": [
+        "clinical",
+        "transparent",
+        "indian_skin",
+        "cruelty"
+      ],
       "settings": {
         "speed": 28
       }
@@ -346,16 +373,14 @@
     "related": {
       "type": "related-products",
       "settings": {
-        "section_width": "fixed",
         "subheading": "Build your routine",
         "heading": "Complete the routine",
+        "description": "<p>Cleanse, treat, moisturise, protect — pair this serum with the rest of your Project Skin steps.</p>",
         "alignment": "center",
         "products_to_show": 4,
         "columns": 4,
         "padding_top": 72,
-        "padding_bottom": 72,
-        "show_divider": false,
-        "description": "<p>Cleanse, treat, moisturise, protect — pair this serum with the rest of your Project Skin steps.</p>"
+        "padding_bottom": 72
       }
     },
     "faq": {
@@ -450,9 +475,9 @@
         "heading": "Ask the mechanism questions",
         "copy": "<p>Diagnosis-first answers — what this serum is for, what it will not claim, and how it fits an Indian acne-prone routine.</p>",
         "button_label": "Book a consultation",
+        "button_link": "/pages/consultation",
         "padding_top": 72,
-        "padding_bottom": 84,
-        "button_link": "/pages/consultation"
+        "padding_bottom": 84
       }
     }
   },

@@ -37,7 +37,7 @@
 
       <div class="ps-cs-modal__notify-box">
         <p class="ps-cs-modal__notify-label">Be the first to know when it goes live:</p>
-        <form class="ps-cs-modal__form" id="psComingSoonForm" onsubmit="window.psSubmitComingSoon(event)">
+        <form class="ps-cs-modal__form" id="psComingSoonForm" data-clarity-mask="true" onsubmit="window.psSubmitComingSoon(event)">
           <div class="ps-cs-modal__input-row">
             <input
               type="email"
@@ -431,10 +431,17 @@
         return;
       }
 
+      // Live destinations — allow normal navigation
+      const liveLink = e.target.closest('a[href*="/pages/skin-profile"]');
+      if (liveLink) return;
+
+      const liveCard = e.target.closest('.ps-smart__card[data-feature="scan"]:not([data-coming-soon])');
+      if (liveCard) return;
+
       // Check if click is inside or on a coming-soon card or link
       const target = e.target;
-      const card = target.closest('.ps-smart__card, [data-coming-soon="true"]');
-      const link = target.closest('a[href*="/pages/consultation"], a[href*="/pages/skin-profile"], a[href*="/pages/routine-finder"]');
+      const card = target.closest('.ps-smart__card[data-coming-soon="true"], [data-coming-soon="true"]');
+      const link = target.closest('a[href*="/pages/consultation"], a[href*="/pages/routine-finder"]');
 
       if (card) {
         e.preventDefault();
@@ -464,10 +471,10 @@
       }
     });
 
-    // Check if directly loaded on one of these three pages
+    // Coming-soon pages still intercept direct loads (not skin-profile)
     function checkDirectUrl() {
       const p = window.location.pathname.replace(/\/$/, '');
-      if (p === '/pages/consultation' || p === '/pages/skin-profile' || p === '/pages/routine-finder') {
+      if (p === '/pages/consultation' || p === '/pages/routine-finder') {
         setTimeout(function () {
           window.openComingSoonModal(p);
         }, 300);

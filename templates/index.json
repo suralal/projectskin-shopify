@@ -1,36 +1,55 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
       "type": "ps-promo-banner",
       "blocks": {
+        "ganesh_banner": {
+          "type": "slide",
+          "settings": {
+            "fallback_banner": "banner_ganesh",
+            "image_alt": "Happy Ganesh Chaturthi — 15% off with code MODAK15 · Project Skin",
+            "button_label": "Shop now",
+            "link": "/discount/MODAK15",
+            "palette": "neutral"
+          }
+        },
         "serum_banner": {
           "type": "slide",
           "settings": {
             "fallback_banner": "banner_4",
-            "palette": "serum",
+            "product": "5-niacinamide-serum-acne-prone-skin",
             "image_alt": "Nurture your skin — Science for a healthier skin · Project Skin serum",
             "button_label": "Shop now",
-            "product": "5-niacinamide-serum-acne-prone-skin"
+            "palette": "serum"
           }
         },
         "active_boba_banner": {
           "type": "slide",
           "settings": {
             "fallback_banner": "banner_6",
-            "palette": "active-boba",
+            "product": "active-boba-encapsulated-cream-acne-prone-skin",
             "image_alt": "Science for healthy skin · Active Boba Encapsulated Cream",
             "button_label": "Shop now",
-            "product": "active-boba-encapsulated-cream-acne-prone-skin"
+            "palette": "active-boba"
           }
         },
         "kit_banner": {
           "type": "slide",
           "settings": {
             "fallback_banner": "banner_kit",
-            "palette": "neutral",
+            "product": "project-skin-complete-4-step-skincare-routine-kit",
             "image_alt": "Cleaner, clearer, healthier skin · Complete 4-Step Skincare Routine Kit",
             "button_label": "Shop the kit",
-            "product": "project-skin-complete-4-step-skincare-routine-kit"
+            "palette": "neutral"
           }
         }
       },
@@ -50,9 +69,22 @@
         "padding_bottom": 12
       }
     },
+    "offer_strip": {
+      "type": "ps-offer-strip",
+      "disabled": true,
+      "settings": {
+        "eyebrow": "Limited time",
+        "text": "15% off your routine",
+        "code": "MODAK15",
+        "note": "Applied automatically at checkout",
+        "link": "/discount/MODAK15",
+        "tone": "accent",
+        "padding_top": 4,
+        "padding_bottom": 8
+      }
+    },
     "benefits": {
       "type": "purity-benefit-marquee",
-      "disabled": true,
       "blocks": {
         "cruelty": {
           "type": "benefit",
@@ -111,6 +143,7 @@
         "indian_skin",
         "non_comedogenic"
       ],
+      "disabled": true,
       "settings": {
         "accessibility_label": "Project Skin standards",
         "background": "#e1f5ee",
@@ -163,19 +196,21 @@
         }
       },
       "block_order": [
-        "pick_cleanser",
         "pick_serum",
-        "pick_moisturiser",
         "pick_sunscreen",
+        "pick_cleanser",
+        "pick_moisturiser",
         "pick_clear_seal",
         "pick_boba"
       ],
       "settings": {
-        "background": "#ffffff",
+        "background": "#faf8f5",
         "card_layout": "loved",
         "eyebrow": "Shop all",
         "heading": "Explore our bestsellers",
-        "description": "<p>Discover our best-selling formulas below.</p>",
+        "description": "",
+        "link_label": "See all",
+        "link": "/collections/all",
         "products_to_show": 6,
         "padding_top": 56,
         "padding_bottom": 72
@@ -422,8 +457,6 @@
         "eyebrow": "What customers see",
         "heading": "Results You Can See",
         "description": "<p>Texture, climate, and consistency — from people building the same routine.</p>",
-        "show_fallback_when_empty": true,
-        "fallback_note": "",
         "padding_top": 72,
         "padding_bottom": 80
       }
@@ -886,6 +919,7 @@
   },
   "order": [
     "hero",
+    "offer_strip",
     "benefits",
     "popular",
     "skin_smart",

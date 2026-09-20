@@ -1,12 +1,3 @@
-@font-face{font-family:"Merriweather Sans";src:url("merriweather-sans-400.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
-@font-face{font-family:"Merriweather Sans";src:url("merriweather-sans-500.ttf") format("truetype");font-style:normal;font-weight:500;font-display:swap}
-@font-face{font-family:"Merriweather Sans";src:url("merriweather-sans-600.ttf") format("truetype");font-style:normal;font-weight:600;font-display:swap}
-@font-face{font-family:"Merriweather Sans";src:url("merriweather-sans-700.ttf") format("truetype");font-style:normal;font-weight:700;font-display:swap}
-@font-face{font-family:"Public Sans";src:url("public-sans-400.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
-@font-face{font-family:"Public Sans";src:url("public-sans-500.ttf") format("truetype");font-style:normal;font-weight:500;font-display:swap}
-@font-face{font-family:"Public Sans";src:url("public-sans-600.ttf") format("truetype");font-style:normal;font-weight:600;font-display:swap}
-@font-face{font-family:"Public Sans";src:url("public-sans-700.ttf") format("truetype");font-style:normal;font-weight:700;font-display:swap}
-
 :root{
   --psr-forest:var(--color-forest,#0f6e56);
   --psr-teal:var(--color-forest,#0f6e56);
@@ -15,8 +6,6 @@
   --psr-paper:var(--color-paper,#ffffff);
   --psr-carbon:var(--color-ink,#2c2c2a);
   --psr-line:var(--color-border,#ddd8ce);
-  --font-body-family:"Instrument Sans","Purity Sans",Arial,sans-serif;
-  --font-heading-family:Fraunces,"Purity Editorial",Georgia,serif;
   --text:var(--psr-carbon);
   --muted:var(--color-muted,#686761);
   --surface:var(--psr-linen);
@@ -56,7 +45,7 @@ h1,h2,h3,h4,h5,h6{font-family:var(--font-heading-family);letter-spacing:0}
 .site-header-wrap[data-active-palette="brand"]{--ps-active-accent:#252724}
 .site-header{height:72px}
 .site-nav{gap:32px}
-.site-nav__item{font-family:"Instrument Sans","Purity Sans",sans-serif;font-size:16px;font-weight:500;letter-spacing:normal;line-height:26px}
+.site-nav__item{font-family:var(--font-body-family);font-size:16px;font-weight:500;letter-spacing:normal;line-height:26px}
 .site-nav__link{position:relative;padding:0 1px;color:#1d1d1f;font-family:inherit;font-size:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit}
 .site-nav__link:after{content:"";position:absolute;left:0;right:0;bottom:20px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .26s cubic-bezier(.22,.72,.25,1)}
 .site-nav__item:hover>.site-nav__link:after,.site-nav__link:focus-visible:after,.site-nav__link.is-active:after,.site-nav__item:focus-within>.site-nav__link:after{transform:scaleX(1);transform-origin:left}
@@ -608,8 +597,6 @@ h1,h2,h3,h4,h5,h6{font-family:var(--font-heading-family);letter-spacing:0}
 
 /* —— Philosophy page (Purity-inspired elegance) —— */
 .psr-route-fallback--philosophy{
-  --font-body-family:"Instrument Sans","Purity Sans",sans-serif;
-  --font-heading-family:Fraunces,"Purity Editorial",Georgia,serif;
   font-family:var(--font-body-family);
   font-weight:500;
 }
@@ -805,8 +792,6 @@ h1,h2,h3,h4,h5,h6{font-family:var(--font-heading-family);letter-spacing:0}
 
 /* —— Science page (philosophy UX, tech-focused) —— */
 .psr-route-fallback--science{
-  --font-body-family:"Instrument Sans","Purity Sans",sans-serif;
-  --font-heading-family:Fraunces,"Purity Editorial",Georgia,serif;
   font-family:var(--font-body-family);
   font-weight:500;
 }
@@ -1032,6 +1017,22 @@ h1,h2,h3,h4,h5,h6{font-family:var(--font-heading-family);letter-spacing:0}
 .psr-journal-hub__go{margin-top:8px;color:#0f6e56;font-size:13px;font-weight:700}
 .psr-journal-hub__essays{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .psr-journal-hub__posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.psr-journal-hub__series{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.psr-journal-hub__series-card{display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;align-items:center;padding:14px;border:1px solid var(--psr-line,#d8e0db);border-radius:16px;background:#fff;text-decoration:none;color:inherit;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.psr-journal-hub__series-card:hover{transform:translateY(-3px);border-color:#b8cec4;box-shadow:0 16px 36px rgba(15,70,55,.08)}
+.psr-journal-hub__series-media{display:block;overflow:hidden;border-radius:12px;aspect-ratio:1;background:#ecebe6}
+.psr-journal-hub__series-media img{width:100%;height:100%;object-fit:cover}
+.psr-journal-hub__series-copy{display:flex;flex-direction:column;gap:6px;min-width:0}
+.psr-journal-hub__series-copy strong{font:600 17px/1.25 var(--font-heading-family)}
+.psr-journal-hub__series-copy > span:last-child{color:#5c5750;font-size:13px;line-height:1.5}
+.psr-journal-hub__series-share{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:22px}
+.psr-journal-hub__series-share > span{color:#5c5750;font-size:13px;font-weight:600}
+.psr-journal-hub__series-share a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid #d8e0db;border-radius:999px;background:#fff;color:#1d1d1b;font-size:12px;font-weight:600;text-decoration:none}
+.psr-journal-hub__series-share a:hover{border-color:#0f6e56;color:#0f6e56}
+@media(max-width:900px){
+  .psr-journal-hub__series{grid-template-columns:1fr}
+  .psr-journal-hub__series-card{grid-template-columns:108px minmax(0,1fr)}
+}
 .psr-journal-hub__post{display:flex;flex-direction:column;gap:14px}
 .psr-journal-hub__post-media{display:block;overflow:hidden;border-radius:14px;aspect-ratio:4/3;background:#ecebe6}
 .psr-journal-hub__post-media img{width:100%;height:100%;object-fit:cover}
@@ -1185,4 +1186,546 @@ h1,h2,h3,h4,h5,h6{font-family:var(--font-heading-family);letter-spacing:0}
 .ps-article__edu-grid span{color:#5c5750;font-size:13px;line-height:1.45}
 @media(max-width:900px){
   .psr-season__split,.psr-season__links,.psr-journal-hub__seasons,.psr-journal-hub__essays,.psr-journal-hub__posts,.ps-article__edu-grid{grid-template-columns:1fr}
+}
+
+/* ---------------------------------------------------------------------------
+   Homepage commercial layer.
+   Offer visibility (announcement chip + always-on strip), card information
+   density (what is in the formula), and FAB collision handling.
+   --------------------------------------------------------------------------- */
+
+/* Discount codes read as a chip, not as prose, inside the announcement bar. */
+.announcement__code {
+  display: inline-block;
+  margin-inline: .4rem .15rem;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(255,255,255,.16);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.34);
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Offer strip — restates the live offer under the hero, and never rotates away.
+   The hero carousel gives any single slide only a fraction of the time on
+   screen, so an offer that lives only in a slide is mostly invisible. */
+.ps-offer-strip {
+  padding-top: var(--ps-offer-pad-top, 4px);
+  padding-bottom: var(--ps-offer-pad-bottom, 8px);
+  background: transparent;
+}
+.ps-offer-strip .ps-wrap {
+  width: min(1392px, calc(100% - 60px));
+  margin-inline: auto;
+}
+.ps-offer-strip__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  padding: 11px 18px;
+  border: 1px solid var(--ps-offer-line, #ddd8ce);
+  border-radius: 12px;
+  background: var(--ps-offer-bg, #f5f3ee);
+  color: var(--psr-carbon, #2c2c2a);
+  font-size: 14px;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+.ps-offer-strip--accent .ps-offer-strip__inner {
+  --ps-offer-bg: color-mix(in srgb, var(--psr-mist, #e1f5ee) 62%, #fff);
+  --ps-offer-line: color-mix(in srgb, var(--psr-forest, #0f6e56) 22%, transparent);
+}
+a.ps-offer-strip__inner:hover {
+  --ps-offer-line: color-mix(in srgb, var(--psr-forest, #0f6e56) 45%, transparent);
+}
+.ps-offer-strip__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--psr-forest, #0f6e56);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.ps-offer-strip__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.ps-offer-strip__text { font-weight: 600; }
+.ps-offer-strip__code {
+  padding: 3px 8px;
+  border: 1px dashed color-mix(in srgb, var(--psr-forest, #0f6e56) 40%, transparent);
+  border-radius: 5px;
+  background: #fff;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ps-offer-strip__note {
+  flex-basis: 100%;
+  color: var(--muted, #6b6660);
+  font-size: 12px;
+}
+
+/* Section heading gains a route out ("See all") instead of a filler subhead. */
+.ps-best-head--with-link {
+  max-width: none;
+  margin-inline: 0;
+  text-align: left;
+}
+.ps-best-head--with-link .ps-best-head__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+.ps-best-head__link {
+  flex: 0 0 auto;
+  color: var(--psr-carbon, #2c2c2a);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+}
+
+/* What is actually in the formula, on the card — the claim the brand is built
+   on, stated where the buying decision happens. */
+.ps-best-card__actives {
+  margin: 4px 0 0;
+  text-wrap: balance;
+  color: var(--psr-forest, #0f6e56);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .07em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+/* The packshots are white on white, so the card well needs its own edge to
+   stop the row reading as one continuous white field. */
+.ps-products--loved .ps-best-card__media {
+  border: 1px solid #ece8e1;
+  border-radius: 12px;
+}
+
+/* Our back-to-top moves left so it does not stack on the chat bubble that
+   third-party apps drop in the bottom-right corner. */
+.footer-back-to-top {
+  right: auto;
+  left: 20px;
+  bottom: max(20px, env(safe-area-inset-bottom, 0px));
+}
+
+@media (max-width: 749px) {
+  .ps-offer-strip .ps-wrap { width: calc(100% - 32px); }
+  .ps-offer-strip__inner {
+    gap: 4px 8px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+  }
+  .ps-offer-strip__eyebrow { font-size: 10px; letter-spacing: .08em; }
+  .ps-offer-strip__note { font-size: 11px; }
+  .ps-best-head--with-link { margin-bottom: 14px; }
+  .ps-best-head--with-link .ps-best-head__row { align-items: flex-end; gap: 10px; }
+  .ps-best-head__link { font-size: 11px; }
+  .ps-best-card__actives { margin-top: 3px; font-size: 10px; letter-spacing: .03em; }
+  .footer-back-to-top { left: 14px; width: 44px; height: 44px; }
+}
+
+/* Single-line scrolling announcement bar (~30px), replacing a two-line slider
+   that cost ~20px of the phone's first screen to show one message at a time. */
+.announcement--marquee {
+  display: block;
+  overflow: hidden;
+  min-height: 0;
+  padding: 7px 0;
+  font-size: 12px;
+  line-height: 1.2;
+}
+.announcement__marquee {
+  display: flex;
+  width: max-content;
+  animation: ps-announcement-marquee var(--ann-speed, 34s) linear infinite;
+}
+.announcement__marquee:hover,
+.announcement__marquee:focus-within { animation-play-state: paused; }
+.announcement__marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 16px;
+  min-width: max-content;
+  padding-right: 16px;
+}
+.announcement__item {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  white-space: nowrap;
+}
+.announcement__item a { text-underline-offset: 3px; }
+.announcement__sep { opacity: .5; }
+.announcement--marquee .announcement__code {
+  margin-inline: 0;
+  padding: 1px 6px;
+}
+@keyframes ps-announcement-marquee { to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  /* No auto-scroll; the bar becomes a normal horizontal scroller instead. */
+  .announcement--marquee { overflow-x: auto; scrollbar-width: none; }
+  .announcement--marquee::-webkit-scrollbar { display: none; }
+  .announcement__marquee { animation: none; }
+}
+
+/* Announcement bar sized to its content. It was capped near a single line, so
+   two-line messages were decapitated — on PDPs only the trailing fragment of
+   the link label was visible. */
+.announcement--slider {
+  min-height: 0;
+  padding-block: 9px;
+  line-height: 1.35;
+  overflow: visible;
+}
+.announcement__inner { align-items: center; }
+
+@media (max-width: 749px) {
+  /* Narrower arrow gutters give the message more width, so it wraps less. */
+  .announcement--slider { padding-inline: 26px; }
+  /* Keep the call to action whole — it used to break as "Book a / consultation". */
+  .announcement__slide a { white-space: nowrap; }
+}
+
+
+/* ---------------------------------------------------------------------------
+   Device-font mode: upright display type.
+
+   The italic across this theme was drawn for Fraunces, where italic is a real
+   cut. Fraunces is gone — headings are Bai Jamjuree, which has no italic, and
+   the device-font fallback has none either. Either way the browser would
+   synthesise a slant that reads as a rendering fault, so display type is
+   returned to upright everywhere.
+
+   !important is required because several source rules (e.g. the collection
+   concierge card) declare `font-style: italic !important` themselves. The
+   selector list is generated from the rules that actually set italic, across
+   the stylesheets and the inline <style> blocks in sections/snippets.
+   --------------------------------------------------------------------------- */
+:root .footer-contact > h2,
+:root .footer-main h2,
+:root .footer-menu > h2,
+:root .footer-menu summary,
+:root .footer-newsletter-wrap > h2,
+:root .footer-newsletter__terms,
+:root .footer-service h3,
+:root .mega-menu__heading,
+:root .mega-menu__learn-card h3,
+:root .mega-menu__promo-copy strong,
+:root .mobile-nav__group-title,
+:root .pdp-accordions summary,
+:root .pdp-action h2,
+:root .pdp-active-dialog h3,
+:root .pdp-commitments h3,
+:root .pdp-diff-tabs .pdp-experience__card h3,
+:root .pdp-diff__card h3,
+:root .pdp-disclaimer,
+:root .pdp-edu > h2,
+:root .pdp-experience__card h3,
+:root .pdp-faq h2,
+:root .pdp-faq__items summary,
+:root .pdp-image-story__card span,
+:root .pdp-info__header h1,
+:root .pdp-ingredient h3,
+:root .pdp-matrix-title,
+:root .pdp-pairs h2,
+:root .pdp-philosophy h2,
+:root .pdp-question-dialog h2,
+:root .pdp-related .pdp-section-head h2,
+:root .pdp-result-accordions summary,
+:root .pdp-results h2,
+:root .pdp-reviews-fallback__card h3,
+:root .pdp-reviews-fallback__score strong,
+:root .pdp-reviews-head h2,
+:root .pdp-reviews__summary strong,
+:root .pdp-section-head h2,
+:root .pdp-step h3,
+:root .pdp-steps .pdp-step h3,
+:root .pdp-text-marquee span,
+:root .pdp-trust-strip__group span,
+:root .predictive-search-start__copy h2,
+:root .ps-best-card__subtitle,
+:root .ps-blog-card__copy h2,
+:root .ps-blog-card__copy h3,
+:root .ps-brand strong,
+:root .ps-builder__heading,
+:root .ps-cart-empty h2,
+:root .ps-cart-summary h2,
+:root .ps-clim--teaser .ps-clim__driver-chip-v,
+:root .ps-clim--teaser .ps-clim__v-h,
+:root .ps-clim__axval,
+:root .ps-clim__compare-title,
+:root .ps-clim__cty-name,
+:root .ps-clim__fc-val,
+:root .ps-clim__heading em,
+:root .ps-clim__idx-n,
+:root .ps-clim__v-h,
+:root .ps-clinical-review-card__title,
+:root .ps-collection-card span,
+:root .ps-collection-faq__heading,
+:root .ps-collection-hero__title,
+:root .ps-concierge-card__heading,
+:root .ps-contact__copy h2,
+:root .ps-cs-modal__title,
+:root .ps-deal__copy h3,
+:root .ps-earn__heading em,
+:root .ps-feat__heading,
+:root .ps-feat__panel-heading,
+:root .ps-feat__step h3,
+:root .ps-hero__copy h1,
+:root .ps-hero__copy h2,
+:root .ps-icon-card h3,
+:root .ps-ingredient__name,
+:root .ps-ingredients__detail-heading h3,
+:root .ps-ingredients__heading,
+:root .ps-offer__copy h3,
+:root .ps-phil__heading em,
+:root .ps-phil__pillar h3,
+:root .ps-regimen-bundle-banner__title,
+:root .ps-regimen-matrix__title,
+:root .ps-result__heading,
+:root .ps-review-quote__title,
+:root .ps-rout-page__heading,
+:root .ps-rout__panel h2,
+:root .ps-rout__streak span,
+:root .ps-routine-bundle__content h2,
+:root .ps-routine-bundle__heading,
+:root .ps-search-empty h2,
+:root .ps-smart__heading,
+:root .ps-smart__title,
+:root .ps-template__head h1,
+:root .ps-title,
+:root .psr-indian-context__content h2,
+:root .psr-journal-teaser__card strong,
+:root .psr-phil-commit__card h3,
+:root .psr-phil-formula__card h3,
+:root .psr-phil-formula__mantra,
+:root .psr-phil-head h2,
+:root .psr-phil-hero__copy h1,
+:root .psr-phil-mission__card h2,
+:root .psr-phil-quote blockquote p,
+:root .psr-phil-quote__mark,
+:root .psr-phil-timeline__card h3,
+:root .psr-phil-value h3,
+:root .psr-sci-commit__card h3,
+:root .psr-sci-hero__copy h1,
+:root .psr-sci-mission__card h2,
+:root .psr-sci-platform .psr-platform__copy h3,
+:root .psr-sci-purpose__card h3,
+:root .psr-sci-quote blockquote p,
+:root .psr-sci-quote__mark,
+:root .psr-sci-system__card h3 {
+  font-style: normal !important;
+}
+
+
+/* ---------------------------------------------------------------------------
+   Display weight for the grotesque.
+
+   The heading weights in this theme (400/500) were picked for Fraunces, a
+   serif with enough stroke contrast to hold a page at 400. Bai Jamjuree is a
+   squarish grotesque: at 400 it reads thin and loses authority, which is why
+   the reference site sets its headings at 700.
+
+   600 rather than 700, because this theme's display sizes run much larger than
+   the reference's (up to 42px vs their 28px) and 700 at that scale is brutal.
+   Only rules already below 600 are raised — nothing is ever lowered.
+   --------------------------------------------------------------------------- */
+:root .footer-contact > h2,
+:root .footer-main h2,
+:root .footer-menu > h2,
+:root .footer-menu summary,
+:root .footer-newsletter-wrap > h2,
+:root .footer-service h3,
+:root .jdgm-write-review-modal__product-title,
+:root .marquee-item,
+:root .mega-menu__learn-card h3,
+:root .pdp-accordions summary,
+:root .pdp-action h2,
+:root .pdp-active-dialog h3,
+:root .pdp-benefits h2,
+:root .pdp-commitments h3,
+:root .pdp-diff-tabs .pdp-experience__card h3,
+:root .pdp-diff__card h3,
+:root .pdp-edu > h2,
+:root .pdp-experience__card h3,
+:root .pdp-faq h2,
+:root .pdp-faq__items summary,
+:root .pdp-image-story__card span,
+:root .pdp-info__header h1,
+:root .pdp-ingredient h3,
+:root .pdp-matrix-title,
+:root .pdp-pairs h2,
+:root .pdp-philosophy h2,
+:root .pdp-question-dialog h2,
+:root .pdp-related .pdp-section-head h2,
+:root .pdp-result-accordions summary,
+:root .pdp-results h2,
+:root .pdp-reviews-fallback__card h3,
+:root .pdp-reviews-fallback__score strong,
+:root .pdp-reviews-head h2,
+:root .pdp-reviews__summary strong,
+:root .pdp-section-head h2,
+:root .pdp-step h3,
+:root .pdp-steps .pdp-step h3,
+:root .pdp-text-marquee span,
+:root .pdp-trust-strip__group span,
+:root .predictive-search-form input,
+:root .predictive-search-start__copy h2,
+:root .ps-404__heading,
+:root .ps-article__edu h2,
+:root .ps-best-card__title,
+:root .ps-best-head__title,
+:root .ps-blog-card__copy h2,
+:root .ps-blog-card__copy h3,
+:root .ps-brand strong,
+:root .ps-builder__heading,
+:root .ps-cart-empty h2,
+:root .ps-cart-summary h2,
+:root .ps-clim__heading,
+:root .ps-clinical-review-card__title,
+:root .ps-collection-card span,
+:root .ps-contact__copy h2,
+:root .ps-cs-modal__title,
+:root .ps-deal__copy h3,
+:root .ps-earn__heading,
+:root .ps-earn__mark::after,
+:root .ps-earn__name,
+:root .ps-feat__heading,
+:root .ps-feat__panel-heading,
+:root .ps-feat__step h3,
+:root .ps-grid-empty-state h3,
+:root .ps-hero__copy h1,
+:root .ps-hero__copy h2,
+:root .ps-icon-card h3,
+:root .ps-ingredient__name,
+:root .ps-ingredients__detail-heading h3,
+:root .ps-ingredients__heading,
+:root .ps-offer__copy h3,
+:root .ps-phil__heading,
+:root .ps-phil__pillar h3,
+:root .ps-result__heading,
+:root .ps-review-quote__title,
+:root .ps-rout-page__heading,
+:root .ps-rout__panel h2,
+:root .ps-rout__streak span,
+:root .ps-routine-bundle__content h2,
+:root .ps-routine-bundle__heading,
+:root .ps-search-empty h2,
+:root .ps-smart__heading,
+:root .ps-smart__title,
+:root .ps-template__head h1,
+:root .ps-title,
+:root .psr-booking__intro h2,
+:root .psr-concern-index__card h3,
+:root .psr-concern__active-name,
+:root .psr-concern__actives-head h3,
+:root .psr-concern__hero h1,
+:root .psr-concern__panel h2,
+:root .psr-consult-hero h1,
+:root .psr-context-signal strong,
+:root .psr-display,
+:root .psr-form__head h3,
+:root .psr-glossary__term h3,
+:root .psr-indian-context__content h2,
+:root .psr-ing-card h3,
+:root .psr-journal-hub__essay h3,
+:root .psr-journal-hub__hero h1,
+:root .psr-journal-hub__post h3,
+:root .psr-journal-hub__season h3,
+:root .psr-journal-hub__series-copy strong,
+:root .psr-journal-teaser__card strong,
+:root .psr-journal-teaser__head h2,
+:root .psr-mega-product__copy strong,
+:root .psr-method-card h3,
+:root .psr-phil-commit__card h3,
+:root .psr-phil-formula__card h3,
+:root .psr-phil-formula__mantra,
+:root .psr-phil-head h2,
+:root .psr-phil-hero__copy h1,
+:root .psr-phil-mission__card h2,
+:root .psr-phil-quote blockquote p,
+:root .psr-phil-quote__mark,
+:root .psr-phil-timeline__card h3,
+:root .psr-phil-value h3,
+:root .psr-platform__copy h3,
+:root .psr-proof strong,
+:root .psr-sci-commit__card h3,
+:root .psr-sci-hero__copy h1,
+:root .psr-sci-mission__card h2,
+:root .psr-sci-platform .psr-platform__copy h3,
+:root .psr-sci-purpose__card h3,
+:root .psr-sci-quote blockquote p,
+:root .psr-sci-quote__mark,
+:root .psr-sci-system__card h3,
+:root .psr-science-hero h1,
+:root .psr-season__hero h1,
+:root .psr-season__link strong,
+:root .psr-season__links-head h3,
+:root .psr-season__panel h2,
+:root .psr-section__head h2,
+:root .psr-shop-hero h1,
+:root .psr-standard h3,
+:root .psr-standards__cta>p,
+:root .psr-standards__head h2,
+:root .site-logo,
+:root h1,
+:root h2,
+:root h3,
+:root h4,
+:root h5,
+:root h6 {
+  font-weight: 600;
+}
+
+/* The menu toggle sat at 40x42 while every icon beside it is 44x44 — under the
+   44px touch minimum and visibly the odd one out in the header row. */
+@media (max-width: 800px) {
+  .mobile-menu-toggle { width: 44px; height: 44px; }
+}
+
+/* ---------------------------------------------------------------------------
+   Classic product card, used on the homepage bestsellers as well as the
+   collection grid.
+   --------------------------------------------------------------------------- */
+
+/* The card prints its own score and count, and also ships a Judge.me badge
+   with inline display:none. Judge.me's script overrides that inline style, so
+   the rating rendered twice, stacked. This was fixed for the collection grid
+   earlier; the homepage needs it too, so the rule is no longer scoped to one
+   template. */
+.ps-product__judgeme-badge { display: none !important; }
+
+/* Scroll-reveal is applied to every .product-card, carousel items included.
+   Items parked off-screen to the right never intersect the viewport, so they
+   sit at opacity:0 / translateY(24px) (theme.css) until the shopper scrolls
+   the row — and then fade and slide in under the finger, which reads as lag.
+   A horizontal carousel is already revealed by the shopper's own scroll, so
+   its items opt out of the entrance animation. */
+[data-product-carousel-track] [data-reveal] {
+  opacity: 1;
+  transform: none;
 }

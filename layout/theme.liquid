@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="{{ request.locale.iso_code }}">
+{%- assign font_strategy = settings.font_strategy | default: 'brand' -%}
+<html lang="{{ request.locale.iso_code }}" data-font-strategy="{{ font_strategy }}">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -9,23 +10,22 @@
     {{ content_for_header }}
     {% if settings.analytics_enabled %}{% render 'project-skin-analytics' %}{% endif %}
 
-    {% assign body_font = settings.font_body %}
-    {% assign heading_font = settings.font_heading %}
     <style>
-      {{ body_font | font_face: font_display: 'swap' }}
-      {{ heading_font | font_face: font_display: 'swap' }}
-      @font-face { font-family: "Purity Sans"; src: url("{{ 'instrument-sans-500.woff2' | asset_url }}") format("woff2"); font-style: normal; font-weight: 400; font-display: swap; }
-      @font-face { font-family: "Purity Sans"; src: url("{{ 'instrument-sans-500.woff2' | asset_url }}") format("woff2"); font-style: normal; font-weight: 500; font-display: swap; }
-      @font-face { font-family: "Purity Sans"; src: url("{{ 'instrument-sans-700.woff2' | asset_url }}") format("woff2"); font-style: normal; font-weight: 600; font-display: swap; }
-      @font-face { font-family: "Purity Sans"; src: url("{{ 'instrument-sans-700.woff2' | asset_url }}") format("woff2"); font-style: normal; font-weight: 700; font-display: swap; }
-      @font-face { font-family: "Instrument Sans"; src: url("{{ 'instrument-sans-500.woff2' | asset_url }}") format("woff2"); font-style: normal; font-weight: 400; font-display: swap; }
-      @font-face { font-family: "Instrument Sans"; src: url("{{ 'instrument-sans-500.woff2' | asset_url }}") format("woff2"); font-style: normal; font-weight: 500; font-display: swap; }
-      @font-face { font-family: "Instrument Sans"; src: url("{{ 'instrument-sans-700.woff2' | asset_url }}") format("woff2"); font-style: normal; font-weight: 600; font-display: swap; }
-      @font-face { font-family: "Instrument Sans"; src: url("{{ 'instrument-sans-700.woff2' | asset_url }}") format("woff2"); font-style: normal; font-weight: 700; font-display: swap; }
-      @font-face { font-family: "Purity Editorial"; src: url("{{ 'fraunces-italic-400.woff2' | asset_url }}") format("woff2"); font-style: italic; font-weight: 400; font-display: swap; }
-      @font-face { font-family: "Purity Editorial"; src: url("{{ 'fraunces-italic-500.woff2' | asset_url }}") format("woff2"); font-style: italic; font-weight: 500; font-display: swap; }
-      @font-face { font-family: Fraunces; src: url("{{ 'fraunces-italic-400.woff2' | asset_url }}") format("woff2"); font-style: italic; font-weight: 400; font-display: swap; }
-      @font-face { font-family: Fraunces; src: url("{{ 'fraunces-italic-500.woff2' | asset_url }}") format("woff2"); font-style: italic; font-weight: 500; font-display: swap; }
+      {%- comment -%}
+        Type system: Plus Jakarta Sans for body/UI, Bai Jamjuree for headings.
+        Both SIL Open Font License, self-hosted (latin subset) rather than
+        loaded from Google, so there is no third-party request on first paint.
+        Plus Jakarta Sans ships as one variable file covering 400-800, so the
+        whole UI weight range costs a single 27KB download.
+        The legacy "Purity Sans"/"Purity Editorial" aliases are kept pointing at
+        the new faces so any stylesheet still naming them keeps rendering.
+      {%- endcomment -%}
+      @font-face { font-family: "Plus Jakarta Sans"; src: url("{{ 'plus-jakarta-sans-var.woff2' | asset_url }}") format("woff2-variations"); font-style: normal; font-weight: 400 800; font-display: swap; }
+      @font-face { font-family: "Purity Sans"; src: url("{{ 'plus-jakarta-sans-var.woff2' | asset_url }}") format("woff2-variations"); font-style: normal; font-weight: 400 800; font-display: swap; }
+      @font-face { font-family: "Bai Jamjuree"; src: url("{{ 'bai-jamjuree-500.woff2' | asset_url }}") format("woff2"); font-style: normal; font-weight: 500; font-display: swap; }
+      @font-face { font-family: "Bai Jamjuree"; src: url("{{ 'bai-jamjuree-600.woff2' | asset_url }}") format("woff2"); font-style: normal; font-weight: 600; font-display: swap; }
+      @font-face { font-family: "Bai Jamjuree"; src: url("{{ 'bai-jamjuree-700.woff2' | asset_url }}") format("woff2"); font-style: normal; font-weight: 700; font-display: swap; }
+      @font-face { font-family: "Purity Editorial"; src: url("{{ 'bai-jamjuree-600.woff2' | asset_url }}") format("woff2"); font-style: normal; font-weight: 600; font-display: swap; }
       :root {
         --page-width: {{ settings.page_width | default: 1440 }}px;
         --page-pad: {{ settings.page_gutter | default: 30 }}px;
@@ -60,17 +60,34 @@
         --accent-2: var(--color-accent-secondary);
         --highlight: {{ settings.color_highlight | default: '#e6b84a' }};
         --radius: {{ settings.radius | default: 8 }}px;
-        --font-body-family: {% if settings.use_purity_fonts %}"Instrument Sans", "Purity Sans",{% endif %}{{ body_font.family }},{{ body_font.fallback_families }};
-        --font-heading-family: {% if settings.use_purity_fonts %}Fraunces, "Purity Editorial",{% endif %}{{ heading_font.family }},{{ heading_font.fallback_families }};
+        --font-native-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+        --font-native-mono-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Roboto Mono", monospace;
+        --font-system-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        --font-body-family: "Plus Jakarta Sans", "Purity Sans", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+        --font-heading-family: "Bai Jamjuree", "Purity Editorial", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+        --font-mono-family: "IBM Plex Mono", ui-monospace, monospace;
         --body-size: {{ settings.body_size | default: 15 }}px;
         --loader-bg: {{ settings.page_loader_color | default: '#f5f3ee' }};
       }
+      :root[data-font-strategy="hybrid"] {
+        --font-body-family: var(--font-native-family);
+        --font-mono-family: var(--font-native-mono-family);
+      }
+      :root[data-font-strategy="system"] {
+        --font-body-family: var(--font-native-family);
+        --font-heading-family: var(--font-native-family);
+        --font-mono-family: var(--font-native-mono-family);
+      }
     </style>
+    {% render 'font-strategy-qa' %}
     <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
-    <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
     <link rel="preconnect" href="https://bridge.shopflo.com" crossorigin>
-    <link rel="preload" href="{{ 'instrument-sans-500.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="{{ 'fraunces-italic-400.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
+    {%- if font_strategy == 'brand' %}
+    <link rel="preload" href="{{ 'plus-jakarta-sans-var.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
+    {%- endif %}
+    {%- unless font_strategy == 'system' %}
+    <link rel="preload" href="{{ 'bai-jamjuree-600.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
+    {%- endunless %}
     {{ 'theme.css' | asset_url | stylesheet_tag }}
     {{ 'purity-home.css' | asset_url | stylesheet_tag }}
     {{ 'project-skin-release.css' | asset_url | stylesheet_tag }}

@@ -116,6 +116,7 @@
       const thumbs = qa('[data-thumbnail-index]', thumbnailGallery);
       const slides = qa('[data-thumbnail-slide]', thumbnailGallery);
       const counter = q('[data-thumbnail-counter]', thumbnailGallery);
+      const dots = qa('[data-thumbnail-dot]', thumbnailGallery);
       let activeIndex = 0;
       let pointerStart = null;
 
@@ -144,11 +145,13 @@
             }
           }
         });
+        dots.forEach((dot, index) => dot.classList.toggle('is-active', index === activeIndex));
         if (counter) counter.textContent = `${activeIndex + 1}/${slides.length}`;
         if (focusThumbnail) thumbs[activeIndex]?.focus();
       };
 
       thumbs.forEach((thumb, index) => thumb.addEventListener('click', () => selectMedia(index)));
+      dots.forEach((dot, index) => dot.addEventListener('click', () => selectMedia(index)));
       qa('[data-thumbnail-dir]', thumbnailGallery).forEach((button) => {
         button.addEventListener('click', () => selectMedia(activeIndex + (button.dataset.thumbnailDir === 'next' ? 1 : -1)));
       });
