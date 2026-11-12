@@ -12,33 +12,36 @@
     "hero": {
       "type": "ps-promo-banner",
       "blocks": {
-        "ganesh_banner": {
+        "diwali_banner": {
           "type": "slide",
           "settings": {
-            "fallback_banner": "banner_ganesh",
-            "image_alt": "Happy Ganesh Chaturthi — 15% off with code MODAK15 · Project Skin",
+            "fallback_banner": "banner_diwali",
+            "viewport": "desktop",
+            "image_alt": "This Diwali, Gift Your Skin the Care it Truly Deserves \u00b7 Project Skin 20% off. Shop now.",
             "button_label": "Shop now",
-            "link": "/discount/MODAK15",
-            "palette": "neutral"
+            "link": "/discount/DIWALI20?redirect=/collections/all",
+            "palette": "diwali"
           }
         },
-        "serum_banner": {
+        "diwali_mobile": {
           "type": "slide",
           "settings": {
-            "fallback_banner": "banner_4",
-            "product": "5-niacinamide-serum-acne-prone-skin",
-            "image_alt": "Nurture your skin — Science for a healthier skin · Project Skin serum",
+            "fallback_banner": "banner_diwali",
+            "viewport": "mobile",
+            "image_alt": "This Diwali, Gift Your Skin the Care it Truly Deserves \u00b7 Project Skin 20% off.",
             "button_label": "Shop now",
-            "palette": "serum"
+            "link": "/discount/DIWALI20?redirect=/collections/all",
+            "palette": "diwali"
           }
         },
         "active_boba_banner": {
           "type": "slide",
           "settings": {
             "fallback_banner": "banner_6",
+            "viewport": "desktop",
             "product": "active-boba-encapsulated-cream-acne-prone-skin",
-            "image_alt": "Science for healthy skin · Active Boba Encapsulated Cream",
-            "button_label": "Shop now",
+            "image_alt": "Simpler routine. Healthier skin. \u00b7 Active Boba multi-action cream",
+            "button_label": "Shop Active Boba",
             "palette": "active-boba"
           }
         },
@@ -46,24 +49,110 @@
           "type": "slide",
           "settings": {
             "fallback_banner": "banner_kit",
+            "viewport": "desktop",
             "product": "project-skin-complete-4-step-skincare-routine-kit",
-            "image_alt": "Cleaner, clearer, healthier skin · Complete 4-Step Skincare Routine Kit",
+            "image_alt": "A clearer tomorrow starts today \u00b7 Complete 4-step acne kit",
+            "button_label": "Shop the acne kit",
+            "palette": "neutral"
+          }
+        },
+        "clear_seal_banner": {
+          "type": "slide",
+          "settings": {
+            "fallback_banner": "clear_seal",
+            "viewport": "desktop",
+            "product": "clear-seal",
+            "image_alt": "Breakouts fade away \u00b7 Clear Seal invisible care",
+            "button_label": "Shop Clear Seal",
+            "palette": "clean-seal"
+          }
+        },
+        "sunscreen_banner": {
+          "type": "slide",
+          "settings": {
+            "fallback_banner": "banner_1",
+            "viewport": "desktop",
+            "product": "protecting-sunscreen-acne-prone-skin",
+            "image_alt": "Sun care that works for real life \u00b7 Protecting Sunscreen SPF 50",
+            "button_label": "Shop now",
+            "palette": "sunscreen"
+          }
+        },
+        "analytics_banner": {
+          "type": "slide",
+          "settings": {
+            "fallback_banner": "banner_analytics",
+            "viewport": "desktop",
+            "image_alt": "Getting the skincare analytics \u00b7 Personalised skin analysis",
+            "button_label": "Meet your Skin Twin",
+            "link": "/pages/skin-profile?go=scan",
+            "palette": "scan"
+          }
+        },
+        "active_boba_mobile": {
+          "type": "slide",
+          "settings": {
+            "fallback_banner": "banner_6",
+            "viewport": "mobile",
+            "product": "active-boba-encapsulated-cream-acne-prone-skin",
+            "image_alt": "Active Boba Encapsulated Cream \u00b7 Project Skin",
+            "button_label": "Shop now",
+            "palette": "active-boba"
+          }
+        },
+        "clear_seal_mobile": {
+          "type": "slide",
+          "settings": {
+            "fallback_banner": "clear_seal",
+            "viewport": "mobile",
+            "product": "clear-seal",
+            "image_alt": "Clear Seal next-gen liquid patch \u00b7 Project Skin",
+            "button_label": "Shop now",
+            "palette": "clean-seal"
+          }
+        },
+        "sunscreen_mobile": {
+          "type": "slide",
+          "settings": {
+            "fallback_banner": "banner_1",
+            "viewport": "mobile",
+            "product": "protecting-sunscreen-acne-prone-skin",
+            "image_alt": "Protecting Sunscreen SPF 50 \u00b7 Project Skin",
+            "button_label": "Shop now",
+            "palette": "sunscreen"
+          }
+        },
+        "kit_mobile": {
+          "type": "slide",
+          "settings": {
+            "fallback_banner": "banner_kit",
+            "viewport": "mobile",
+            "product": "project-skin-complete-4-step-skincare-routine-kit",
+            "image_alt": "Complete 4-step skincare routine kit \u00b7 Project Skin",
             "button_label": "Shop the kit",
             "palette": "neutral"
           }
         }
       },
       "block_order": [
-        "serum_banner",
+        "diwali_banner",
         "active_boba_banner",
-        "kit_banner"
+        "kit_banner",
+        "clear_seal_banner",
+        "sunscreen_banner",
+        "analytics_banner",
+        "diwali_mobile",
+        "active_boba_mobile",
+        "clear_seal_mobile",
+        "sunscreen_mobile",
+        "kit_mobile"
       ],
       "settings": {
         "autoplay": true,
         "interval": 5,
         "show_arrows": true,
         "adaptive_palette": true,
-        "show_price": true,
+        "show_price": false,
         "corner_radius": 12,
         "padding_top": 16,
         "padding_bottom": 12
@@ -74,8 +163,8 @@
       "disabled": true,
       "settings": {
         "eyebrow": "Limited time",
-        "text": "15% off your routine",
-        "code": "MODAK15",
+        "text": "15% off this Navratri",
+        "code": "SKIN50",
         "note": "Applied automatically at checkout",
         "link": "/discount/MODAK15",
         "tone": "accent",
@@ -199,26 +288,34 @@
         "pick_serum",
         "pick_sunscreen",
         "pick_cleanser",
-        "pick_moisturiser",
-        "pick_clear_seal",
-        "pick_boba"
+        "pick_moisturiser"
       ],
       "settings": {
-        "background": "#faf8f5",
+        "background": "#faf9f7",
         "card_layout": "loved",
         "eyebrow": "Shop all",
         "heading": "Explore our bestsellers",
         "description": "",
         "link_label": "See all",
         "link": "/collections/all",
-        "products_to_show": 6,
-        "padding_top": 56,
-        "padding_bottom": 72
+        "products_to_show": 4,
+        "padding_top": 72,
+        "padding_bottom": 88
       }
     },
     "skin_smart": {
       "type": "ps-skin-smart",
       "blocks": {
+        "profile": {
+          "type": "card",
+          "settings": {
+            "fallback_image": "scan",
+            "title": "Meet your Skin Twin",
+            "text": "Capture your face signals, habits, and lifestyle \u2014 then get a comprehensive report for recommendations.",
+            "button_label": "Start Skin Twin",
+            "link": "/pages/skin-profile?go=scan"
+          }
+        },
         "consult": {
           "type": "card",
           "settings": {
@@ -227,16 +324,6 @@
             "text": "Book a guided conversation about recurring concerns and your current routine.",
             "button_label": "Book now",
             "link": "/pages/consultation"
-          }
-        },
-        "profile": {
-          "type": "card",
-          "settings": {
-            "fallback_image": "scan",
-            "title": "Skin analysis & report",
-            "text": "Capture your face signals, habits, and lifestyle — then get a comprehensive report for recommendations or your dermatologist.",
-            "button_label": "Get started",
-            "link": "/pages/skin-profile"
           }
         },
         "routine": {
@@ -251,14 +338,14 @@
         }
       },
       "block_order": [
-        "consult",
         "profile",
+        "consult",
         "routine"
       ],
       "settings": {
         "heading": "Get skin smart",
-        "text": "Expert guidance, a structured skin report, and a clearer routine — online, when you need it.",
-        "explore_label": "Explore",
+        "text": "Expert guidance, a structured skin report, and a clearer routine \u2014 online, when you need it.",
+        "explore_label": "",
         "explore_link": "",
         "padding_top": 72,
         "padding_bottom": 88
@@ -321,13 +408,14 @@
         "kit_product": "project-skin-complete-4-step-skincare-routine-kit",
         "eyebrow": "Complete kit",
         "heading": "The complete kit",
-        "description": "<p>Cleanse, treat, moisturise, and protect — four steps together for less than buying each separately.</p>",
+        "description": "<p>Cleanse, treat, moisturise, and protect \u2014 four steps together for less than buying each separately.</p>",
         "button_label": "Add full routine to cart",
         "kit_link_label": "Shop the kit",
         "show_hotspots": false,
         "padding_top": 56,
         "padding_bottom": 64
-      }
+      },
+      "disabled": true
     },
     "philosophy": {
       "type": "ps-philosophy-focus",
@@ -336,7 +424,7 @@
           "type": "focus",
           "settings": {
             "heading": "Context first",
-            "text": "Climate, routine, and lifestyle shape what skin needs — not trends alone."
+            "text": "Climate, routine, and lifestyle shape what skin needs \u2014 not trends alone."
           }
         },
         "mechanism": {
@@ -350,7 +438,7 @@
           "type": "focus",
           "settings": {
             "heading": "Consistency over novelty",
-            "text": "A routine must be usable long enough to learn from — fewer steps, followed daily."
+            "text": "A routine must be usable long enough to learn from \u2014 fewer steps, followed daily."
           }
         }
       },
@@ -363,7 +451,7 @@
         "eyebrow": "The Project Skin philosophy",
         "heading": "Literacy first.",
         "heading_italic": "Formulations second.",
-        "description": "<p>Skincare stopped asking why. We brought root cause, Indian climate science, and evidence back — before the sale.</p>",
+        "description": "<p>Skincare stopped asking why. We brought root cause, Indian climate science, and evidence back \u2014 before the sale.</p>",
         "button_label": "Read our philosophy",
         "button_link": "/pages/philosophy",
         "badge": "Evidence-led",
@@ -373,18 +461,61 @@
     },
     "indian_context": {
       "type": "ps-climate-signature",
+      "disabled": true,
       "settings": {
         "layout": "teaser",
         "eyebrow": "Personalised for your city",
         "heading": "Your climate",
         "heading_italic": "recommends.",
-        "description": "<p>Based on where you live, we adjust the routine above. Pick your city — one insight, then steps matched to your skin environment.</p>",
+        "description": "<p>Based on where you live, we adjust the routine above. Pick your city \u2014 one insight, then steps matched to your skin environment.</p>",
         "button_label": "See my recommendations",
         "routine_link": "/pages/routine",
         "detail_label": "Explore your city profile",
         "detail_link": "/pages/climate",
         "padding_top": 64,
         "padding_bottom": 64
+      }
+    },
+    "skin_journeys": {
+      "type": "ps-skin-journeys",
+      "blocks": {
+        "acne": {
+          "type": "journey",
+          "settings": {
+            "concern": "Acne",
+            "stage_1_label": "Day 1",
+            "stage_1_caption": "Active acne, redness and uneven texture.",
+            "stage_2_label": "Week 4",
+            "stage_2_caption": "Calmer skin, fewer breakouts and reduced redness.",
+            "stage_3_label": "Week 8",
+            "stage_3_caption": "Smoother skin, more even tone and visibly clearer.",
+            "m1_label": "Started routine",
+            "m1_detail": "4-step kit",
+            "m2_label": "Stayed consistent",
+            "m2_detail": "6 out of 7 days.",
+            "m3_label": "Skin Twin tracking",
+            "m3_detail": "Weekly scans.",
+            "m4_label": "Visible improvement",
+            "m4_detail": "Less acne, calmer skin.",
+            "quote": "I stopped changing products every two weeks. Project Skin helped me understand what my skin actually needs.",
+            "author_name": "Aishwarya",
+            "author_detail": "24",
+            "author_location": "Trivandrum"
+          }
+        }
+      },
+      "block_order": [
+        "acne"
+      ],
+      "settings": {
+        "eyebrow": "Real people. Real skin journeys.",
+        "heading": "Real skin. Real progress.",
+        "text": "Consistency changes skin. See how one routine, the right formulations and regular tracking helped reduce acne and calm the skin.",
+        "cta_label": "See More Journeys",
+        "summary_heading": "8 weeks. One consistent routine.",
+        "disclaimer": "Individual results vary. Photos are illustrative of a tracked acne routine.",
+        "padding_top": 140,
+        "padding_bottom": 140
       }
     },
     "reviews": {
@@ -396,7 +527,7 @@
             "rating": 5,
             "product": "Niacinamide Serum",
             "heading": "Oil calmed without the strip",
-            "quote": "<p>Six weeks on the niacinamide serum — oil feels more predictable, not overnight clear. The 5% callout made me trust the treat step.</p>",
+            "quote": "<p>Six weeks on the niacinamide serum \u2014 oil feels more predictable, not overnight clear. The 5% callout made me trust the treat step.</p>",
             "author": "Ananya M.",
             "location": "Mumbai"
           }
@@ -429,7 +560,7 @@
             "rating": 4,
             "product": "Calming Moisturiser",
             "heading": "Barrier finally kept up",
-            "quote": "<p>Hard water was wrecking my face. The moisturiser sits under SPF without pilling. Not a miracle cream — just one I can use every day without clogging.</p>",
+            "quote": "<p>Hard water was wrecking my face. The moisturiser sits under SPF without pilling. Not a miracle cream \u2014 just one I can use every day without clogging.</p>",
             "author": "Priya N.",
             "location": "Delhi"
           }
@@ -440,7 +571,7 @@
             "rating": 5,
             "product": "Complete Kit",
             "heading": "Kit removed the guesswork",
-            "quote": "<p>Cleanse → treat → moisturise → protect. Buying the four steps together kept me consistent. Tone looks more even once I stopped skipping SPF.</p>",
+            "quote": "<p>Cleanse \u2192 treat \u2192 moisturise \u2192 protect. Buying the four steps together kept me consistent. Tone looks more even once I stopped skipping SPF.</p>",
             "author": "Neha C.",
             "location": "Indore"
           }
@@ -454,9 +585,9 @@
         "kit"
       ],
       "settings": {
-        "eyebrow": "What customers see",
-        "heading": "Results You Can See",
-        "description": "<p>Texture, climate, and consistency — from people building the same routine.</p>",
+        "eyebrow": "Verified buyers",
+        "heading": "What customers say",
+        "description": "<p>Star ratings and notes from people building the same routine \u2014 separate from the journeys above.</p>",
         "padding_top": 72,
         "padding_bottom": 80
       }
@@ -469,10 +600,10 @@
           "settings": {
             "nav_label": "Cleanser",
             "product": "refreshing-cleanser-acne-prone-skin",
-            "eyebrow": "Step 01 · Cleanse",
+            "eyebrow": "Step 01 \u00b7 Cleanse",
             "heading": "Meet the Cleanser",
             "heading_highlight": "Cleanser",
-            "description": "Congestion care that clears without stripping — built for humidity, hard water, and acne-prone barriers.",
+            "description": "Congestion care that clears without stripping \u2014 built for humidity, hard water, and acne-prone barriers.",
             "fallback_asset": "product-cleanser-1.png",
             "button_label": "Shop Cleanser",
             "button_link": "/products/refreshing-cleanser-acne-prone-skin",
@@ -495,10 +626,10 @@
           "settings": {
             "nav_label": "Serum",
             "product": "5-niacinamide-serum-acne-prone-skin",
-            "eyebrow": "Step 02 · Treat",
+            "eyebrow": "Step 02 \u00b7 Treat",
             "heading": "Meet the Serum",
             "heading_highlight": "Serum",
-            "description": "5% encapsulated niacinamide for oil, pores, and post-acne marks — a treat step with a dose you can trust.",
+            "description": "5% encapsulated niacinamide for oil, pores, and post-acne marks \u2014 a treat step with a dose you can trust.",
             "fallback_asset": "product-serum-1.png",
             "button_label": "Shop Serum",
             "button_link": "/products/5-niacinamide-serum-acne-prone-skin",
@@ -521,10 +652,10 @@
           "settings": {
             "nav_label": "Moisturiser",
             "product": "calming-moisturiser-acne-prone-skin",
-            "eyebrow": "Step 03 · Moisturise",
+            "eyebrow": "Step 03 \u00b7 Moisturise",
             "heading": "Meet the Moisturiser",
             "heading_highlight": "Moisturiser",
-            "description": "Barrier-first hydration that sits under SPF without pilling — comfort without clogging.",
+            "description": "Barrier-first hydration that sits under SPF without pilling \u2014 comfort without clogging.",
             "fallback_asset": "product-moisturiser-1.png",
             "button_label": "Shop Moisturiser",
             "button_link": "/products/calming-moisturiser-acne-prone-skin",
@@ -547,10 +678,10 @@
           "settings": {
             "nav_label": "Sunscreen",
             "product": "protecting-sunscreen-acne-prone-skin",
-            "eyebrow": "Step 04 · Protect",
+            "eyebrow": "Step 04 \u00b7 Protect",
             "heading": "Meet the Sunscreen",
             "heading_highlight": "Sunscreen",
-            "description": "Daily photoprotection for Indian UV — aqua-gel wearability with zinc PCA so you actually reapply.",
+            "description": "Daily photoprotection for Indian UV \u2014 aqua-gel wearability with zinc PCA so you actually reapply.",
             "fallback_asset": "product-sunscreen-1.png",
             "button_label": "Shop Sunscreen",
             "button_link": "/products/protecting-sunscreen-acne-prone-skin",
@@ -576,7 +707,7 @@
             "eyebrow": "Spot care",
             "heading": "Meet Clear Seal",
             "heading_highlight": "Clear Seal",
-            "description": "Next-gen liquid patch technology — spot treatment with an invisible shield for targeted blemish days.",
+            "description": "Next-gen liquid patch technology \u2014 spot treatment with an invisible shield for targeted blemish days.",
             "fallback_asset": "product-clear-seal-1.png",
             "button_label": "Shop Clear Seal",
             "button_link": "/products/clear-seal",
@@ -602,7 +733,7 @@
             "eyebrow": "Targeted care for blemish-prone skin",
             "heading": "Meet Active Boba",
             "heading_highlight": "Active Boba",
-            "description": "Dual-chamber capsule technology — niacinamide, salicylic acid, and zinc PCA released fresh at application, with barrier support built in.",
+            "description": "Dual-chamber capsule technology \u2014 niacinamide, salicylic acid, and zinc PCA released fresh at application, with barrier support built in.",
             "fallback_asset": "product-active-boba-1.png",
             "button_label": "Shop Active Boba",
             "button_link": "/products/active-boba-encapsulated-cream-acne-prone-skin",
@@ -634,7 +765,7 @@
         "eyebrow": "Targeted care for blemish-prone skin",
         "heading": "Meet Active Boba",
         "heading_highlight": "Active Boba",
-        "description": "<p>Dual-chamber capsule technology — niacinamide, salicylic acid, and zinc PCA released fresh at application, with barrier support built in.</p>",
+        "description": "<p>Dual-chamber capsule technology \u2014 niacinamide, salicylic acid, and zinc PCA released fresh at application, with barrier support built in.</p>",
         "button_label": "Explore the mechanism",
         "link": "/products/active-boba-encapsulated-cream-acne-prone-skin",
         "padding_top": 88,
@@ -649,9 +780,9 @@
           "settings": {
             "heading": "Niacinamide",
             "inci": "Niacinamide (Vitamin B3), encapsulated",
-            "caption": "C₆H₆N₂O · pyridine-3-carboxamide",
+            "caption": "C\u2086H\u2086N\u2082O \u00b7 pyridine-3-carboxamide",
             "mechanism": "Regulates sebum at the sebocyte and interrupts pigment transfer between cells. One reason a single active can address oil and post-acne marks at once.",
-            "note": "Effect appears from about 2%. Benefit plateaus near 5% and irritation climbs past 10% — so 5% is a ceiling worth formulating to, not a number chosen for the label.",
+            "note": "Effect appears from about 2%. Benefit plateaus near 5% and irritation climbs past 10% \u2014 so 5% is a ceiling worth formulating to, not a number chosen for the label.",
             "dose": "5",
             "band_min": "2",
             "band_max": "5",
@@ -665,8 +796,8 @@
           "settings": {
             "heading": "Salicylic Acid",
             "inci": "Salicylic Acid (BHA)",
-            "caption": "C₇H₆O₃ · 2-hydroxybenzoic acid",
-            "mechanism": "Oil-soluble, so it travels through sebum rather than sitting on it. Breaks the bonds between dead cells inside the follicle — where the blockage forms.",
+            "caption": "C\u2087H\u2086O\u2083 \u00b7 2-hydroxybenzoic acid",
+            "mechanism": "Oil-soluble, so it travels through sebum rather than sitting on it. Breaks the bonds between dead cells inside the follicle \u2014 where the blockage forms.",
             "note": "2% is the permitted maximum for leave-on cosmetic use in most markets, and the concentration used in the majority of published acne trials.",
             "dose": "2",
             "band_min": "0.5",
@@ -681,9 +812,9 @@
           "settings": {
             "heading": "Zinc PCA",
             "inci": "Zinc PCA",
-            "caption": "Zn²⁺ · pyroglutamate complex",
-            "mechanism": "Inhibits 5-alpha reductase in the sebaceous gland, lowering sebum production at source rather than absorbing it afterwards. It’s what keeps a sunscreen wearable in Indian humidity.",
-            "note": "Effective from 0.1–1%. We formulate at 0.5% and pair it with a second sebum pathway instead of pushing one further.",
+            "caption": "Zn\u00b2\u207a \u00b7 pyroglutamate complex",
+            "mechanism": "Inhibits 5-alpha reductase in the sebaceous gland, lowering sebum production at source rather than absorbing it afterwards. It\u2019s what keeps a sunscreen wearable in Indian humidity.",
+            "note": "Effective from 0.1\u20131%. We formulate at 0.5% and pair it with a second sebum pathway instead of pushing one further.",
             "dose": "0.5",
             "band_min": "0.1",
             "band_max": "1",
@@ -697,8 +828,8 @@
           "settings": {
             "heading": "Glycolic Acid",
             "inci": "Glycolic Acid (AHA)",
-            "caption": "C₂H₄O₃ · smallest alpha-hydroxy acid",
-            "mechanism": "The smallest AHA molecule, so it penetrates fastest. Loosens adhesion between surface cells and accelerates turnover — how marks clear rather than merely fade.",
+            "caption": "C\u2082H\u2084O\u2083 \u00b7 smallest alpha-hydroxy acid",
+            "mechanism": "The smallest AHA molecule, so it penetrates fastest. Loosens adhesion between surface cells and accelerates turnover \u2014 how marks clear rather than merely fade.",
             "note": "Deliberately low. At 1% in a rinse-off cleanser it works alongside salicylic acid without the barrier cost leave-on glycolic carries.",
             "dose": "1",
             "band_min": "0.5",
@@ -711,11 +842,11 @@
         "ceramides": {
           "type": "ingredient",
           "settings": {
-            "heading": "Ceramides NP·AP·EOP",
+            "heading": "Ceramides NP\u00b7AP\u00b7EOP",
             "inci": "Ceramide NP, AP, EOP",
             "caption": "sphingoid base + fatty acid chain",
             "mechanism": "Skin holds its cells together with a lipid mortar roughly half made of ceramide. Damage strips it. These three replace the specific subtypes human skin uses, in the ratio it uses them.",
-            "note": "Ratio matters more than raw percentage — which is why the number alone is a weak claim, and why most brands quote it anyway.",
+            "note": "Ratio matters more than raw percentage \u2014 which is why the number alone is a weak claim, and why most brands quote it anyway.",
             "dose": "3",
             "band_min": "1",
             "band_max": "5",
@@ -729,8 +860,8 @@
           "settings": {
             "heading": "Tinosorb S",
             "inci": "Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine",
-            "caption": "triazine core · photostable broad-spectrum filter",
-            "mechanism": "A photostable filter absorbing across UVB, UVA2 and into UVA1 — the long wavelengths that reach deepest and drive pigmentation. It also stabilises the filters beside it.",
+            "caption": "triazine core \u00b7 photostable broad-spectrum filter",
+            "mechanism": "A photostable filter absorbing across UVB, UVA2 and into UVA1 \u2014 the long wavelengths that reach deepest and drive pigmentation. It also stabilises the filters beside it.",
             "note": "One of four filters in the system. Coverage comes from the combination, not from any single number on a label.",
             "dose": "3",
             "band_min": "1",
@@ -753,7 +884,7 @@
         "eyebrow": "Formula literacy",
         "heading": "Every ingredient",
         "heading_italic": "has to earn its line.",
-        "description": "<p>Not “enriched with.” A structure, a mechanism, and the concentration range where published trials actually show an effect.</p>",
+        "description": "<p>Not \u201cenriched with.\u201d A structure, a mechanism, and the concentration range where published trials actually show an effect.</p>",
         "button_label": "Browse the ingredient library",
         "link": "/pages/ingredients",
         "padding_top": 64,
@@ -762,6 +893,7 @@
     },
     "journal": {
       "type": "project-skin-journal-teaser",
+      "disabled": true,
       "blocks": {
         "monsoon": {
           "type": "card",
@@ -803,7 +935,7 @@
         "wide": true,
         "eyebrow": "Project Skin Journal",
         "heading": "Education on a calendar.",
-        "text": "Seasonal climate modules — monsoon, festive, winter — written to inform before you buy. Not sale banners.",
+        "text": "Seasonal climate modules \u2014 monsoon, festive, winter \u2014 written to inform before you buy. Not sale banners.",
         "cta_label": "Open the journal",
         "cta_link": "/pages/journal",
         "padding_top": 72,
@@ -909,12 +1041,322 @@
       "settings": {
         "eyebrow": "@projectskin.co",
         "heading": "Project Skin On Gram",
-        "description": "<p>Explore our gentle beauty highlights – trusted by over 10k fans.</p>",
+        "description": "<p>Explore our gentle beauty highlights \u2013 trusted by over 10k fans.</p>",
         "instagram_link": "https://www.instagram.com/projectskin.co/",
         "speed": 40,
         "padding_top": 36,
         "padding_bottom": 28
       }
+    },
+    "concern_routine": {
+      "type": "ps-concern-routine",
+      "blocks": {
+        "acne_routine": {
+          "type": "concern",
+          "settings": {
+            "concern": "Acne",
+            "step_1_product": "refreshing-cleanser-acne-prone-skin",
+            "step_1_role": "Cleanse",
+            "step_1_title": "Refreshing Cleanser",
+            "step_1_blurb": "Deep yet gentle cleansing.",
+            "step_2_product": "5-niacinamide-serum-acne-prone-skin",
+            "step_2_role": "Treat",
+            "step_2_title": "Niacinamide 5% Serum",
+            "step_2_blurb": "Targets acne & oil.",
+            "step_3_product": "active-boba-encapsulated-cream-acne-prone-skin",
+            "step_3_role": "Support",
+            "step_3_title": "Active Boba Cream",
+            "step_3_blurb": "Calms & strengthens.",
+            "step_4_product": "protecting-sunscreen-acne-prone-skin",
+            "step_4_role": "Protect",
+            "step_4_title": "Protecting Sunscreen",
+            "step_4_blurb": "Defends every day.",
+            "kit_product": "project-skin-complete-4-step-skincare-routine-kit",
+            "kit_title": "Complete Acne Care Kit",
+            "kit_badge": "Best value",
+            "kit_cta": "Shop the Kit"
+          }
+        },
+        "oil_routine": {
+          "type": "concern",
+          "settings": {
+            "concern": "Oil Control",
+            "step_1_product": "refreshing-cleanser-acne-prone-skin",
+            "step_1_role": "Cleanse",
+            "step_1_title": "Refreshing Cleanser",
+            "step_1_blurb": "Clears excess oil without stripping.",
+            "step_2_product": "5-niacinamide-serum-acne-prone-skin",
+            "step_2_role": "Treat",
+            "step_2_title": "Niacinamide 5% Serum",
+            "step_2_blurb": "Balances oil and refines pores.",
+            "step_3_product": "active-boba-encapsulated-cream-acne-prone-skin",
+            "step_3_role": "Support",
+            "step_3_title": "Active Boba Cream",
+            "step_3_blurb": "Hydrates while keeping finish light.",
+            "step_4_product": "protecting-sunscreen-acne-prone-skin",
+            "step_4_role": "Protect",
+            "step_4_title": "Protecting Sunscreen",
+            "step_4_blurb": "No white cast. Daily defence.",
+            "kit_product": "project-skin-complete-4-step-skincare-routine-kit",
+            "kit_title": "Oil Control Routine Kit",
+            "kit_badge": "Best value",
+            "kit_cta": "Shop the Kit"
+          }
+        },
+        "pigmentation_routine": {
+          "type": "concern",
+          "settings": {
+            "concern": "Pigmentation",
+            "step_1_product": "refreshing-cleanser-acne-prone-skin",
+            "step_1_role": "Cleanse",
+            "step_1_title": "Refreshing Cleanser",
+            "step_1_blurb": "Preps skin for even tone care.",
+            "step_2_product": "5-niacinamide-serum-acne-prone-skin",
+            "step_2_role": "Treat",
+            "step_2_title": "Niacinamide 5% Serum",
+            "step_2_blurb": "Supports clearer, more even tone.",
+            "step_3_product": "calming-moisturiser-acne-prone-skin",
+            "step_3_role": "Support",
+            "step_3_title": "Calming Moisturiser",
+            "step_3_blurb": "Keeps the barrier calm and steady.",
+            "step_4_product": "protecting-sunscreen-acne-prone-skin",
+            "step_4_role": "Protect",
+            "step_4_title": "Protecting Sunscreen",
+            "step_4_blurb": "Stops new pigment from UV.",
+            "kit_product": "project-skin-complete-4-step-skincare-routine-kit",
+            "kit_title": "Even Tone Routine Kit",
+            "kit_badge": "Best value",
+            "kit_cta": "Shop the Kit"
+          }
+        },
+        "sensitive_routine": {
+          "type": "concern",
+          "settings": {
+            "concern": "Sensitive Skin",
+            "step_1_product": "refreshing-cleanser-acne-prone-skin",
+            "step_1_role": "Cleanse",
+            "step_1_title": "Refreshing Cleanser",
+            "step_1_blurb": "Gentle cleanse for reactive skin.",
+            "step_2_product": "clear-seal",
+            "step_2_role": "Treat",
+            "step_2_title": "Clear Seal",
+            "step_2_blurb": "Targets spots without heavy layers.",
+            "step_3_product": "calming-moisturiser-acne-prone-skin",
+            "step_3_role": "Support",
+            "step_3_title": "Calming Moisturiser",
+            "step_3_blurb": "Soothes and restores comfort.",
+            "step_4_product": "protecting-sunscreen-acne-prone-skin",
+            "step_4_role": "Protect",
+            "step_4_title": "Protecting Sunscreen",
+            "step_4_blurb": "Lightweight daily shield.",
+            "kit_product": "project-skin-complete-4-step-skincare-routine-kit",
+            "kit_title": "Calm Skin Routine Kit",
+            "kit_badge": "Best value",
+            "kit_cta": "Shop the Kit"
+          }
+        },
+        "barrier_routine": {
+          "type": "concern",
+          "settings": {
+            "concern": "Barrier Care",
+            "step_1_product": "refreshing-cleanser-acne-prone-skin",
+            "step_1_role": "Cleanse",
+            "step_1_title": "Refreshing Cleanser",
+            "step_1_blurb": "Cleanses without barrier stress.",
+            "step_2_product": "calming-moisturiser-acne-prone-skin",
+            "step_2_role": "Treat",
+            "step_2_title": "Calming Moisturiser",
+            "step_2_blurb": "Rebuilds comfort into the barrier.",
+            "step_3_product": "active-boba-encapsulated-cream-acne-prone-skin",
+            "step_3_role": "Support",
+            "step_3_title": "Active Boba Cream",
+            "step_3_blurb": "Multi-action barrier support.",
+            "step_4_product": "protecting-sunscreen-acne-prone-skin",
+            "step_4_role": "Protect",
+            "step_4_title": "Protecting Sunscreen",
+            "step_4_blurb": "Protects progress outdoors.",
+            "kit_product": "project-skin-complete-4-step-skincare-routine-kit",
+            "kit_title": "Barrier Repair Kit",
+            "kit_badge": "Best value",
+            "kit_cta": "Shop the Kit"
+          }
+        },
+        "spf_routine": {
+          "type": "concern",
+          "settings": {
+            "concern": "Daily Protection",
+            "step_1_product": "refreshing-cleanser-acne-prone-skin",
+            "step_1_role": "Cleanse",
+            "step_1_title": "Refreshing Cleanser",
+            "step_1_blurb": "Fresh start every morning.",
+            "step_2_product": "5-niacinamide-serum-acne-prone-skin",
+            "step_2_role": "Treat",
+            "step_2_title": "Niacinamide 5% Serum",
+            "step_2_blurb": "Preps skin under SPF.",
+            "step_3_product": "calming-moisturiser-acne-prone-skin",
+            "step_3_role": "Support",
+            "step_3_title": "Calming Moisturiser",
+            "step_3_blurb": "Hydrates before protection.",
+            "step_4_product": "protecting-sunscreen-acne-prone-skin",
+            "step_4_role": "Protect",
+            "step_4_title": "Protecting Sunscreen",
+            "step_4_blurb": "SPF 50 for real-life days.",
+            "kit_product": "project-skin-complete-4-step-skincare-routine-kit",
+            "kit_title": "Daily Protection Kit",
+            "kit_badge": "Best value",
+            "kit_cta": "Shop the Kit"
+          }
+        }
+      },
+      "block_order": [
+        "acne_routine",
+        "oil_routine",
+        "pigmentation_routine",
+        "sensitive_routine",
+        "barrier_routine",
+        "spf_routine"
+      ],
+      "settings": {
+        "heading": "What does your skin need today?",
+        "text": "Choose your concern to see a recommended routine.",
+        "tabs_label": "Skin concerns",
+        "padding_top": 80,
+        "padding_bottom": 80
+      },
+      "disabled": true
+    },
+    "skincare_system": {
+      "type": "ps-skincare-system",
+      "blocks": {
+        "step_cleanse": {
+          "type": "step",
+          "settings": {
+            "product": "refreshing-cleanser-acne-prone-skin",
+            "fallback_handle": "refreshing-cleanser-acne-prone-skin",
+            "role": "Cleanse",
+            "blurb": "Deep yet gentle cleansing.",
+            "fallback_asset": "product-cleanser-2-card.png",
+            "badge": "in_kit",
+            "price_fallback": "\u20b9 399.00"
+          }
+        },
+        "step_treat": {
+          "type": "step",
+          "settings": {
+            "product": "5-niacinamide-serum-acne-prone-skin",
+            "fallback_handle": "5-niacinamide-serum-acne-prone-skin",
+            "role": "Treat",
+            "blurb": "Targets acne and excess oil.",
+            "fallback_asset": "product-serum-1-card.png",
+            "badge": "in_kit",
+            "price_fallback": "\u20b9 649.00"
+          }
+        },
+        "step_support": {
+          "type": "step",
+          "settings": {
+            "product": "active-boba-encapsulated-cream-acne-prone-skin",
+            "fallback_handle": "active-boba-encapsulated-cream-acne-prone-skin",
+            "role": "Support",
+            "blurb": "Multi-action cream when skin needs more.",
+            "fallback_asset": "product-active-boba-7-card.png",
+            "badge": "add_on",
+            "price_fallback": "\u20b9 899.00"
+          }
+        },
+        "step_hydrate": {
+          "type": "step",
+          "settings": {
+            "product": "calming-moisturiser-acne-prone-skin",
+            "fallback_handle": "calming-moisturiser-acne-prone-skin",
+            "role": "Hydrate",
+            "blurb": "Barrier care that keeps skin calm.",
+            "fallback_asset": "product-moisturiser-1-card.png",
+            "badge": "in_kit",
+            "price_fallback": "\u20b9 449.00"
+          }
+        },
+        "step_protect": {
+          "type": "step",
+          "settings": {
+            "product": "protecting-sunscreen-acne-prone-skin",
+            "fallback_handle": "protecting-sunscreen-acne-prone-skin",
+            "role": "Protect",
+            "blurb": "Daily SPF without white cast.",
+            "fallback_asset": "product-sunscreen-1-card.png",
+            "badge": "in_kit",
+            "price_fallback": "\u20b9 649.00"
+          }
+        },
+        "step_target": {
+          "type": "step",
+          "settings": {
+            "product": "clear-seal",
+            "fallback_handle": "clear-seal",
+            "role": "Target",
+            "blurb": "Spot care for active breakouts.",
+            "fallback_asset": "product-clear-seal-1-card.png",
+            "badge": "add_on",
+            "price_fallback": "\u20b9 499.00"
+          }
+        },
+        "trust_1": {
+          "type": "trust",
+          "settings": {
+            "icon": "drop",
+            "title": "Dermatologist inspired",
+            "text": "Formulated with care and backed by science."
+          }
+        },
+        "trust_2": {
+          "type": "trust",
+          "settings": {
+            "icon": "leaf",
+            "title": "Gentle on skin barrier",
+            "text": "Effective care without overstripping."
+          }
+        },
+        "trust_3": {
+          "type": "trust",
+          "settings": {
+            "icon": "stack",
+            "title": "Fewer, better formulations",
+            "text": "Only what your skin actually needs."
+          }
+        }
+      },
+      "block_order": [
+        "step_cleanse",
+        "step_treat",
+        "step_support",
+        "step_hydrate",
+        "step_protect",
+        "step_target",
+        "trust_1",
+        "trust_2",
+        "trust_3"
+      ],
+      "settings": {
+        "eyebrow": "Our skincare system",
+        "heading": "More isn't better. Right is better.",
+        "text": "Six purposeful formulations for oily, acne-prone skin. Designed to work individually or together as a simple, science-led routine.",
+        "note": "A focused routine for real skin concerns. Not just trends.",
+        "explore_eyebrow": "Explore the routine",
+        "explore_heading": "Calm breakouts. Support clearer skin.",
+        "explore_text": "Start with your skin profile for a clearer path through the system.",
+        "cta_label": "Meet your Skin Twin",
+        "cta_link": "/pages/skin-profile?go=scan",
+        "kit_product": "project-skin-complete-4-step-skincare-routine-kit",
+        "kit_title": "Project Skin Essential Kit",
+        "kit_text": "Your complete 4-step routine for clearer, healthier skin.",
+        "kit_includes": "Cleanse, Treat, Support, Protect",
+        "kit_cta": "Get the Complete Kit",
+        "kit_price_fallback": "\u20b9 1,999.00",
+        "kit_compare_fallback": "\u20b9 2,596.00",
+        "padding_top": 88,
+        "padding_bottom": 96
+      },
+      "disabled": true
     }
   },
   "order": [
@@ -922,12 +1364,15 @@
     "offer_strip",
     "benefits",
     "popular",
+    "skincare_system",
+    "concern_routine",
     "skin_smart",
     "indian_context",
     "formula_earn",
     "routine_bundle",
     "philosophy",
     "spotlight",
+    "skin_journeys",
     "reviews",
     "journal",
     "gram"

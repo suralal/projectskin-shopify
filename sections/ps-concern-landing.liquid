@@ -95,7 +95,7 @@
   {%- comment -%} Mobile: collection-style banner → title → products. Desktop: story hero. {%- endcomment -%}
   <div class="ps-concern__banner">
     <div class="ps-concern__banner-media">
-      {%- if collection_banner_desktop_asset != blank and section.settings.hero_image == blank -%}
+      {%- if collection_banner_desktop_asset != blank -%}
         {%- comment -%}
           The desktop crop is 3200x851; the phone crop is 4:3. One <img> cannot
           serve both without letterboxing, so the two are art-directed.
@@ -106,8 +106,8 @@
             src="{{ collection_banner_asset | asset_url }}&width=1200"
             srcset="{{ collection_banner_asset | asset_url }}&width=800 800w, {{ collection_banner_asset | asset_url }}&width=1200 1200w"
             sizes="100vw"
-            width="1620"
-            height="1215"
+            width="1445"
+            height="1088"
             alt="{{ concern_banner_label | escape }}"
             loading="eager"
             fetchpriority="high"
@@ -401,7 +401,6 @@
       "options": [
         { "value": "auto", "label": "Auto (from page handle)" },
         { "value": "acne", "label": "Acne" },
-        { "value": "pigmentation", "label": "Pigmentation" },
         { "value": "barrier", "label": "Barrier" },
         { "value": "spf", "label": "Daily SPF" }
       ]

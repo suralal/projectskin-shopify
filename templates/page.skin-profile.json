@@ -1,5 +1,14 @@
 {
   "sections": {
+    "launch": {
+      "type": "ps-skin-twin-launch",
+      "settings": {
+        "force_launch": false,
+        "title": "Opening Skin Twin",
+        "subtitle": "Preparing your scan…",
+        "scan_url": "https://scan.theprojectskin.com/skin-check"
+      }
+    },
     "analysis": {
       "type": "ps-editorial-page",
       "blocks": {
@@ -91,16 +100,16 @@
       "block_order": ["p1", "p2", "p3", "p4", "c1", "c2", "c3", "c4", "f1", "f2", "f3", "f4"],
       "settings": {
         "route_key": "skin-profile",
-        "eyebrow": "Get skin smart · Skin analysis",
-        "heading": "A skin report built from your face, habits, and life.",
-        "text": "We capture what your skin shows, how you care for it, and the lifestyle around it — then turn that into a comprehensive report for recommendations and, when you want, your dermatologist.",
+        "eyebrow": "Digital Skin Twin",
+        "heading": "Meet Your Digital Skin Twin",
+        "text": "Your skin changes. Your skincare should too. Discover a smarter approach to skincare through AI-powered skin analysis, personalised recommendations and ongoing progress tracking — then turn that into a report for recommendations and, when you want, a dermatologist.",
         "primary_label": "Start skin analysis",
-        "primary_link": "",
-        "secondary_label": "Book a consultation",
-        "secondary_link": "/pages/consultation",
+        "primary_link": "/pages/skin-profile?go=scan",
+        "secondary_label": "Explore the science",
+        "secondary_link": "/pages/the-science",
         "fallback_asset": "ps-smart-analysis.png",
         "body_heading": "What we take into the report",
-        "body_text": "Analysis is intake with intent. Face signals, habits, and lifestyle land in one place — so the next step is clearer whether you shop, consult, or both.",
+        "body_text": "Analysis is intake with intent. Face signals, habits, and lifestyle land in one place — so the next step is clearer whether you shop, consult, or both. Live today: guided skin analysis and recommendations. Deeper weekly tracking continues to expand.",
         "split_eyebrow": "The deliverable",
         "split_heading": "One report. Three uses.",
         "split_text": "Read it yourself for literacy. Use it to guide a four-step sequence. Share it with a dermatologist so the conversation starts with your real context — not a cold open.",
@@ -111,12 +120,12 @@
         "faq_text": "Short answers about scope, privacy of purpose, and what the report is for.",
         "cta_heading": "Ready for a clearer brief?",
         "cta_text": "Start the analysis, then decide whether you need products, a routine finder, or a dermatologist conversation.",
-        "cta_label": "Continue to routine finder",
-        "cta_link": "/pages/routine-finder",
+        "cta_label": "Start skin analysis",
+        "cta_link": "/pages/skin-profile?go=scan",
         "cta_secondary_label": "Request consultation",
         "cta_secondary_link": "/pages/consultation"
       }
     }
   },
-  "order": ["analysis"]
+  "order": ["launch", "analysis"]
 }

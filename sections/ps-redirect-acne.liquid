@@ -1,0 +1,25 @@
+{% comment %}
+  Temporary landing for retired concern pages — send visitors to acne.
+{% endcomment %}
+<script>
+  window.location.replace({{ pages.acne.url | default: '/pages/acne' | json }});
+</script>
+<meta http-equiv="refresh" content="0;url={{ pages.acne.url | default: '/pages/acne' }}">
+<section class="ps-redirect" style="min-height:40vh;display:grid;place-items:center;padding:48px 20px;text-align:center;font-family:var(--font-body-family);">
+  <div>
+    <p style="margin:0 0 12px;color:#5c5c5c;font-size:14px;">We’re focused on acne care right now.</p>
+    <p style="margin:0;">
+      <a href="{{ pages.acne.url | default: '/pages/acne' }}" style="color:#111;font-weight:600;text-decoration:underline;">
+        Continue to acne care →
+      </a>
+    </p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Redirect to acne",
+  "settings": [],
+  "presets": [{ "name": "Redirect to acne" }]
+}
+{% endschema %}

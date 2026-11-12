@@ -94,16 +94,11 @@
           {% endfor %}
           <div class="ps-cart-summary__row ps-cart-summary__total"><span>Subtotal</span><strong>{{ cart.total_price | money }}</strong></div>
           <p>Taxes and shipping calculated at checkout.</p>
-          <button
-            class="ps-button ps-button--full"
-            type="button"
-            id="checkout2"
-            name="checkout2"
-            data-shopflo-checkout
-            onclick="if(typeof handleFloCheckoutBtn==='function'){handleFloCheckoutBtn();return false;}"
-          >
-            {{ section.settings.checkout_label }}
-          </button>
+
+          <div class="ps-cart-summary__flexy">
+            {% render 'flexype-button', type: 'checkout' %}
+          </div>
+
           <a class="ps-text-button" href="{{ routes.all_products_collection_url }}">Continue shopping</a>
 
           {% if settings.show_discount_field %}

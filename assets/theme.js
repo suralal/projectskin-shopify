@@ -182,8 +182,10 @@
     const checkout=e.target.closest('[data-shopflo-checkout], #checkout2');
     if(!checkout)return;
     e.preventDefault();
-    if(typeof window.handleFloCheckoutBtn === 'function'){window.handleFloCheckoutBtn();return;}
+    // FlexyPe is the live payment rail — never fall through to naked Shopify checkout.
+    if(typeof window.openFlexyCheckout === 'function'){window.openFlexyCheckout();return;}
     if(window.PurityShopflo?.checkout){window.PurityShopflo.checkout();return;}
+    if(typeof window.handleFloCheckoutBtn === 'function'){window.handleFloCheckoutBtn();return;}
     const shop=window.PurityTheme?.shopUrl||(window.Shopify?.shop?`https://${window.Shopify.shop}`:'');
     window.location.assign(`${shop}/checkout`);
   });
@@ -229,11 +231,23 @@
   const q=(s,c=document)=>c.querySelector(s), qa=(s,c=document)=>[...c.querySelectorAll(s)];
   const cfg=window.PurityTheme||{};
 
-  // Page loader.
+  // Page loader — hide after first paint, not window.load (load waits on
+  // every image/third-party and inflates LCP/TTI on mobile).
   const loader=q('[data-page-loader]');
   const hideLoader=()=>loader?.classList.add('is-hidden');
-  if(document.readyState==='complete') hideLoader(); else window.addEventListener('load',hideLoader,{once:true});
-  setTimeout(hideLoader,2200);
+  const hideSoon=()=>{
+    if('requestAnimationFrame' in window){
+      requestAnimationFrame(()=>requestAnimationFrame(hideLoader));
+    } else {
+      hideLoader();
+    }
+  };
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',hideSoon,{once:true});
+  } else {
+    hideSoon();
+  }
+  setTimeout(hideLoader,800);
 
   // Scroll reveal applied to Shopify section wrappers without requiring every section to duplicate markup.
   const revealTargets=qa('.section-wrapper,.shopify-section > .section,.product-card,.card').filter((el,i)=>i<180);
@@ -335,9 +349,22 @@
 
 (()=>{
  const q=(s,c=document)=>c.querySelector(s),qa=(s,c=document)=>[...c.querySelectorAll(s)];
- // Smart sticky header: remain visible near top, hide on downward scroll, reveal on upward scroll.
- const header=q('[data-site-header]');let lastY=scrollY;
- const onScroll=()=>{if(!header)return;const y=scrollY;header.classList.toggle('is-scrolled',y>16);if(header.classList.contains('site-header-wrap--sticky')){header.classList.toggle('is-hidden',y>140&&y>lastY+4);if(y<lastY-4)header.classList.remove('is-hidden')}lastY=y};addEventListener('scroll',onScroll,{passive:true});onScroll();
+ // Sticky header stays pinned (announcement + nav). Track scroll for shadow only.
+ const header=q('[data-site-header]');
+ const announcementSection=document.querySelector('.shopify-section-group-header-group:has(.announcement)');
+ const syncAnnouncementOffset=()=>{
+   if(!announcementSection){
+     document.documentElement.style.setProperty('--ps-announcement-h','0px');
+     return;
+   }
+   const h=Math.round(announcementSection.getBoundingClientRect().height);
+   document.documentElement.style.setProperty('--ps-announcement-h',`${Math.max(0,h)}px`);
+ };
+ syncAnnouncementOffset();
+ addEventListener('resize',syncAnnouncementOffset,{passive:true});
+ const onScroll=()=>{if(!header)return;header.classList.toggle('is-scrolled',scrollY>16);header.classList.remove('is-hidden')};
+ addEventListener('scroll',onScroll,{passive:true});
+ onScroll();
  // Announcement arrows + swipe.
  qa('[data-announcement-slider]').forEach(root=>{const slides=qa('[data-announcement-slide]',root),dots=qa('[data-announcement-dot]',root);if(slides.length<2)return;const current=()=>Math.max(0,slides.findIndex(s=>s.classList.contains('is-active')));const go=n=>{const i=(n+slides.length)%slides.length;slides.forEach((s,x)=>s.classList.toggle('is-active',x===i));dots.forEach((d,x)=>d.classList.toggle('active',x===i))};q('[data-announcement-prev]',root)?.addEventListener('click',()=>go(current()-1));q('[data-announcement-next]',root)?.addEventListener('click',()=>go(current()+1));let sx=null;root.addEventListener('pointerdown',e=>sx=e.clientX);root.addEventListener('pointerup',e=>{if(sx===null)return;const d=e.clientX-sx;if(Math.abs(d)>35)go(current()+(d<0?1:-1));sx=null})});
  // Product-card video only plays for a deliberate desktop hover; touch never autoplays.

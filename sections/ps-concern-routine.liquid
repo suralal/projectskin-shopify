@@ -1,0 +1,306 @@
+{% comment %}
+  Concern → 4-step routine → kit.
+  Desktop: wide horizontal flow. Mobile: stacked steps + sticky kit CTA feel.
+{% endcomment %}
+
+{%- if section.blocks.size > 0 -%}
+<ps-concern-routine
+  class="ps-cr"
+  id="ConcernRoutine-{{ section.id }}"
+  style="--ps-cr-pad-top: {{ section.settings.padding_top }}px; --ps-cr-pad-bottom: {{ section.settings.padding_bottom }}px;"
+  data-section-id="{{ section.id }}"
+>
+  <div class="ps-cr__shell">
+    <header class="ps-cr__intro">
+      {% if section.settings.heading != blank %}
+        <h2 class="ps-cr__heading">{{ section.settings.heading }}</h2>
+      {% endif %}
+      {% if section.settings.text != blank %}
+        <p class="ps-cr__text">{{ section.settings.text }}</p>
+      {% endif %}
+    </header>
+
+    <div class="ps-cr__main">
+    {% if section.blocks.size > 1 %}
+      <div class="ps-cr__tabs" role="tablist" aria-label="{{ section.settings.tabs_label | default: 'Skin concerns' | escape }}">
+        {% for block in section.blocks %}
+          {% assign tab_id = 'cr-tab-' | append: section.id | append: '-' | append: forloop.index0 %}
+          {% assign panel_id = 'cr-panel-' | append: section.id | append: '-' | append: forloop.index0 %}
+          <button
+            type="button"
+            class="ps-cr__tab{% if forloop.first %} is-active{% endif %}"
+            role="tab"
+            id="{{ tab_id }}"
+            aria-controls="{{ panel_id }}"
+            aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+            tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
+            data-cr-tab
+            data-cr-index="{{ forloop.index0 }}"
+          >
+            {{ block.settings.concern | default: 'Concern' }}
+          </button>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% for block in section.blocks %}
+      {% liquid
+        assign panel_id = 'cr-panel-' | append: section.id | append: '-' | append: forloop.index0
+        assign tab_id = 'cr-tab-' | append: section.id | append: '-' | append: forloop.index0
+        assign is_first = forloop.first
+        assign kit = block.settings.kit_product
+        if kit == blank
+          assign kit = all_products['project-skin-complete-4-step-skincare-routine-kit']
+        endif
+      %}
+      <div
+        class="ps-cr__panel{% if is_first %} is-active{% endif %}"
+        id="{{ panel_id }}"
+        role="tabpanel"
+        {% if section.blocks.size > 1 %}aria-labelledby="{{ tab_id }}"{% endif %}
+        {% unless is_first %}hidden{% endunless %}
+        data-cr-panel
+        data-cr-index="{{ forloop.index0 }}"
+        {{ block.shopify_attributes }}
+      >
+        <div class="ps-cr__flow" data-cr-flow>
+          {% for i in (1..4) %}
+            {% liquid
+              case i
+                when 1
+                  assign step_product = block.settings.step_1_product
+                  assign step_role = block.settings.step_1_role | default: 'Cleanse'
+                  assign step_blurb = block.settings.step_1_blurb
+                  assign step_title_override = block.settings.step_1_title
+                  assign step_fallback = 'product-cleanser-1-card.png'
+                  assign step_fallback_title = 'Refreshing Cleanser'
+                  if step_product == blank
+                    assign step_product = all_products['refreshing-cleanser-acne-prone-skin']
+                  endif
+                when 2
+                  assign step_product = block.settings.step_2_product
+                  assign step_role = block.settings.step_2_role | default: 'Treat'
+                  assign step_blurb = block.settings.step_2_blurb
+                  assign step_title_override = block.settings.step_2_title
+                  assign step_fallback = 'product-serum-1-card.png'
+                  assign step_fallback_title = 'Niacinamide 5% Serum'
+                  if step_product == blank
+                    assign step_product = all_products['5-niacinamide-serum-acne-prone-skin']
+                  endif
+                when 3
+                  assign step_product = block.settings.step_3_product
+                  assign step_role = block.settings.step_3_role | default: 'Support'
+                  assign step_blurb = block.settings.step_3_blurb
+                  assign step_title_override = block.settings.step_3_title
+                  assign step_fallback = 'product-active-boba-1-card.png'
+                  assign step_fallback_title = 'Active Boba Cream'
+                  if step_product == blank
+                    assign step_product = all_products['active-boba-encapsulated-cream-acne-prone-skin']
+                  endif
+                else
+                  assign step_product = block.settings.step_4_product
+                  assign step_role = block.settings.step_4_role | default: 'Protect'
+                  assign step_blurb = block.settings.step_4_blurb
+                  assign step_title_override = block.settings.step_4_title
+                  assign step_fallback = 'product-sunscreen-1-card.png'
+                  assign step_fallback_title = 'Protecting Sunscreen'
+                  if step_product == blank
+                    assign step_product = all_products['protecting-sunscreen-acne-prone-skin']
+                  endif
+              endcase
+
+              assign step_title = step_title_override
+              if step_title == blank and step_product != blank
+                assign step_title = step_product.title
+              endif
+              if step_title == blank
+                assign step_title = step_fallback_title
+              endif
+
+              assign step_url = '#'
+              if step_product != blank
+                assign step_url = step_product.url
+              endif
+            %}
+            <article class="ps-cr__step">
+              <a class="ps-cr__step-media" href="{{ step_url }}" aria-label="{{ step_title | escape }}">
+                {% comment %} Prefer packshot card assets — match the premium routine mockup. {% endcomment %}
+                {% render 'purity-image',
+                  fallback_asset: step_fallback,
+                  fallback_width: 720,
+                  fallback_height: 900,
+                  alt: step_title,
+                  sizes: '(min-width: 1100px) 12vw, 42vw',
+                  loading: 'lazy'
+                %}
+              </a>
+              <div class="ps-cr__step-copy">
+                <p class="ps-cr__step-role">
+                  <span class="ps-cr__step-num" aria-hidden="true">{{ i }}</span>
+                  <span>{{ step_role }}</span>
+                </p>
+                <h3 class="ps-cr__step-title">
+                  <a href="{{ step_url }}">{{ step_title }}</a>
+                </h3>
+                {% if step_blurb != blank %}
+                  <p class="ps-cr__step-blurb">{{ step_blurb }}</p>
+                {% endif %}
+              </div>
+            </article>
+
+            <span class="ps-cr__arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                <path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          {% endfor %}
+
+          {% liquid
+            assign kit_title = block.settings.kit_title | default: 'Complete Acne Care Kit'
+            assign kit_badge = block.settings.kit_badge | default: 'Best value'
+            assign kit_cta = block.settings.kit_cta | default: 'Shop the Kit'
+            assign kit_url = block.settings.kit_link
+            if kit_url == blank and kit != blank
+              assign kit_url = kit.url
+            endif
+            if kit_url == blank
+              assign kit_url = '/products/project-skin-complete-4-step-skincare-routine-kit'
+            endif
+          %}
+          <aside class="ps-cr__kit">
+            <div class="ps-cr__kit-media">
+              {% if kit != blank and kit.featured_image != blank %}
+                {{
+                  kit.featured_image
+                  | image_url: width: 640
+                  | image_tag:
+                    loading: 'lazy',
+                    widths: '240, 360, 480, 640',
+                    sizes: '(min-width: 1100px) 14vw, 56vw',
+                    alt: kit_title
+                }}
+              {% else %}
+                {% render 'purity-image',
+                  fallback_asset: 'project-skin-routine-kit.png',
+                  fallback_width: 640,
+                  fallback_height: 800,
+                  alt: kit_title,
+                  sizes: '(min-width: 1100px) 14vw, 56vw',
+                  loading: 'lazy'
+                %}
+              {% endif %}
+            </div>
+            <div class="ps-cr__kit-body">
+              <p class="ps-cr__kit-title">{{ kit_title }}</p>
+              {% if kit_badge != blank %}
+                <span class="ps-cr__kit-badge">{{ kit_badge }}</span>
+              {% endif %}
+              <a class="ps-cr__kit-cta" href="{{ kit_url }}">
+                {{ kit_cta }}
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    {% endfor %}
+    </div>
+  </div>
+</ps-concern-routine>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Concern routine",
+  "tag": "section",
+  "class": "section-ps-concern-routine",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What does your skin need today?"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Supporting text",
+      "default": "Choose your concern to see a recommended routine."
+    },
+    {
+      "type": "text",
+      "id": "tabs_label",
+      "label": "Tabs accessibility label",
+      "default": "Skin concerns"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 24,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 24,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 72
+    }
+  ],
+  "blocks": [
+    {
+      "type": "concern",
+      "name": "Concern routine",
+      "settings": [
+        { "type": "text", "id": "concern", "label": "Concern tab", "default": "Acne" },
+        { "type": "header", "content": "Step 1" },
+        { "type": "product", "id": "step_1_product", "label": "Product" },
+        { "type": "text", "id": "step_1_role", "label": "Role label", "default": "Cleanse" },
+        { "type": "text", "id": "step_1_title", "label": "Display title override" },
+        { "type": "text", "id": "step_1_blurb", "label": "Blurb", "default": "Deep yet gentle cleansing." },
+        { "type": "header", "content": "Step 2" },
+        { "type": "product", "id": "step_2_product", "label": "Product" },
+        { "type": "text", "id": "step_2_role", "label": "Role label", "default": "Treat" },
+        { "type": "text", "id": "step_2_title", "label": "Display title override" },
+        { "type": "text", "id": "step_2_blurb", "label": "Blurb", "default": "Targets acne & oil." },
+        { "type": "header", "content": "Step 3" },
+        { "type": "product", "id": "step_3_product", "label": "Product" },
+        { "type": "text", "id": "step_3_role", "label": "Role label", "default": "Support" },
+        { "type": "text", "id": "step_3_title", "label": "Display title override" },
+        { "type": "text", "id": "step_3_blurb", "label": "Blurb", "default": "Calms & strengthens." },
+        { "type": "header", "content": "Step 4" },
+        { "type": "product", "id": "step_4_product", "label": "Product" },
+        { "type": "text", "id": "step_4_role", "label": "Role label", "default": "Protect" },
+        { "type": "text", "id": "step_4_title", "label": "Display title override" },
+        { "type": "text", "id": "step_4_blurb", "label": "Blurb", "default": "Defends every day." },
+        { "type": "header", "content": "Kit CTA" },
+        { "type": "product", "id": "kit_product", "label": "Kit product" },
+        { "type": "text", "id": "kit_title", "label": "Kit title", "default": "Complete Acne Care Kit" },
+        { "type": "text", "id": "kit_badge", "label": "Badge", "default": "Best value" },
+        { "type": "text", "id": "kit_cta", "label": "Button label", "default": "Shop the Kit" },
+        { "type": "url", "id": "kit_link", "label": "Button link override" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Concern routine",
+      "blocks": [
+        { "type": "concern", "settings": { "concern": "Acne" } },
+        { "type": "concern", "settings": { "concern": "Oil Control" } },
+        { "type": "concern", "settings": { "concern": "Pigmentation" } },
+        { "type": "concern", "settings": { "concern": "Sensitive Skin" } },
+        { "type": "concern", "settings": { "concern": "Barrier Care" } },
+        { "type": "concern", "settings": { "concern": "Daily Protection" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -124,10 +124,19 @@
     </nav>
 
     <div class="site-actions">
+      {% if section.settings.show_twin_cta %}
+        <a
+          class="ps-twin-cta ps-twin-cta--desk"
+          href="{{ section.settings.twin_link | default: '/pages/skin-profile?go=scan' }}"
+          data-ps-skin-scan
+        >
+          {{ section.settings.twin_label_desktop | default: 'Skin Twin' }}
+        </a>
+      {% endif %}
       <button class="icon-button" type="button" data-search-open aria-label="Search">
         {% render 'icon', name: 'search' %}
       </button>
-      {% if shop.customer_accounts_enabled %}
+      {% comment %} {% if shop.customer_accounts_enabled %}
         <a
           class="icon-button{% if customer %} icon-button--customer{% endif %}"
           href="{{ shop.url }}{{ routes.account_url }}"
@@ -138,7 +147,8 @@
         >
           {% render 'icon', name: 'account' %}
         </a>
-      {% endif %}
+      {% endif %} {% endcomment %}
+       <a class="flexypass-header" href="/account"></a>
       {% if section.settings.show_wishlist %}
         <button class="icon-button site-wishlist" type="button" data-wishlist-summary aria-label="Saved products" aria-expanded="false">
           {% render 'icon', name: 'heart' %}
@@ -220,6 +230,25 @@
       </div>
     {% endif %}
   </header>
+
+  {% if section.settings.show_twin_cta %}
+    <div class="ps-twin-bar" data-ps-twin-bar>
+      <a
+        class="ps-twin-bar__link"
+        href="{{ section.settings.twin_link | default: '/pages/skin-profile?go=scan' }}"
+        data-ps-skin-scan
+      >
+        <span class="ps-twin-bar__copy">
+          <small>{{ section.settings.twin_eyebrow | default: 'Personalised for your skin' }}</small>
+          <strong>{{ section.settings.twin_label_mobile | default: 'Meet your Skin Twin' }}</strong>
+        </span>
+        <span class="ps-twin-bar__action" aria-hidden="true">
+          {{ section.settings.twin_mobile_action | default: 'Start' }}
+          <span>→</span>
+        </span>
+      </a>
+    </div>
+  {% endif %}
 </div>
 
 <aside class="mobile-nav" data-mobile-nav aria-label="Mobile navigation">
@@ -231,6 +260,17 @@
       {% render 'icon', name: 'close' %}
     </button>
   </div>
+
+  {% if section.settings.show_twin_cta %}
+    <a
+      class="ps-twin-cta ps-twin-cta--drawer"
+      href="{{ section.settings.twin_link | default: '/pages/skin-profile?go=scan' }}"
+      data-ps-skin-scan
+    >
+      {{ section.settings.twin_label_mobile | default: 'Meet your Skin Twin' }}
+      <span aria-hidden="true">→</span>
+    </a>
+  {% endif %}
 
   {% if section.blocks.size > 0 %}
     {% for block in section.blocks %}
@@ -329,6 +369,19 @@
     { "type": "checkbox", "id": "sticky_header", "label": "Sticky header", "default": true },
     { "type": "checkbox", "id": "show_wishlist", "label": "Show browser wishlist", "default": true },
     { "type": "checkbox", "id": "mobile_promos", "label": "Show promotion cards in mobile menu", "default": true },
+    { "type": "header", "content": "Skin Twin CTA" },
+    { "type": "checkbox", "id": "show_twin_cta", "label": "Show Skin Twin entry points", "default": true },
+    { "type": "text", "id": "twin_label_desktop", "label": "Desktop header label", "default": "Skin Twin" },
+    { "type": "text", "id": "twin_label_mobile", "label": "Mobile bar / menu label", "default": "Meet your Skin Twin" },
+    { "type": "text", "id": "twin_eyebrow", "label": "Mobile bar eyebrow", "default": "Personalised for your skin" },
+    { "type": "text", "id": "twin_mobile_action", "label": "Mobile bar action", "default": "Start" },
+    {
+      "type": "text",
+      "id": "twin_link",
+      "label": "Skin Twin start link",
+      "default": "/pages/skin-profile?go=scan",
+      "info": "Same-origin launch pad (avoids Shopify leave-site screen). Default: /pages/skin-profile?go=scan"
+    },
     { "type": "header", "content": "Mega menu promotion" },
     { "type": "image_picker", "id": "mega_image", "label": "Promotion image" },
     { "type": "text", "id": "mega_eyebrow", "label": "Eyebrow", "default": "Featured" },

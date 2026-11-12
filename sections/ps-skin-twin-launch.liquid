@@ -1,0 +1,113 @@
+{%- comment -%}
+  Same-origin Skin Twin launch pad — branded loading screen, then scan.
+  On theprojectskin.com, scan.* is same-site for Shopify’s exit interstitial,
+  so location.replace goes straight through. Theme-dev (myshopify) still gates.
+{%- endcomment -%}
+
+{%- liquid
+  assign scan_url = section.settings.scan_url | default: 'https://scan.theprojectskin.com/skin-check' | strip
+  if scan_url == blank
+    assign scan_url = 'https://scan.theprojectskin.com/skin-check'
+  endif
+  assign title = section.settings.title | default: 'Opening Skin Twin' | strip
+  assign subtitle = section.settings.subtitle | default: 'Preparing your scan…' | strip
+-%}
+
+<section
+  class="ps-twin-launch"
+  id="ps-twin-launch-{{ section.id }}"
+  data-ps-twin-launch
+  data-redirect="{{ scan_url | escape }}"
+  data-force="{{ section.settings.force_launch }}"
+  hidden
+  aria-busy="true"
+  aria-live="polite"
+>
+  <div class="ps-twin-launch__inner">
+    <p class="ps-twin-launch__brand">Project Skin</p>
+    <h1 class="ps-twin-launch__title">{{ title | escape }}</h1>
+    <p class="ps-twin-launch__sub">{{ subtitle | escape }}</p>
+    <div class="ps-twin-launch__spinner" aria-hidden="true"></div>
+    <a class="ps-twin-launch__fallback" href="{{ scan_url }}">Continue to Skin Twin</a>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var root = document.getElementById('ps-twin-launch-{{ section.id }}');
+    if (!root) return;
+    var force = root.getAttribute('data-force') === 'true';
+    var goScan = false;
+    try {
+      goScan = new URLSearchParams(window.location.search).get('go') === 'scan';
+    } catch (e) {}
+    if (!force && !goScan) return;
+
+    root.hidden = false;
+    document.documentElement.classList.add('ps-twin-launch-active');
+    var url = root.getAttribute('data-redirect') || 'https://scan.theprojectskin.com/skin-check';
+
+    function scanAllowed() {
+      try {
+        var script = document.querySelector('script[data-source-attribution="shopify.exit_interstitial"]');
+        var match = script && script.textContent && script.textContent.match(/"site":"([^"]+)"/);
+        var site = match && match[1];
+        if (!site) return true;
+        var host = 'scan.theprojectskin.com';
+        return host === site || host.slice(-(site.length + 1)) === ('.' + site);
+      } catch (e) {
+        return true;
+      }
+    }
+
+    var delay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 320;
+    window.setTimeout(function () {
+      if (scanAllowed()) {
+        window.location.replace(url);
+        return;
+      }
+      // Page-load path has no user gesture for a clean bypass — keep the fallback link.
+      // Header/homepage clicks use purity-home.js (iframe new-tab) instead.
+    }, delay);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Skin Twin launch",
+  "tag": "div",
+  "class": "ps-section-skin-twin-launch",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "force_launch",
+      "label": "Always launch (dedicated page)",
+      "default": false,
+      "info": "On /pages/skin-profile, leave off and use ?go=scan. On start-skin-twin page, turn on."
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Opening Skin Twin"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Preparing your scan…"
+    },
+    {
+      "type": "text",
+      "id": "scan_url",
+      "label": "Scan destination URL",
+      "default": "https://scan.theprojectskin.com/skin-check"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Skin Twin launch"
+    }
+  ]
+}
+{% endschema %}

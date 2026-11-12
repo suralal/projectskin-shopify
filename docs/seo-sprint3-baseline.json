@@ -1,0 +1,118 @@
+{
+  "sprint": 3,
+  "recorded_at": "2026-10-09T01:50:00+05:30",
+  "property": "https://theprojectskin.com/",
+  "technical_health": {
+    "live_theme_id": 195299475827,
+    "robots": {
+      "priority_pages_blocked": false,
+      "sitemap": "https://theprojectskin.com/sitemap.xml",
+      "note": "Disallow: / applies only to Nutch; Googlebot wildcard allows site"
+    },
+    "sitemap_pages_present": [
+      "/pages/about",
+      "/pages/the-science",
+      "/pages/faq",
+      "/pages/skin-profile"
+    ],
+    "priority_urls": [
+      {
+        "url": "https://theprojectskin.com/",
+        "http": 200,
+        "robots_meta": "index,follow,max-image-preview:large",
+        "canonical": "https://theprojectskin.com/",
+        "live_title": "Project Skin | Next-Gen Skincare, Backed by Science"
+      },
+      {
+        "url": "https://theprojectskin.com/pages/about",
+        "http": 200,
+        "robots_meta": "index,follow,max-image-preview:large",
+        "canonical": "https://theprojectskin.com/pages/about",
+        "live_title": "About Project Skin | Next-Gen Skincare, Backed by Science",
+        "live_h1_target": "Next-Gen Skincare, Backed by Science.",
+        "note": "About page uses default page template + ps-literacy-by-handle; page.about.json only via ?view=about"
+      },
+      {
+        "url": "https://theprojectskin.com/pages/the-science",
+        "http": 200,
+        "live_title": "The Science | Next-Gen Skincare, Backed by Science | Project Skin"
+      },
+      {
+        "url": "https://theprojectskin.com/pages/faq",
+        "http": 200,
+        "live_title": "FAQ | What is Project Skin? | Project Skin",
+        "faq_schema_questions": [
+          "What is Project Skin?",
+          "What is Project Skin's official website?",
+          "Who owns Project Skin?",
+          "Is Project Skin a clinic?",
+          "What makes Project Skin different?"
+        ]
+      },
+      {
+        "url": "https://theprojectskin.com/pages/skin-profile",
+        "http": 200,
+        "live_title": "Digital Skin Twin | AI Skin Analysis | Project Skin",
+        "live_h1": "Meet Your Digital Skin Twin"
+      }
+    ]
+  },
+  "branded_search_baseline": {
+    "method": "web_search_index_snapshot (not logged-in Google SERP; captcha blocked automation)",
+    "queries": {
+      "Project Skin theprojectskin.com skincare India": {
+        "our_site_present": true,
+        "observed_titles_still_stale": [
+          "Project Skin™ – Science-Backed Acne Skincare Online in India",
+          "About – Project Skin (old H1: We brought the why back to skincare.)",
+          "The Science | Evidence-Led Skincare for Indian Skin | Project Skin"
+        ],
+        "interpretation": "Index/snippet cache has not yet absorbed Sprint 1–2 metadata; expected until GSC recrawl + reindex lag"
+      },
+      "Project Skin clinic OR dermatology OR projectskin.in": {
+        "ambiguity": "high",
+        "competing_entity": {
+          "name": "Project Skin Dermatology & Aesthetic Clinic",
+          "domain": "projectskin.in",
+          "location": "HSR Layout, Bengaluru",
+          "linkedin": "linkedin.com/company/projectskin"
+        },
+        "our_differentiators_to_monitor": [
+          "theprojectskin.com",
+          "Nureya Beauty and Wellness Pvt. Ltd.",
+          "Next-Gen Skincare, Backed by Science.",
+          "not a clinic / online skincare brand",
+          "Digital Skin Twin"
+        ]
+      },
+      "site:theprojectskin.com About Project Skin Nureya": {
+        "nureya_visible_in_corporate_policy": true,
+        "about_snippet_still_old_copy": true
+      }
+    }
+  },
+  "gsc_actions_required": [
+    "URL Inspection → Request indexing for each priority URL below",
+    "Sitemaps → confirm https://theprojectskin.com/sitemap.xml is Submitted / Success",
+    "Performance → save branded query filters for Project Skin / theprojectskin / Project Skin India",
+    "Recheck AI Overview for Project Skin after 7 and 14 days"
+  ],
+  "gsc_priority_urls": [
+    "https://theprojectskin.com/",
+    "https://theprojectskin.com/pages/about",
+    "https://theprojectskin.com/pages/the-science",
+    "https://theprojectskin.com/pages/faq",
+    "https://theprojectskin.com/pages/skin-profile"
+  ],
+  "monitoring_cadence": {
+    "day_7": "Compare indexed titles/snippets vs live; note AI Overview entity mix",
+    "day_14": "Same + branded CTR in GSC Performance",
+    "day_28": "Decide refinements (FAQ expansion, Knowledge Panel signals, more About inbound links)"
+  },
+  "success_signals": [
+    "Homepage SERP title contains Next-Gen Skincare, Backed by Science",
+    "About snippet mentions Nureya and/or theprojectskin.com",
+    "AI Overview or People Also Ask distinguishes brand vs clinic when query is product/ecommerce intent",
+    "FAQ rich result eligible for Is Project Skin a clinic?"
+  ]
+}

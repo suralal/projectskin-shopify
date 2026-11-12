@@ -83,10 +83,12 @@ The storefront integration supports:
 - `view_cart`
 - `add_to_cart`
 - `remove_from_cart`
-- `begin_checkout`
+- `begin_checkout` (Shopify checkout **and** FlexyPe `.flexy-btn` / Buy now)
+- `view_promotion` / `select_promotion` (homepage promo banner, including Diwali)
 - `search` and `view_search_results`
 - `login` and `sign_up`
-- `generate_lead`
+- `generate_lead` (consultation, contact, coming soon, Skin Twin CTA / landers)
+- `flexype_order_complete` (Shopify-app mode only — Clarity upgrade; purchase stays with the pixel)
 - `collection_filter_click`
 - `skin_analysis_click`
 - `whatsapp_click`
@@ -97,6 +99,48 @@ The custom pixel adds checkout-safe events:
 
 - `add_shipping_info`
 - `add_payment_info`
-- `purchase`
+- `purchase` (includes `transaction_id` + `coupon` when Shopify exposes discount applications)
+
+Seasonal codes from `/discount/DIWALI20` (and Diwali banner `data-ps-promotion-coupon`) are stored in `sessionStorage` as `ps_coupon` and attached to `begin_checkout` / fallback `purchase` when present.
 
 No email address, phone number, street address, or customer name is sent by the supplied implementation.
+
+## FlexyPe + purchase ownership
+
+FlexyPe runs checkout in an iframe and posts `flexy-checkout-success` when an order completes.
+
+| Theme analytics mode | On FlexyPe SUCCESS |
+| --- | --- |
+| **Shopify Google & YouTube app** (recommended) | Fires `flexype_order_complete` only. **Do not** also send `purchase` from the theme — Shopify `checkout_completed` / Google channel owns revenue. |
+| **Direct GA4 / GTM** | Fires a deduped `purchase` with cart snapshot + `transaction_id` (`flexy_<timestamp>`) and optional `coupon`. Prefer wiring the GTM custom pixel so real Shopify order ids replace this fallback. |
+
+If you use both a GTM custom pixel **and** Direct GA4 theme tags, you will double-count. Pick one purchase path.
+
+## GA4 Admin checklist (key events)
+
+Mark as **key events** (conversions):
+
+1. `purchase` — primary revenue
+2. `generate_lead` — consultation + Skin Twin
+
+Keep as funnel events (not key events unless you explicitly want volume KPIs):
+
+- `add_to_cart`, `begin_checkout`, `view_promotion`, `select_promotion`
+
+After deploy, verify in **Admin → Events** and **DebugView**:
+
+1. Homepage → Diwali slide visible → `view_promotion` (`promotion_id=diwali_20`)
+2. Click Diwali banner → `select_promotion`
+3. FlexyPe Buy now / Checkout → `begin_checkout` with `checkout_source=flexype_*`
+4. Consultation form submit → `generate_lead` (`lead_source=consultation`)
+5. Skin Twin CTA → `generate_lead` (`lead_source=skin_twin`)
+6. Completed order → one `purchase` with stable `transaction_id` (Shopify order id when using the pixel)
+
+## Weekly reporting (manual)
+
+1. Sessions by first-user channel group  
+2. Key events + conversion rate by channel (Organic Search focus)  
+3. Landing page → purchase path (organic only)  
+4. GA4 purchases vs Shopify orders (±5% target)  
+5. Diwali `view_promotion` / `select_promotion` vs DIWALI20 orders  
+6. Log anomalies (date, metric, verdict) when Home insights fire  

@@ -110,6 +110,11 @@ analytics.subscribe('checkout_completed', (event) => {
   payload.transaction_id = String(checkout?.order?.id || checkout?.token || event.id);
   payload.tax = Number(checkout?.totalTax?.amount || 0);
   payload.shipping = Number(checkout?.shippingLine?.price?.amount || 0);
+  const discountCodes = (checkout?.discountApplications || [])
+    .map((d) => d?.title || d?.code)
+    .filter(Boolean);
+  if (discountCodes.length) payload.coupon = discountCodes.join(',');
+  // Prefer Shopify order id so FlexyPe storefront fallbacks can be deduped in GA4.
   pushEcommerce('purchase', payload);
 });
 

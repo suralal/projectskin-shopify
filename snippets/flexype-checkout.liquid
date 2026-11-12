@@ -1,0 +1,432 @@
+{%- comment -%}
+  FlexyPe reads #flexype-sdk[data-shop-domain] for merchant config + checkout host.
+  Without it, theme-dev uses window.location.host (127.0.0.1:9292) and redirects to
+  https://127.0.0.1:9292/cart/checkout → ERR_SSL_PROTOCOL_ERROR.
+{%- endcomment -%}
+{%- assign flexy_shop_domain = shop.permanent_domain | default: shop.domain -%}
+{%- assign flexy_storefront_host = shop.domain | default: shop.permanent_domain -%}
+<script
+  id="flexype-sdk"
+  src="https://static.flexype.in/scripts/flexype-v2.min.js"
+  type="module"
+  defer
+  data-shop-domain="{{ flexy_shop_domain | escape }}"
+  data-storefront-host="{{ flexy_storefront_host | escape }}"
+  onerror="window.flexypeCheckoutFailed = true; window.dispatchEvent(new Event('flexype:checkout-failed'));"
+></script>
+
+<script>
+  (() => {
+    const FLEXY_OPTIONS = {
+      // Unstick buttons if the SDK is slow/offline; click still falls back to native checkout.
+      watchdog: true,
+      readyTimeoutMs: 7000,
+    };
+
+    const BTN = '.flexy-btn';
+    const READY_EVENT = 'flexype:checkout-ready';
+    const FAILED_EVENT = 'flexype:checkout-failed';
+    const SUCCESS_MSG = 'flexy-checkout-success';
+    const REDIRECT_MSG = 'flexy-checkout-redirect';
+
+    let ready = !!window.flexypeCheckoutReady;
+    let failed = !!window.flexypeCheckoutFailed;
+    let firing = false;
+    // After FlexyPe posts SUCCESS, allow order_status_url / thank-you handoff.
+    let orderCompletedInFlexy = false;
+
+    const sdkEl = () => document.getElementById('flexype-sdk');
+
+    const isLocalHost = (value) =>
+      /^(https?:\/\/)?(127\.0\.0\.1|localhost)(:\d+)?/i.test(String(value || ''));
+
+    const shopDomain = () =>
+      window.PurityTheme?.shopDomain ||
+      sdkEl()?.dataset?.shopDomain ||
+      window.Shopify?.shop ||
+      '';
+
+    const storefrontHost = () => {
+      const fromSdk = sdkEl()?.dataset?.storefrontHost;
+      const fromUrl = window.PurityTheme?.shopUrl;
+      if (fromSdk && !isLocalHost(fromSdk)) return String(fromSdk).replace(/^https?:\/\//, '');
+      if (fromUrl && !isLocalHost(fromUrl)) {
+        try {
+          return new URL(fromUrl).host;
+        } catch (_) {
+          return String(fromUrl).replace(/^https?:\/\//, '').replace(/\/$/, '');
+        }
+      }
+      return shopDomain();
+    };
+
+    const productFormFor = (btn) => {
+      const inside = btn.closest('form[action*="/cart/add"]');
+      if (inside) return inside;
+
+      const container = btn.closest(
+        'product-form, .product-form, [data-product-form], .product, [data-section-type="product"]',
+      );
+      if (container) {
+        const scoped = container.querySelector('form[action*="/cart/add"]');
+        if (scoped) return scoped;
+      }
+
+      const all = document.querySelectorAll('form[action*="/cart/add"]');
+      return all.length === 1 ? all[0] : null;
+    };
+
+    const reopenFlexy = () => {
+      if (typeof window.openFlexyCheckout === 'function') {
+        window.openFlexyCheckout();
+        return true;
+      }
+      return false;
+    };
+
+    // Never dump buyers into naked Shopify checkout while FlexyPe is the payment rail.
+    const nativeCheckout = () => {
+      if (reopenFlexy()) return;
+      const host = storefrontHost();
+      if (host && !isLocalHost(host)) {
+        window.location.assign(`https://${host}/checkout`);
+        return;
+      }
+      window.location.href = '/checkout';
+    };
+
+    const nativeBuyNow = (btn) => {
+      const form = productFormFor(btn);
+      if (form) form.submit();
+      else nativeCheckout();
+    };
+
+    const shouldRewriteCheckoutUrl = (url) => {
+      try {
+        const parsed = new URL(String(url), window.location.href);
+        return isLocalHost(parsed.host) && /\/(cart\/)?checkout/i.test(parsed.pathname);
+      } catch (_) {
+        return false;
+      }
+    };
+
+    const rewriteCheckoutUrl = (url) => {
+      const host = storefrontHost();
+      if (!host) return String(url);
+      try {
+        const parsed = new URL(String(url), window.location.href);
+        const path = parsed.pathname.replace(/^\/cart\/checkout/i, '/checkout');
+        return `https://${host}${path}${parsed.search}${parsed.hash}`;
+      } catch (_) {
+        return `https://${host}/checkout`;
+      }
+    };
+
+    // FlexyPe flow:
+    //  1) Stay inside FlexyPe for address + payment (block naked Shopify /checkout).
+    //  2) On COMPLETED, iframe does top.location.replace(order_status_url) — must ALLOW.
+    //     (Sandbox / blocking order-status caused "Order Placed! Redirecting in 0s" stuck state.)
+    const isShopifyCheckoutAbandonUrl = (url) => {
+      try {
+        const parsed = new URL(String(url), window.location.href);
+        const path = parsed.pathname || '';
+        if (/\/(cart\/)?checkout\/?$/i.test(path)) return true;
+        if (/\/checkouts\//i.test(path)) return true;
+        return false;
+      } catch (_) {
+        return false;
+      }
+    };
+
+    const isPostOrderStatusUrl = (url) => {
+      try {
+        const parsed = new URL(String(url), window.location.href);
+        const path = parsed.pathname || '';
+        const href = parsed.href || '';
+        if (/shopify\.com\/\d+\/account\/orders/i.test(href)) return true;
+        if (/\/account\/orders/i.test(path)) return true;
+        if (/\/thank_?you/i.test(path)) return true;
+        if (/\/orders\//i.test(path) && /\/(authenticate|status)?/i.test(path)) return true;
+        return false;
+      } catch (_) {
+        return false;
+      }
+    };
+
+    const flexySurfaceOpen = () =>
+      !!(document.querySelector('.flexy-parent') || document.getElementById('flexy-checkout'));
+
+    // Only trap mid-checkout dumps to Shopify checkout — never block PG or order status.
+    const shouldBlockShopifyHandoff = (url) => {
+      if (orderCompletedInFlexy) return false;
+      if (isPostOrderStatusUrl(url)) return false;
+      if (!isShopifyCheckoutAbandonUrl(url)) return false;
+      return flexySurfaceOpen();
+    };
+
+    const guardNavigation = (url, navigate) => {
+      if (shouldRewriteCheckoutUrl(url)) {
+        navigate(rewriteCheckoutUrl(url));
+        return;
+      }
+      if (shouldBlockShopifyHandoff(url)) {
+        if (reopenFlexy()) return;
+        return;
+      }
+      // Bare Shopify checkout with FlexyPe available but UI not open → reopen FlexyPe.
+      if (!orderCompletedInFlexy && isShopifyCheckoutAbandonUrl(url) && reopenFlexy()) return;
+      navigate(url);
+    };
+
+    // Theme-dev SSL rewrite + keep buyers in FlexyPe until order completes.
+    (() => {
+      const proto = window.Location?.prototype;
+      if (!proto) return;
+
+      ['assign', 'replace'].forEach((method) => {
+        const original = proto[method];
+        if (typeof original !== 'function') return;
+        proto[method] = function patchedLocationNav(url) {
+          guardNavigation(url, (next) => original.call(this, next));
+        };
+      });
+
+      const hrefDesc = Object.getOwnPropertyDescriptor(proto, 'href');
+      if (hrefDesc && typeof hrefDesc.set === 'function' && typeof hrefDesc.get === 'function') {
+        Object.defineProperty(proto, 'href', {
+          configurable: true,
+          enumerable: hrefDesc.enumerable,
+          get() {
+            return hrefDesc.get.call(this);
+          },
+          set(value) {
+            guardNavigation(value, (next) => hrefDesc.set.call(this, next));
+          },
+        });
+      }
+
+      const originalOpen = window.open;
+      if (typeof originalOpen === 'function') {
+        window.open = function patchedOpen(url, target, features) {
+          const topNav = !target || target === '_self' || target === '_top';
+          if (topNav && url && shouldBlockShopifyHandoff(url)) {
+            reopenFlexy();
+            return null;
+          }
+          return originalOpen.call(window, url, target, features);
+        };
+      }
+
+      const nav = window.navigation;
+      if (nav && typeof nav.addEventListener === 'function') {
+        nav.addEventListener('navigate', (event) => {
+          try {
+            const url = event.destination && event.destination.url;
+            if (!url || !shouldBlockShopifyHandoff(url)) return;
+            if (event.cancelable) event.preventDefault();
+            if (event.canIntercept) {
+              event.intercept({
+                handler() {
+                  reopenFlexy();
+                },
+              });
+            } else {
+              reopenFlexy();
+            }
+          } catch (_) {}
+        });
+      }
+    })();
+
+    // Register early so we can stop FlexyPe's checkout-abandon redirect listener.
+    window.addEventListener('message', (event) => {
+      const raw = typeof event.data === 'string' ? event.data : '';
+      if (!raw) return;
+
+      // Order complete → iframe will top.location.replace(order_status_url). Let it.
+      if (raw.includes(SUCCESS_MSG)) {
+        orderCompletedInFlexy = true;
+        return;
+      }
+
+      if (!raw.includes(REDIRECT_MSG)) return;
+
+      const parts = raw.split('|-|-|');
+      const suffix = parts[1] || '';
+
+      // Theme-dev: SSL-safe landing when FlexyPe tries localhost/checkout.
+      if (isLocalHost(window.location.host)) {
+        const bare =
+          !suffix ||
+          suffix === '/' ||
+          /^\/?(cart\/)?checkout\/?$/i.test(suffix);
+        if (bare) {
+          event.stopImmediatePropagation?.();
+          const host = storefrontHost();
+          if (host && !isLocalHost(host)) {
+            window.location.assign(`https://${host}/`);
+          }
+        }
+        return;
+      }
+
+      // Production: only intercept checkout-abandon redirects, never post-order status.
+      const probe = suffix.startsWith('http') ? suffix : `https://${storefrontHost()}${suffix || '/checkout'}`;
+      if (orderCompletedInFlexy || isPostOrderStatusUrl(probe)) return;
+      if (!isShopifyCheckoutAbandonUrl(probe) && suffix && !/^\/?(cart\/)?checkout/i.test(suffix)) {
+        return;
+      }
+      event.stopImmediatePropagation?.();
+      if (!flexySurfaceOpen()) reopenFlexy();
+    });
+
+    const runFlexy = (btn) => {
+      if (firing) return;
+      firing = true;
+      setTimeout(() => {
+        firing = false;
+      }, 1500);
+
+      document
+        .querySelectorAll('dialog[ref="dialog"]')
+        .forEach((d) => d.open && d.close());
+
+      if (btn.getAttribute('data-flexy-type') === 'buynow') {
+        if (typeof window.handleFlexyBuyNow === 'function') window.handleFlexyBuyNow(btn);
+        else nativeBuyNow(btn);
+      } else {
+        if (typeof window.openFlexyCheckout === 'function') window.openFlexyCheckout();
+        else nativeCheckout();
+      }
+    };
+
+    document.addEventListener(
+      'click',
+      (e) => {
+        const btn = e.target?.closest?.(BTN);
+        if (!btn || !e.isTrusted) return;
+
+        e.stopImmediatePropagation();
+        e.stopPropagation();
+        e.preventDefault();
+
+        if (
+          btn.classList.contains('flexy-skeleton') ||
+          btn.disabled ||
+          btn.getAttribute('aria-disabled') === 'true'
+        )
+          return;
+        runFlexy(btn);
+      },
+      true,
+    );
+
+    const patched = new WeakSet();
+    const patchOnclick = (el) => {
+      if (patched.has(el)) return;
+      patched.add(el);
+      try {
+        Object.defineProperty(el, 'onclick', {
+          configurable: false,
+          enumerable: false,
+          set() {},
+          get() {
+            return null;
+          },
+        });
+      } catch (_) {}
+    };
+
+    const addToCartDisabled = (form) => {
+      const add = form?.querySelector(
+        "button[name='add'], input[name='add'], [name='add']",
+      );
+      return !!(
+        add &&
+        (add.disabled ||
+          add.hasAttribute('disabled') ||
+          add.getAttribute('aria-disabled') === 'true')
+      );
+    };
+
+    const soldOut = (btn) => {
+      if (btn.getAttribute('data-flexy-type') !== 'buynow') return false;
+      const form = productFormFor(btn);
+      return !!(form && addToCartDisabled(form));
+    };
+
+    const sync = (btn) => {
+      patchOnclick(btn);
+
+      const loading = !ready;
+      const disable = !loading && soldOut(btn);
+
+      btn.classList.toggle('flexy-skeleton', loading);
+
+      if (loading) btn.setAttribute('aria-busy', 'true');
+      else btn.removeAttribute('aria-busy');
+
+      if (disable && !btn.hasAttribute('disabled')) btn.setAttribute('disabled', '');
+      else if (!disable && btn.hasAttribute('disabled')) btn.removeAttribute('disabled');
+
+      if (loading || disable) btn.setAttribute('aria-disabled', 'true');
+      else btn.removeAttribute('aria-disabled');
+    };
+
+    const syncAll = () => document.querySelectorAll(BTN).forEach(sync);
+
+    let scheduled = false;
+    const scheduleSync = () => {
+      if (scheduled) return;
+      scheduled = true;
+      requestAnimationFrame(() => {
+        scheduled = false;
+        syncAll();
+      });
+    };
+
+    const mo = new MutationObserver((records) => {
+      for (const r of records) {
+        if (
+          r.type === 'attributes' &&
+          r.target instanceof Element &&
+          r.target.matches?.(BTN)
+        )
+          continue;
+        scheduleSync();
+        return;
+      }
+    });
+
+    mo.observe(document.documentElement, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['disabled', 'aria-disabled'],
+    });
+
+    const markReady = () => {
+      ready = true;
+      syncAll();
+    };
+
+    if (!ready) {
+      window.addEventListener(READY_EVENT, markReady, { once: true });
+
+      if (failed) markReady();
+      else window.addEventListener(FAILED_EVENT, markReady, { once: true });
+
+      if (FLEXY_OPTIONS.watchdog && FLEXY_OPTIONS.readyTimeoutMs) {
+        setTimeout(() => {
+          if (!ready) markReady();
+        }, FLEXY_OPTIONS.readyTimeoutMs);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', syncAll, { once: true });
+    }
+
+    syncAll();
+  })();
+</script>

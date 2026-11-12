@@ -9,13 +9,11 @@
  */
 {
   "current": {
-    "blocks": {
-      "14060646107696862457": {
-        "type": "shopify://apps/judge-me-reviews/blocks/judgeme_core/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-        "disabled": false,
-        "settings": {}
-      }
-    },
+    "flexy_theme": "custom",
+    "flexy_background_color": "#C4A135",
+    "flexy_border_color": "#C4A135",
+    "flexy_border_radius": 20,
+    "font_strategy": "brand",
     "card_image_ratio": "portrait",
     "card_quick_add": true,
     "card_quick_shop": false,
@@ -24,11 +22,35 @@
     "card_vendor": false,
     "card_secondary_image": true,
     "card_video_hover": true,
-    "font_strategy": "brand",
     "free_shipping_message": false,
-    "shopflo_enabled": true,
-    "shopflo_use_flo_cart": true,
+    "shopflo_enabled": false,
+    "shopflo_use_flo_cart": false,
     "search_placeholder": "Search serum, cleanser, sunscreen…",
-    "suggested_searches": "Serum,Cleanser,Moisturiser,Sunscreen,Niacinamide"
+    "suggested_searches": "Serum,Cleanser,Moisturiser,Sunscreen,Niacinamide",
+    "content_for_index": [],
+    "blocks": {
+      "14060646107696862457": {
+        "type": "shopify://apps/judge-me-reviews/blocks/judgeme_core/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+        "disabled": false,
+        "settings": {}
+      },
+      "12713281477849310781": {
+        "type": "shopify://apps/flexycart/blocks/app-embed/019ad9d4-f63d-7fe8-a165-f2f47be7c853",
+        "disabled": false,
+        "settings": {
+          "flexy_cart_count_classname": "cart-count-bubble"
+        }
+      },
+      "5448126377616711155": {
+        "type": "shopify://apps/flexypass/blocks/app-embed/01994cbf-468a-7e6a-aabc-dcd2b787c909",
+        "disabled": false,
+        "settings": {
+          "flexy_header_account_classname": "flexypass-header",
+          "flexy_sidebar_account_classname": "flexypass-subheader",
+          "flexy_pass_icon_color": "#000000",
+          "flexy_pass_icon_size": 20
+        }
+      }
+    }
   }
 }

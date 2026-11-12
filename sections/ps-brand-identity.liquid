@@ -1,0 +1,126 @@
+{% comment %}
+  Crawlable brand identity for homepage SEO.
+  Keeps approved H1 / supporting line / intro as real HTML (not banner artwork).
+{% endcomment %}
+<section
+  class="ps-brand-id"
+  id="BrandIdentity-{{ section.id }}"
+  style="--ps-brand-id-top: {{ section.settings.padding_top }}px; --ps-brand-id-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="ps-brand-id__inner">
+    {% if section.settings.heading != blank %}
+      <h1 class="ps-brand-id__h1">{{ section.settings.heading | escape }}</h1>
+    {% endif %}
+    {% if section.settings.supporting != blank %}
+      <p class="ps-brand-id__support">{{ section.settings.supporting | escape }}</p>
+    {% endif %}
+    {% if section.settings.identity != blank %}
+      <p class="ps-brand-id__identity">{{ section.settings.identity | escape }}</p>
+    {% endif %}
+    {% if section.settings.intro != blank %}
+      <p class="ps-brand-id__intro">{{ section.settings.intro | escape }}</p>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+  .ps-brand-id {
+    padding: var(--ps-brand-id-top, 28px) 16px var(--ps-brand-id-bottom, 8px);
+    background: #fff;
+  }
+  .ps-brand-id__inner {
+    width: min(100%, 720px);
+    margin: 0 auto;
+    text-align: center;
+  }
+  .ps-brand-id__h1 {
+    margin: 0;
+    font-family: var(--font-heading-family, Georgia, serif);
+    font-size: clamp(1.55rem, 3.6vw, 2.15rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: #1a1a18;
+  }
+  .ps-brand-id__support {
+    margin: 10px 0 0;
+    font-size: clamp(1rem, 2.2vw, 1.15rem);
+    font-weight: 500;
+    line-height: 1.4;
+    color: #2f4f45;
+  }
+  .ps-brand-id__identity,
+  .ps-brand-id__intro {
+    margin: 14px 0 0;
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: #4a4742;
+  }
+  .ps-brand-id__intro {
+    margin-top: 8px;
+  }
+  @media (min-width: 990px) {
+    .ps-brand-id {
+      padding-inline: 24px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Brand identity",
+  "tag": "section",
+  "class": "section-wrapper",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "H1",
+      "default": "Next-Gen Skincare, Backed by Science."
+    },
+    {
+      "type": "text",
+      "id": "supporting",
+      "label": "Supporting line",
+      "default": "Personalised for your skin. Designed to evolve with it."
+    },
+    {
+      "type": "textarea",
+      "id": "identity",
+      "label": "Identity paragraph",
+      "default": "Project Skin is an Indian next-generation skincare brand combining science-led formulations with intelligent personalisation."
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro paragraph",
+      "default": "Discover science-led skincare formulated for Indian skin, combining advanced ingredients with intelligent personalisation to help you build a routine designed around your skin."
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 8
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brand identity"
+    }
+  ]
+}
+{% endschema %}

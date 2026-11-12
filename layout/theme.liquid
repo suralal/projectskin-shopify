@@ -81,13 +81,32 @@
     </style>
     {% render 'font-strategy-qa' %}
     <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
-    <link rel="preconnect" href="https://bridge.shopflo.com" crossorigin>
     {%- if font_strategy == 'brand' %}
     <link rel="preload" href="{{ 'plus-jakarta-sans-var.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
     {%- endif %}
     {%- unless font_strategy == 'system' %}
     <link rel="preload" href="{{ 'bai-jamjuree-600.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
     {%- endunless %}
+    {%- comment -%}
+      Homepage LCP: preload only the first *visible* hero per viewport.
+      Desktop lead = new Active Boba web banner; mobile lead = mobile Active Boba creative.
+    {%- endcomment -%}
+    {%- if request.page_type == 'index' -%}
+      <link
+        rel="preload"
+        as="image"
+        href="{{ 'project-skin-hero-active-boba-mobile.jpg' | asset_url }}"
+        media="(max-width: 989px)"
+        fetchpriority="high"
+      >
+      <link
+        rel="preload"
+        as="image"
+        href="{{ 'project-skin-hero-active-boba-desktop.png' | asset_url }}"
+        media="(min-width: 990px)"
+        fetchpriority="high"
+      >
+    {%- endif -%}
     {{ 'theme.css' | asset_url | stylesheet_tag }}
     {{ 'purity-home.css' | asset_url | stylesheet_tag }}
     {{ 'project-skin-release.css' | asset_url | stylesheet_tag }}
@@ -98,6 +117,7 @@
     {% if request.page_type == 'collection' %}{{ 'purity-collection.css' | asset_url | stylesheet_tag }}{% endif %}
     <script>
       window.Shopify = window.Shopify || {};
+      Shopify.shop = {{ shop.permanent_domain | json }};
       Shopify.currency = { active: {{ cart.currency.iso_code | default: shop.currency | json }} };
       window.PurityTheme = {
         scrollAnimation: {{ settings.scroll_animation | json }},
@@ -105,31 +125,92 @@
         pageLoader: {{ settings.page_loader | json }},
         reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
         freeShippingThreshold: {{ settings.free_shipping_threshold | times: 100 | json }},
-        shopfloEnabled: {{ settings.shopflo_enabled | default: true | json }},
-        shopfloUseFloCart: {{ settings.shopflo_use_flo_cart | default: true | json }},
         shopUrl: {{ shop.url | json }},
         shopDomain: {{ shop.permanent_domain | json }}
       };
     </script>
-    {% render 'shopflo' %}
     {% if settings.analytics_enabled %}<script src="{{ 'project-skin-analytics.js' | asset_url }}" defer></script>{% endif %}
     {% if settings.consent_enhanced %}<script src="{{ 'project-skin-consent.js' | asset_url }}" defer></script>{% endif %}
     <script src="{{ 'theme.js' | asset_url }}" defer></script>
     <script src="{{ 'purity-home.js' | asset_url }}" defer></script>
-    <script src="{{ 'ps-climate.js' | asset_url }}" defer></script>
-    <script src="{{ 'project-skin-release.js' | asset_url }}" defer></script>
+    {%- liquid
+      assign page_handle = page.handle | default: ''
+      assign load_climate_js = false
+      assign load_climate_idle = false
+      assign load_release_js = false
+      assign load_release_idle = false
+
+      if request.page_type == 'index'
+        assign load_release_idle = true
+      elsif page_handle == 'the-science' or page_handle == 'climate' or page_handle == 'routine' or page_handle == 'routine-finder' or page_handle == 'skin-profile'
+        assign load_climate_js = true
+      endif
+
+      if page_handle == 'the-science' or page_handle == 'routine' or page_handle == 'routine-finder'
+        assign load_release_js = true
+      endif
+    -%}
+    {%- capture ps_idle_script_loader -%}
+      <script>
+        (function () {
+          function loadDeferredScript(src) {
+            var s = document.createElement('script');
+            s.src = src;
+            s.defer = true;
+            document.head.appendChild(s);
+          }
+          function schedule(src) {
+            var loaded = false;
+            function load() {
+              if (loaded) return;
+              loaded = true;
+              loadDeferredScript(src);
+            }
+            if ('requestIdleCallback' in window) window.requestIdleCallback(load, { timeout: 4000 });
+            else window.setTimeout(load, 2200);
+            ['scroll', 'pointerdown', 'touchstart', 'keydown'].forEach(function (evt) {
+              window.addEventListener(evt, load, { once: true, passive: true });
+            });
+          }
+          {% if load_climate_idle %}schedule({{ 'ps-climate.js' | asset_url | json }});{% endif %}
+          {% if load_release_idle %}schedule({{ 'project-skin-release.js' | asset_url | json }});{% endif %}
+        })();
+      </script>
+    {%- endcapture -%}
+    {%- if load_climate_js -%}
+      <script src="{{ 'ps-climate.js' | asset_url }}" defer></script>
+    {%- endif -%}
+    {%- if load_release_js -%}
+      <script src="{{ 'project-skin-release.js' | asset_url }}" defer></script>
+    {%- endif -%}
+    {%- if load_climate_idle or load_release_idle -%}
+      {{ ps_idle_script_loader }}
+    {%- endif -%}
     {% if shop.customer_accounts_enabled %}<script src="{{ 'customer-entry.js' | asset_url }}" defer></script>{% endif %}
     {% if template.directory == 'customers' %}<script src="{{ 'customer-account.js' | asset_url }}" defer></script>{% endif %}
     {% if request.page_type == 'product' %}<script src="{{ 'purity-product.js' | asset_url }}" defer></script>{% endif %}
-  </head>
+  <!-- FlexyPe -->
+   {%- render 'flexype-checkout' -%}
+<!-- FlexyPe -->
+</head>
   <body class="hover-effect--{{ settings.hover_effect }} scroll-animation--{{ settings.scroll_animation }}{% if template.name %} template-{{ template.name }}{% endif %}{% if request.page_type %} page-type-{{ request.page_type }}{% endif %}">
     <a class="skip-link" href="#MainContent">Skip to content</a>
     {% if settings.page_loader %}
       <div class="page-loader" data-page-loader aria-hidden="true"><div class="page-loader__mark"><span></span><span></span><span></span></div></div>
     {% endif %}
     {% sections 'header-group' %}
-    <main id="MainContent" tabindex="-1">{{ content_for_layout }}</main>
+    <main id="MainContent" tabindex="-1">
+      {%- comment -%}
+        Homepage brand H1 for crawlers only. Visible hero copy will come from
+        a dedicated banner later — do not show a separate identity section.
+      {%- endcomment -%}
+      {% if request.page_type == 'index' %}
+        <h1 class="visually-hidden">Next-Gen Skincare, Backed by Science.</h1>
+      {% endif %}
+      {{ content_for_layout }}
+    </main>
     {% sections 'footer-group' %}
     {% sections 'overlay-group' %}
+    {% render 'ps-review-writer' %}
   </body>
 </html>

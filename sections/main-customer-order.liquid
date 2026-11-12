@@ -36,6 +36,11 @@
                     {% if line_item.fulfillment.tracking_url %} · <a href="{{ line_item.fulfillment.tracking_url }}">Track shipment</a>{% endif %}
                   </p>
                 {% endif %}
+                {% if line_item.product.url %}
+                  <p class="ps-order-product__rate">
+                    <a class="ps-button-account--secondary" href="{{ line_item.product.url }}#judgeme">Rate this product</a>
+                  </p>
+                {% endif %}
               </div>
               <strong>{{ line_item.final_line_price | money_with_currency }}</strong>
             </article>

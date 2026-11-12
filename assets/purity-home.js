@@ -1,13 +1,148 @@
 (() => {
   const reducedMotion = () => window.PurityTheme?.reducedMotion || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SKIN_TWIN_SCAN = 'https://scan.theprojectskin.com/skin-check';
+
+  function ensureSkinTwinLaunchOverlay() {
+    let root = document.getElementById('ps-twin-launch-overlay');
+    if (root) return root;
+    root = document.createElement('section');
+    root.id = 'ps-twin-launch-overlay';
+    root.className = 'ps-twin-launch';
+    root.setAttribute('role', 'status');
+    root.setAttribute('aria-live', 'polite');
+    root.setAttribute('aria-busy', 'true');
+    root.innerHTML = [
+      '<div class="ps-twin-launch__inner">',
+      '<p class="ps-twin-launch__brand">Project Skin</p>',
+      '<h1 class="ps-twin-launch__title">Opening Skin Twin</h1>',
+      '<p class="ps-twin-launch__sub" data-ps-twin-sub>Preparing your scan…</p>',
+      '<div class="ps-twin-launch__spinner" data-ps-twin-spinner aria-hidden="true"></div>',
+      '<button type="button" class="ps-twin-launch__fallback" data-ps-twin-open hidden>Open Skin Twin</button>',
+      '</div>'
+    ].join('');
+    document.body.appendChild(root);
+    root.querySelector('[data-ps-twin-open]')?.addEventListener('click', (event) => {
+      event.preventDefault();
+      openSkinTwinBypassingExitGate(SKIN_TWIN_SCAN);
+    });
+    return root;
+  }
+
+  // Shopify exit interstitial allowlists hostnames under its configured "site".
+  // On theprojectskin.com → scan.* is allowed. On theme-dev (myshopify / 127.0.0.1) it is not.
+  function skinTwinScanAllowed() {
+    try {
+      // Local theme preview always gates external hosts — never treat as allowed.
+      if (location.hostname === '127.0.0.1' || location.hostname === 'localhost') return false;
+      if (location.hostname.endsWith('.myshopify.com')) return false;
+
+      const script = document.querySelector('script[data-source-attribution="shopify.exit_interstitial"]');
+      const match = script?.textContent?.match(/"site":"([^"]+)"/);
+      const site = match?.[1];
+      if (!site) return true;
+      const host = 'scan.theprojectskin.com';
+      return host === site || host.endsWith(`.${site}`);
+    } catch (e) {
+      return false;
+    }
+  }
+
+  // Exit script only installs on the top window. Opening from a same-origin iframe
+  // realm skips /url?… — required on local / myshopify previews.
+  function openSkinTwinBypassingExitGate(url) {
+    const iframe = document.createElement('iframe');
+    iframe.setAttribute('aria-hidden', 'true');
+    iframe.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none;border:0';
+    document.body.appendChild(iframe);
+
+    let opened = null;
+    try {
+      opened = iframe.contentWindow?.open(url, '_blank');
+    } catch (e) {}
+
+    if (!opened) {
+      const doc = iframe.contentDocument;
+      if (doc) {
+        doc.open();
+        doc.write(`<!doctype html><a id="ps-twin-go" href="${url}" target="_blank" rel="noopener noreferrer">Skin Twin</a>`);
+        doc.close();
+        doc.getElementById('ps-twin-go')?.click();
+        opened = true;
+      }
+    }
+
+    if (opened && typeof opened === 'object') {
+      try { opened.focus(); } catch (e) {}
+    }
+
+    window.setTimeout(() => iframe.remove(), 1500);
+    return !!opened;
+  }
+
+  function showSkinTwinOpenedState() {
+    const root = ensureSkinTwinLaunchOverlay();
+    const title = root.querySelector('.ps-twin-launch__title');
+    const sub = root.querySelector('[data-ps-twin-sub]');
+    const spinner = root.querySelector('[data-ps-twin-spinner]');
+    const button = root.querySelector('[data-ps-twin-open]');
+    if (title) title.textContent = 'Skin Twin is ready';
+    if (sub) sub.textContent = 'It opened in a new tab. If you don’t see it, use the button below.';
+    if (spinner) spinner.hidden = true;
+    if (button) {
+      button.hidden = false;
+      button.textContent = 'Open Skin Twin';
+    }
+    root.setAttribute('aria-busy', 'false');
+  }
+
+  function launchSkinTwin(dest) {
+    const url = dest || SKIN_TWIN_SCAN;
+    ensureSkinTwinLaunchOverlay();
+    document.documentElement.classList.add('ps-twin-launch-active');
+
+    // Live custom domain: same-tab handoff (scan.* is same-site — no leave-site page).
+    if (skinTwinScanAllowed()) {
+      const delay = reducedMotion() ? 0 : 280;
+      window.setTimeout(() => {
+        window.location.replace(url);
+      }, delay);
+      return;
+    }
+
+    // Local / myshopify: must open in a new tab to skip Shopify’s /url interstitial.
+    // Keep the overlay so it doesn’t look like “nothing happened / back on homepage”.
+    openSkinTwinBypassingExitGate(url);
+    showSkinTwinOpenedState();
+  }
+
+  window.PSLaunchSkinTwin = launchSkinTwin;
+
+  // Capture-phase: Skin Twin CTAs → branded loader → scan (no leave-site prompt)
+  document.addEventListener('click', (event) => {
+    if (event.defaultPrevented) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const anchor = event.target.closest(
+      'a[data-ps-skin-scan], a[href*="scan.theprojectskin.com/skin-check"], a[href*="/pages/skin-profile?go=scan"]'
+    );
+    if (!anchor) return;
+    if (anchor.target === '_blank') return;
+    // Don't trap the overlay's own control
+    if (event.target.closest('[data-ps-twin-open]')) return;
+
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    launchSkinTwin(SKIN_TWIN_SCAN);
+  }, true);
 
   class PuritySlider extends HTMLElement {
     connectedCallback() {
       if (this.initialized) return;
       this.initialized = true;
       this.track = this.querySelector('[data-ps-track]');
-      this.slides = [...this.querySelectorAll('[data-ps-slide]')];
-      this.dots = [...this.querySelectorAll('[data-ps-dot]')];
+      this.allSlides = [...this.querySelectorAll('[data-ps-slide]')];
+      this.allDots = [...this.querySelectorAll('[data-ps-dot]')];
+      this.slides = this.allSlides;
+      this.dots = this.allDots;
       this.index = 0;
       this.timer = null;
       this.startX = null;
@@ -15,7 +150,12 @@
       const signal = this.abortController.signal;
       this.querySelector('[data-ps-prev]')?.addEventListener('click', () => this.go(this.index - 1, true), { signal });
       this.querySelector('[data-ps-next]')?.addEventListener('click', () => this.go(this.index + 1, true), { signal });
-      this.dots.forEach((dot, index) => dot.addEventListener('click', () => this.go(index, true), { signal }));
+      this.allDots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          const visibleIndex = this.dots.indexOf(dot);
+          if (visibleIndex >= 0) this.go(visibleIndex, true);
+        }, { signal });
+      });
       this.addEventListener('pointerdown', (event) => { this.startX = event.clientX; }, { signal });
       this.addEventListener('pointerup', (event) => {
         if (this.startX === null) return;
@@ -27,11 +167,81 @@
       this.addEventListener('mouseleave', () => this.play(), { signal });
       this.addEventListener('focusin', () => this.stop(), { signal });
       this.addEventListener('focusout', () => this.play(), { signal });
+      this.refreshViewportSlides();
       this.go(0);
-      this.play();
       if (this.classList.contains('ps-promo-banner__slider')) {
         this.syncPromoBoardHeight();
-        window.addEventListener('resize', () => this.syncPromoBoardHeight(), { signal, passive: true });
+        // Delay autoplay so the LCP hero can settle before the next slide advances.
+        window.setTimeout(() => this.play(), 2500);
+        window.addEventListener('resize', () => {
+          this.refreshViewportSlides(true);
+          this.syncPromoBoardHeight();
+        }, { signal, passive: true });
+      } else {
+        this.play();
+      }
+    }
+
+    isMobileViewport() {
+      return window.matchMedia('(max-width: 989px)').matches;
+    }
+
+    hydrateDesktopOnlyMedia(slide) {
+      if (!slide || slide.dataset.psDesktopOnly !== 'true') return;
+      slide.querySelectorAll('img[data-ps-desktop-src]').forEach((img) => {
+        const src = img.getAttribute('data-ps-desktop-src');
+        const srcset = img.getAttribute('data-ps-desktop-srcset');
+        if (src) {
+          img.setAttribute('src', src);
+          img.removeAttribute('data-ps-desktop-src');
+        }
+        if (srcset) {
+          img.setAttribute('srcset', srcset);
+          img.removeAttribute('data-ps-desktop-srcset');
+        } else {
+          img.removeAttribute('srcset');
+          img.removeAttribute('sizes');
+        }
+        if (slide === this.slides?.[0] || slide === this.allSlides?.find((s) => s.dataset.psDesktopOnly === 'true' && !s.hidden)) {
+          img.setAttribute('loading', 'eager');
+          img.setAttribute('fetchpriority', 'high');
+          img.setAttribute('decoding', 'sync');
+        }
+      });
+    }
+
+    refreshViewportSlides(preserve = false) {
+      if (!this.classList.contains('ps-promo-banner__slider')) {
+        this.slides = this.allSlides;
+        this.dots = this.allDots;
+        return;
+      }
+      const mobile = this.isMobileViewport();
+      const previousActive = this.slides?.[this.index] || null;
+      const isViewportVisible = (el) => {
+        const mobileOnly = el.dataset.psMobileOnly === 'true';
+        const desktopOnly = el.dataset.psDesktopOnly === 'true';
+        if (mobileOnly && !mobile) return false;
+        if (desktopOnly && mobile) return false;
+        return true;
+      };
+      this.allSlides.forEach((slide) => {
+        slide.hidden = !isViewportVisible(slide);
+        if (!mobile) this.hydrateDesktopOnlyMedia(slide);
+      });
+      this.allDots.forEach((dot) => {
+        dot.hidden = !isViewportVisible(dot);
+      });
+      this.slides = this.allSlides.filter(isViewportVisible);
+      this.dots = this.allDots.filter(isViewportVisible);
+      if (!this.slides.length) {
+        this.slides = this.allSlides;
+        this.dots = this.allDots;
+      }
+      if (preserve && previousActive) {
+        const next = this.slides.indexOf(previousActive);
+        this.index = next >= 0 ? next : 0;
+        this.go(this.index);
       }
     }
 
@@ -44,13 +254,23 @@
     go(nextIndex, restart = false) {
       if (!this.track || !this.slides.length) return;
       this.index = (nextIndex + this.slides.length) % this.slides.length;
-      this.track.style.transform = `translate3d(${-this.index * 100}%, 0, 0)`;
-      this.slides.forEach((slide, index) => {
-        slide.toggleAttribute('inert', index !== this.index);
-        slide.setAttribute('aria-hidden', String(index !== this.index));
+      // Hidden mobile-only slides are display:none, so % offsets follow the
+      // visible flex order (this.slides), not the full DOM list.
+      // Pixel-snapped translate — %-based 3D transforms often paint soft text on retina
+      const board = this.querySelector('.ps-promo-banner__board');
+      const unit = board?.clientWidth || this.track.parentElement?.clientWidth || 0;
+      if (this.classList.contains('ps-promo-banner__slider') && unit > 0) {
+        this.track.style.transform = `translate3d(${Math.round(-this.index * unit)}px, 0, 0)`;
+      } else {
+        this.track.style.transform = `translate3d(${-this.index * 100}%, 0, 0)`;
+      }
+      const activeSlide = this.slides[this.index];
+      (this.allSlides || this.slides).forEach((slide) => {
+        const active = slide === activeSlide;
+        slide.toggleAttribute('inert', !active);
+        slide.setAttribute('aria-hidden', String(!active));
       });
       if (this.classList.contains('ps-hero-slider') || this.classList.contains('ps-promo-banner__slider')) {
-        const activeSlide = this.slides[this.index];
         const palette = activeSlide?.dataset.heroPalette || 'neutral';
         this.dataset.activeTone = activeSlide?.dataset.heroTone || 'light';
         this.dataset.activePalette = palette;
@@ -68,6 +288,12 @@
       });
       if (this.classList.contains('ps-promo-banner__slider')) {
         this.syncPromoBoardHeight();
+        this.dispatchEvent(
+          new CustomEvent('ps-promo:slide-change', {
+            bubbles: true,
+            detail: { slide: activeSlide, index: this.index },
+          }),
+        );
       }
       if (restart) {
         this.stop();
@@ -975,6 +1201,148 @@
     }
   }
 
+  class PsSkinJourneys extends HTMLElement {
+    connectedCallback() {
+      if (this.initialized) return;
+      this.initialized = true;
+      this.abortController = new AbortController();
+      this.tabs = [...this.querySelectorAll('[data-journey-tab]')];
+      this.panels = [...this.querySelectorAll('[data-journey-panel]')];
+      this.index = Math.max(0, this.panels.findIndex((panel) => panel.classList.contains('is-active')));
+      if (this.index < 0) this.index = 0;
+      this.mobileQuery = window.matchMedia('(max-width: 989px)');
+      this.bindTabs();
+      this.bindPath();
+      this.drawPath();
+    }
+
+    disconnectedCallback() {
+      this.abortController?.abort();
+      this.initialized = false;
+    }
+
+    bindTabs() {
+      if (this.tabs.length < 2) return;
+      const { signal } = this.abortController;
+
+      this.tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          this.select(Number(tab.dataset.journeyIndex || 0));
+        }, { signal });
+
+        tab.addEventListener('keydown', (event) => {
+          const key = event.key;
+          if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(key)) return;
+          event.preventDefault();
+          let next = this.index;
+          if (key === 'ArrowLeft') next = (this.index - 1 + this.tabs.length) % this.tabs.length;
+          if (key === 'ArrowRight') next = (this.index + 1) % this.tabs.length;
+          if (key === 'Home') next = 0;
+          if (key === 'End') next = this.tabs.length - 1;
+          this.select(next, { focus: true });
+        }, { signal });
+      });
+    }
+
+    bindPath() {
+      const { signal } = this.abortController;
+      const redraw = () => this.drawPath();
+      window.addEventListener('resize', redraw, { signal, passive: true });
+      if (typeof this.mobileQuery.addEventListener === 'function') {
+        this.mobileQuery.addEventListener('change', redraw, { signal });
+      } else {
+        this.mobileQuery.addListener(redraw);
+      }
+      if (typeof ResizeObserver !== 'undefined') {
+        this.pathObserver = new ResizeObserver(redraw);
+        this.querySelectorAll('.ps-journeys__stages').forEach((el) => this.pathObserver.observe(el));
+        signal.addEventListener('abort', () => this.pathObserver?.disconnect());
+      }
+      window.addEventListener('load', redraw, { signal, once: true });
+      requestAnimationFrame(redraw);
+    }
+
+    activeStages() {
+      const panel = this.panels[this.index] || this.querySelector('.ps-journeys__panel.is-active') || this;
+      return panel.querySelector('.ps-journeys__stages');
+    }
+
+    curveThrough(points) {
+      if (points.length < 2) return '';
+      let d = `M ${points[0].x.toFixed(2)} ${points[0].y.toFixed(2)}`;
+      for (let i = 0; i < points.length - 1; i += 1) {
+        const p0 = points[i - 1] || points[i];
+        const p1 = points[i];
+        const p2 = points[i + 1];
+        const p3 = points[i + 2] || p2;
+        const cp1x = p1.x + (p2.x - p0.x) / 6;
+        const cp1y = p1.y + (p2.y - p0.y) / 6;
+        const cp2x = p2.x - (p3.x - p1.x) / 6;
+        const cp2y = p2.y - (p3.y - p1.y) / 6;
+        d += ` C ${cp1x.toFixed(2)} ${cp1y.toFixed(2)}, ${cp2x.toFixed(2)} ${cp2y.toFixed(2)}, ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`;
+      }
+      return d;
+    }
+
+    drawPath() {
+      const stages = this.activeStages();
+      if (!stages) return;
+      const svg = stages.querySelector('.ps-journeys__path');
+      const line = svg?.querySelector('.ps-journeys__path-line');
+      if (!svg || !line) return;
+
+      if (!this.mobileQuery.matches) {
+        svg.setAttribute('hidden', '');
+        line.setAttribute('d', '');
+        return;
+      }
+
+      const stageBox = stages.getBoundingClientRect();
+      if (stageBox.width < 8 || stageBox.height < 8) {
+        svg.setAttribute('hidden', '');
+        return;
+      }
+
+      const nodes = [...stages.querySelectorAll('.ps-journeys__stage-node')];
+      if (nodes.length < 2) {
+        svg.setAttribute('hidden', '');
+        return;
+      }
+
+      const points = nodes.map((node) => {
+        const box = node.getBoundingClientRect();
+        return {
+          x: ((box.left + box.width / 2 - stageBox.left) / stageBox.width) * 100,
+          y: ((box.top + box.height / 2 - stageBox.top) / stageBox.height) * 100,
+        };
+      });
+
+      line.setAttribute('d', this.curveThrough(points));
+      svg.removeAttribute('hidden');
+    }
+
+    select(nextIndex, { focus = false } = {}) {
+      if (nextIndex === this.index || nextIndex < 0 || nextIndex >= this.panels.length) return;
+      this.index = nextIndex;
+
+      this.tabs.forEach((tab, i) => {
+        const active = i === nextIndex;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        tab.tabIndex = active ? 0 : -1;
+      });
+
+      this.panels.forEach((panel, i) => {
+        const active = i === nextIndex;
+        panel.classList.toggle('is-active', active);
+        panel.toggleAttribute('hidden', !active);
+      });
+
+      if (focus) this.tabs[nextIndex]?.focus();
+      requestAnimationFrame(() => this.drawPath());
+    }
+  }
+
   if (!customElements.get('purity-slider')) customElements.define('purity-slider', PuritySlider);
   if (!customElements.get('purity-tabs')) customElements.define('purity-tabs', PurityTabs);
   if (!customElements.get('purity-product-carousel')) customElements.define('purity-product-carousel', PurityProductCarousel);
@@ -986,6 +1354,128 @@
   if (!customElements.get('purity-routine-builder')) customElements.define('purity-routine-builder', PurityRoutineBuilder);
   if (!customElements.get('purity-ingredient-explorer')) customElements.define('purity-ingredient-explorer', PurityIngredientExplorer);
   if (!customElements.get('ps-formula-earn')) customElements.define('ps-formula-earn', PsFormulaEarn);
+  if (!customElements.get('ps-skin-journeys')) customElements.define('ps-skin-journeys', PsSkinJourneys);
+
+  class PsConcernRoutine extends HTMLElement {
+    connectedCallback() {
+      if (this.initialized) return;
+      this.initialized = true;
+      this.abortController = new AbortController();
+      this.tabs = [...this.querySelectorAll('[data-cr-tab]')];
+      this.panels = [...this.querySelectorAll('[data-cr-panel]')];
+      this.index = Math.max(0, this.panels.findIndex((panel) => panel.classList.contains('is-active')));
+      if (this.index < 0) this.index = 0;
+      this.bindTabs();
+    }
+
+    disconnectedCallback() {
+      this.abortController?.abort();
+      this.initialized = false;
+    }
+
+    bindTabs() {
+      if (this.tabs.length < 2) return;
+      const { signal } = this.abortController;
+      this.tabs.forEach((tab) => {
+        tab.addEventListener('click', () => this.select(Number(tab.dataset.crIndex || 0)), { signal });
+        tab.addEventListener('keydown', (event) => {
+          if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+          event.preventDefault();
+          let next = this.index;
+          if (event.key === 'ArrowLeft') next = (this.index - 1 + this.tabs.length) % this.tabs.length;
+          if (event.key === 'ArrowRight') next = (this.index + 1) % this.tabs.length;
+          if (event.key === 'Home') next = 0;
+          if (event.key === 'End') next = this.tabs.length - 1;
+          this.select(next, true);
+        }, { signal });
+      });
+    }
+
+    select(index, focus = false) {
+      if (!this.panels.length) return;
+      this.index = (index + this.panels.length) % this.panels.length;
+      this.tabs.forEach((tab, i) => {
+        const active = i === this.index;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+      });
+      this.panels.forEach((panel, i) => {
+        const active = i === this.index;
+        panel.classList.toggle('is-active', active);
+        panel.hidden = !active;
+      });
+      if (focus) this.tabs[this.index]?.focus();
+    }
+  }
+
+  if (!customElements.get('ps-concern-routine')) customElements.define('ps-concern-routine', PsConcernRoutine);
+
+  class PsSkincareSystem extends HTMLElement {
+    connectedCallback() {
+      if (this.initialized) return;
+      this.initialized = true;
+      this.viewport = this.querySelector('[data-sys-viewport]');
+      this.track = this.querySelector('[data-sys-track]');
+      this.steps = [...this.querySelectorAll('[data-sys-step]')];
+      this.prevBtn = this.querySelector('[data-sys-prev]');
+      this.nextBtn = this.querySelector('[data-sys-next]');
+      this.progress = this.querySelector('[data-sys-progress]');
+      this.counter = this.querySelector('[data-sys-counter]');
+      this.abortController = new AbortController();
+      const { signal } = this.abortController;
+      this.prevBtn?.addEventListener('click', () => this.move(-1), { signal });
+      this.nextBtn?.addEventListener('click', () => this.move(1), { signal });
+      this.viewport?.addEventListener('scroll', () => this.update(), { passive: true, signal });
+      window.addEventListener('resize', () => this.update(), { passive: true, signal });
+      this.update();
+    }
+
+    disconnectedCallback() {
+      this.abortController?.abort();
+      this.initialized = false;
+    }
+
+    stepWidth() {
+      const first = this.steps[0];
+      if (!first) return 0;
+      const style = getComputedStyle(this.track);
+      const gap = Number.parseFloat(style.columnGap || style.gap || '0') || 0;
+      return first.getBoundingClientRect().width + gap;
+    }
+
+    move(direction) {
+      if (!this.viewport) return;
+      const width = this.stepWidth();
+      if (!width) return;
+      this.viewport.scrollBy({
+        left: direction * width,
+        behavior: reducedMotion() ? 'auto' : 'smooth'
+      });
+    }
+
+    update() {
+      if (!this.viewport || !this.steps.length) return;
+      const max = Math.max(1, this.viewport.scrollWidth - this.viewport.clientWidth);
+      const ratio = Math.min(1, this.viewport.scrollLeft / max);
+      const index = Math.min(
+        this.steps.length,
+        Math.max(1, Math.round(this.viewport.scrollLeft / Math.max(this.stepWidth(), 1)) + 1)
+      );
+      if (this.progress) this.progress.style.width = `${Math.max(100 / this.steps.length, ratio * 100)}%`;
+      if (this.counter) {
+        const total = String(this.steps.length).padStart(2, '0');
+        const current = String(index).padStart(2, '0');
+        this.counter.textContent = `${current} / ${total}`;
+      }
+      const atStart = this.viewport.scrollLeft <= 4;
+      const atEnd = this.viewport.scrollLeft >= max - 4;
+      if (this.prevBtn) this.prevBtn.disabled = atStart;
+      if (this.nextBtn) this.nextBtn.disabled = atEnd;
+    }
+  }
+
+  if (!customElements.get('ps-skincare-system')) customElements.define('ps-skincare-system', PsSkincareSystem);
 
   const initMegaMenus = (scope = document) => {
     scope.querySelectorAll('[data-mega-menu-item]:not([data-mega-ready])').forEach((item) => {
@@ -1228,79 +1718,92 @@
     }
   }
 
-  // Get Skin Smart Mobile Track Dots Controller
-  const smartRail = document.querySelector('[data-smart-rail]');
-  if (smartRail) {
-    const track = smartRail.querySelector('.ps-smart__track');
-    const cards = [...smartRail.querySelectorAll('.ps-smart__card')];
-    const dots = [...smartRail.querySelectorAll('[data-smart-dot]')];
+  // Get Skin Smart — journey layout is stacked (no carousel). Legacy rail dots noop.
 
-    if (track && cards.length && dots.length) {
-      let scrollTimeout;
-      const syncActiveDot = () => {
-        const trackLeft = track.scrollLeft;
-        const trackWidth = track.clientWidth;
-        let activeIdx = 0;
-        let minDiff = Infinity;
-        cards.forEach((card, idx) => {
-          const cardCenter = card.offsetLeft + card.offsetWidth / 2;
-          const viewportCenter = trackLeft + trackWidth / 2;
-          const diff = Math.abs(cardCenter - viewportCenter);
-          if (diff < minDiff) {
-            minDiff = diff;
-            activeIdx = idx;
-          }
-        });
-        dots.forEach((dot, idx) => {
-          dot.classList.toggle('is-active', idx === activeIdx);
-          dot.setAttribute('aria-current', idx === activeIdx ? 'true' : 'false');
-        });
-      };
-
-      track.addEventListener('scroll', () => {
-        clearTimeout(scrollTimeout);
-        scrollTimeout = setTimeout(syncActiveDot, 50);
-      }, { passive: true });
-
-      dots.forEach((dot) => {
-        dot.addEventListener('click', () => {
-          const idx = Number(dot.dataset.smartDot);
-          const targetCard = cards[idx];
-          if (targetCard) {
-            targetCard.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-          }
-        });
-      });
-    }
-  }
-
-  // Home Reviews Write Review Trigger
+  // Home / storefront Write Review — modal only, no external Judge.me / email tab
   document.addEventListener('click', (event) => {
     const writeTrigger = event.target.closest('[data-write-review-trigger]');
-    if (!writeTrigger || window.location.pathname.includes('/products/')) return;
+    if (!writeTrigger) return;
+    // PDP has its own handler in purity-product.js
+    if (window.location.pathname.includes('/products/')) return;
     event.preventDefault();
 
-    const productId = writeTrigger.getAttribute('data-product-id') || '15430705676659';
-    const fallbackUrl = writeTrigger.getAttribute('data-fallback-url') || ('https://api.judge.me/storefront_reviews/new?shop_domain=' + encodeURIComponent((window.Shopify && window.Shopify.shop) || 'q9wi15-80.myshopify.com') + '&platform=shopify&product_id=' + encodeURIComponent(productId));
+    const productId = writeTrigger.getAttribute('data-product-id') || '';
+    const customer = window.PS_REVIEW_WRITER || {};
+
+    const enhance = () => {
+      const modal = document.querySelector('.jdgm-write-review-modal');
+      if (!modal) return false;
+      const emailInput = modal.querySelector('input[type="email"], input[name="email"], input[name="reviewer_email"]');
+      const nameInput = modal.querySelector('input[name="name"], input[name="reviewer_name"], input[autocomplete="name"]');
+      if (customer.email && emailInput) {
+        emailInput.value = customer.email;
+        emailInput.dispatchEvent(new Event('input', { bubbles: true }));
+        emailInput.setAttribute('readonly', 'readonly');
+      }
+      if (customer.name && nameInput && !nameInput.value) {
+        nameInput.value = customer.name;
+        nameInput.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      if (!modal.querySelector('.ps-review-verify-hint')) {
+        const hint = document.createElement('p');
+        hint.className = 'ps-review-verify-hint';
+        hint.setAttribute('role', 'note');
+        hint.innerHTML = customer.loggedIn
+          ? 'Signed in — we matched your account email for a <strong>Verified Buyer</strong> review.'
+          : 'Use the <strong>same email as your order</strong> for Verified Buyer. Stay on this page.';
+        const after =
+          modal.querySelector('.jdgm-write-review-modal__product-title') ||
+          modal.querySelector('.jdgm-write-review-modal__header') ||
+          modal.querySelector('h2, h3');
+        const content =
+          modal.querySelector('.jdgm-write-review-modal__content') ||
+          modal.querySelector('.jdgm-write-review-modal__form') ||
+          modal.querySelector('form');
+        if (after && after.parentNode) {
+          after.parentNode.insertBefore(hint, after.nextSibling);
+        } else if (content) {
+          content.insertBefore(hint, content.firstChild);
+        }
+      }
+      return true;
+    };
+
+    const showFallback = () => {
+      const dialog = document.getElementById('PsReviewFallback');
+      if (!dialog || typeof dialog.showModal !== 'function') return;
+      dialog.dataset.productId = productId;
+      if (!dialog.open) dialog.showModal();
+    };
+
+    if (window.jdgmSettings) {
+      window.jdgmSettings.enable_review_videos = false;
+      window.jdgmSettings.modal_write_review_flow = true;
+      window.jdgmSettings.review_form_button_color = '#111827';
+      window.jdgmSettings.review_form_button_text_color = '#ffffff';
+    }
 
     if (window.jdgm && window.jdgm._WriteReviewModal && window.jdgm.$ && typeof window.jdgm.$ === 'function' && productId) {
       try {
-        if (window.jdgmSettings) {
-          window.jdgmSettings.enable_review_videos = false;
-          window.jdgmSettings.modal_write_review_flow = true;
-          window.jdgmSettings.review_form_button_color = '#111827';
-          window.jdgmSettings.review_form_button_text_color = '#ffffff';
-        }
         document.querySelectorAll('.jdgm-review-widget-modal.jdgm-write-review-modal').forEach((m) => m.remove());
         const modal = new window.jdgm._WriteReviewModal(window.jdgm.$);
         modal.setup('jdgm-review-widget-modal', productId).then((ok) => {
-          if (ok) modal.showModalPage();
-        }).catch(() => {
-          if (fallbackUrl) window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
-        });
+          if (ok) {
+            modal.showModalPage();
+            let tries = 0;
+            const tick = () => {
+              tries += 1;
+              if (enhance() || tries >= 25) return;
+              window.setTimeout(tick, 120);
+            };
+            tick();
+          } else {
+            showFallback();
+          }
+        }).catch(showFallback);
         return;
       } catch (e) {}
     }
-    if (fallbackUrl) window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
+    showFallback();
   });
 })();

@@ -6,29 +6,29 @@
         "p1": {
           "type": "point",
           "settings": {
-            "title": "Literacy before the jar",
-            "text": "A customer who understands congestion, barrier stress, and UV load rarely buys the wrong product twice. Education is part of the product."
+            "title": "Science-led formulations",
+            "text": "Named actives at efficacious concentrations, chosen for Indian heat, humidity, UV, and pollution — not temperate-market defaults adapted later."
           }
         },
         "p2": {
           "type": "point",
           "settings": {
-            "title": "Built for Indian conditions",
-            "text": "Heat, humidity, hard water, pollution, and year-round UV are not afterthoughts. They shape which actives we choose and how we deliver them."
+            "title": "Intelligent personalisation",
+            "text": "AI-powered skin analysis and routine guidance help match care to what your skin shows — and evolve as those signals change."
           }
         },
         "p3": {
           "type": "point",
           "settings": {
-            "title": "Named doses, named roles",
-            "text": "When concentration matters, we show it. Every ingredient must earn its place with a mechanism — not a decorative label claim."
+            "title": "A brand, not a clinic",
+            "text": "Project Skin is an online skincare brand. We are not a dermatology clinic or hospital. When clinical care is needed, we point you to qualified professionals."
           }
         },
         "p4": {
           "type": "point",
           "settings": {
-            "title": "Comfort is not optional",
-            "text": "Acne-prone care that abandons the barrier creates a longer problem. Clarity and repair belong in the same sequence."
+            "title": "Official home online",
+            "text": "Project Skin is a brand of Nureya Beauty and Wellness Pvt. Ltd. The official website is theprojectskin.com."
           }
         },
         "c1": {
@@ -55,8 +55,8 @@
         "c4": {
           "type": "card",
           "settings": {
-            "title": "Seasonal modules",
-            "text": "Monsoon, festive, and winter change the same biology in different ways."
+            "title": "Digital Skin Twin",
+            "text": "Analysis, recommendations, and progress tracking — skincare that can evolve with your skin."
           }
         }
       },
@@ -64,15 +64,15 @@
       "settings": {
         "route_key": "about",
         "eyebrow": "About Project Skin",
-        "heading": "We brought the why back to skincare.",
-        "text": "Project Skin exists because the industry sold ritual instead of root cause. We sell literacy first, formulations second — for Indian skin, climate, and real routines.",
-        "primary_label": "Read our philosophy",
-        "primary_link": "/pages/philosophy",
-        "secondary_label": "Explore the science",
-        "secondary_link": "/pages/the-science",
+        "heading": "Next-Gen Skincare, Backed by Science.",
+        "text": "Project Skin is an Indian next-generation skincare brand built around science, innovation and personalisation. We believe skincare should be as individual as the skin it serves. By combining science-led formulations with intelligent skincare technology, Project Skin is building a personalised ecosystem designed to understand skin concerns, support suitable routines and evolve as skin changes over time.",
+        "primary_label": "Explore the science",
+        "primary_link": "/pages/the-science",
+        "secondary_label": "Meet Digital Skin Twin",
+        "secondary_link": "/pages/skin-profile",
         "fallback_asset": "project-skin-philosophy-people.jpg",
-        "body_heading": "What we stand for",
-        "body_text": "Skin is an organ, not a canvas. What you apply interacts with biology, barrier lipids, and the environment you live in. Our work starts there — then the formula.",
+        "body_heading": "Who we are",
+        "body_text": "Project Skin is a brand of Nureya Beauty and Wellness Pvt. Ltd. The official website is theprojectskin.com. Personalised for your skin. Designed to evolve with it.",
         "split_eyebrow": "Why India",
         "split_heading": "Engineered for this climate — not adapted later.",
         "split_text": "Global routines often assume mild seasons and soft water. Urban India stacks UV extremes, monsoon humidity, winter TEWL, hard-water cleanses, and pollution in one year. That is the brief we design against.",
@@ -80,7 +80,7 @@
         "cards_heading": "Start with a literacy path",
         "cards_text": "Pick the story that matches what you see on your skin — then decide what to buy.",
         "cta_heading": "Prefer a conversation?",
-        "cta_text": "Thirty minutes with a dermatologist — climate, history, and a plan you can keep.",
+        "cta_text": "Thirty minutes with a dermatologist — climate, history, and a plan you can keep. Consultations support our brand; they do not make Project Skin a clinic.",
         "cta_label": "Book a consultation",
         "cta_link": "/pages/consultation",
         "cta_secondary_label": "Shop the range",

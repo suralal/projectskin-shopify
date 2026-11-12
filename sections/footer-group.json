@@ -32,7 +32,10 @@
         "email": "support@theprojectskin.com",
         "whatsapp_label": "WhatsApp",
         "whatsapp_url": "https://wa.me/918446544458?text=Hi,%20I%20need%20to%20know%20more%20about%20your%20acne%20range%20products",
-        "copyright_text": "Copyright © 2026 Nureya Beauty and Wellness Pvt Limited",
+        "brand_name": "Project Skin",
+        "brand_tagline": "Next-Gen Skincare, Backed by Science.",
+        "brand_legal": "A brand of Nureya Beauty and Wellness Pvt. Ltd. Official website: theprojectskin.com",
+        "copyright_text": "Copyright © 2026 Nureya Beauty and Wellness Pvt. Ltd. | theprojectskin.com",
         "show_whatsapp_widget": true
       }
     }

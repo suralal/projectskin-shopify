@@ -1,15 +1,21 @@
 {%- comment -%}
-# robots.txt.liquid for Project Skin (theprojectskin.com)
-# Reference: https://shopify.dev/docs/themes/seo/robots-txt
+  Project Skin robots.txt
+  Allow /policies/ so Google can crawl refund/shipping/terms.
+  Fixes Search Console: "Indexed, though blocked by robots.txt".
+  https://shopify.dev/docs/storefronts/themes/seo/robots-txt
 {%- endcomment -%}
-{%- for group in robots.default_groups -%}
-{{ group.user_agent }}
+{% for group in robots.default_groups %}
+  {{- group.user_agent }}
 
-{% for rule in group.rules -%}
-{{ rule }}
-{% endfor -%}
+  {%- for rule in group.rules -%}
+    {%- unless rule.directive == 'Disallow' and rule.value == '/policies/' -%}
+      {%- unless rule.directive == 'Disallow' and rule.value == '/*/policies/' -%}
+        {{ rule }}
+      {%- endunless -%}
+    {%- endunless -%}
+  {%- endfor -%}
 
-{%- if group.sitemap != blank -%}
-{{ group.sitemap }}
-{%- endif -%}
+  {%- if group.sitemap != blank -%}
+    {{ group.sitemap }}
+  {%- endif -%}
 {% endfor %}

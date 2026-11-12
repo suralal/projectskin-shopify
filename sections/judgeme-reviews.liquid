@@ -215,7 +215,8 @@
           // Col 3: Stacked Action Buttons
           var waMessage = encodeURIComponent('Hi Project Skin, I have a question about the ' + productTitle);
           html += '<div class="phd-scoreboard__col phd-scoreboard__actions">' +
-            '<button type="button" class="phd-btn phd-btn--primary" data-write-review-trigger data-product-id="' + productId + '" data-fallback-url="https://api.judge.me/storefront_reviews/new?shop_domain={{ shop.permanent_domain | default: "q9wi15-80.myshopify.com" }}&platform=shopify&product_id=' + productId + '">Rate Us</button>' +
+            '<button type="button" class="phd-btn phd-btn--primary" data-write-review-trigger data-product-id="' + productId + '">Rate Us</button>' +
+            '<p class="ps-review-action-hint">Use your order email — Verified Buyer, no inbox hop.</p>' +
             '<a href="https://wa.me/918073577789?text=' + waMessage + '" target="_blank" rel="noopener noreferrer" class="phd-btn phd-btn--secondary">Ask a question</a>' +
           '</div>';
           html += '</div>';

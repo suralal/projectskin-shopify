@@ -21,6 +21,12 @@
 /* —— Hero (compact) —— */
 .ps-concern__banner {
   display: none;
+  text-decoration: none;
+  color: inherit;
+}
+.ps-concern__banner:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 3px;
 }
 .ps-concern__collection-intro {
   position: absolute;
@@ -1067,12 +1073,10 @@
     margin-bottom: 4px;
   }
   .ps-concern--desktop-banner .ps-concern__banner-media {
-    aspect-ratio: 3200 / 851;
+    aspect-ratio: 2043 / 770;
     /* No height cap. A max-height overrides the aspect-ratio once the banner
-       is wide enough to exceed it: the box became 4.21 while the artwork is
-       3.77, so object-fit: cover sliced the top and bottom off — the
-       "CLEAN / EFFECTIVE / DERMATOLOGICALLY TESTED" row was cut in half above
-       ~1580px. The homepage banner sets no cap either. */
+       is wide enough to exceed it and object-fit: cover would crop the
+       designed artwork (headline / CTA / product row). */
     max-height: none;
     overflow: hidden;
     border-radius: 14px;
@@ -1082,8 +1086,10 @@
   .ps-concern--desktop-banner .ps-concern__banner-media img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
+    object-position: center;
     display: block;
+    background: #f7f5f2;
   }
   /* The banner carries the concern; the story hero would repeat it. */
   .ps-concern--desktop-banner .ps-concern__hero { display: none; }
@@ -1226,7 +1232,13 @@
 
   /* Match the asset's own ratio so nothing is cropped. */
   .ps-concern--desktop-banner .ps-concern__banner-media {
-    aspect-ratio: 1620 / 1215;
+    aspect-ratio: 1445 / 1088;
     max-height: none;
   }
+  .ps-concern--desktop-banner .ps-concern__banner-media img {
+    object-fit: contain;
+    object-position: center;
+    background: #f7f5f2;
+  }
 }
+

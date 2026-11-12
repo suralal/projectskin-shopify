@@ -25,8 +25,11 @@
   var privacyResolved = false;
   var analyticsAllowed = true;
   var lastCheckoutAt = 0;
+  var lastFlexyPurchaseAt = 0;
   var cartState = normalizeCart(page.cart || {});
   var nativeFetch = typeof window.fetch === 'function' ? window.fetch.bind(window) : null;
+  var viewedPromotions = {};
+  var selectedPromotions = {};
   var UPGRADE_EVENTS = {
     add_to_cart: 'add_to_cart',
     begin_checkout: 'begin_checkout',
@@ -55,12 +58,23 @@
           if (stored) captured[k] = stored;
         }
       });
+
+      // Persist seasonal codes from /discount/DIWALI20 (and promo data attrs).
+      var discountMatch = window.location.pathname.match(/^\/discount\/([^/?#]+)/i);
+      if (discountMatch && discountMatch[1]) {
+        sessionStorage.setItem('ps_coupon', decodeURIComponent(discountMatch[1]).toUpperCase());
+        hasNew = true;
+      }
+
       if (hasNew && Object.keys(captured).length > 0 && !sessionStorage.getItem('ps_utm_synced')) {
         sessionStorage.setItem('ps_utm_synced', 'true');
+        var attrs = Object.assign({}, captured);
+        var coupon = sessionStorage.getItem('ps_coupon');
+        if (coupon) attrs.discount_code = coupon;
         fetch('/cart/update.js', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({ attributes: captured })
+          body: JSON.stringify({ attributes: attrs })
         }).catch(function () {});
       }
       return captured;
@@ -69,6 +83,21 @@
     }
   }
   var utmState = captureUtms();
+
+  function storedCoupon() {
+    try {
+      return sessionStorage.getItem('ps_coupon') || '';
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function rememberCoupon(code) {
+    if (!code) return;
+    try {
+      sessionStorage.setItem('ps_coupon', String(code).toUpperCase());
+    } catch (e) {}
+  }
 
   function validGa4Id(value) {
     return /^G-[A-Z0-9]+$/i.test(value || '');
@@ -462,6 +491,25 @@
       sessionStorage.removeItem('projectSkinAccountEvent');
       send(accountEvent, { method: 'Shopify customer account' }, { standard: false });
     }
+
+    // Skin Twin launch / scan landers are lead intent.
+    if (
+      page.path &&
+      (/\/pages\/start-skin-twin/i.test(page.path) ||
+        (/\/pages\/skin-profile/i.test(page.path) && /[?&]go=scan(?:&|$)/i.test(window.location.search)))
+    ) {
+      send('generate_lead', {
+        lead_source: 'skin_twin',
+        form_name: 'skin_twin_landing',
+        page_path: page.path
+      }, { standard: false });
+    }
+
+    // First visible Diwali / promo slide (in case slider event already fired before boot).
+    var firstPromo = document.querySelector(
+      '.ps-promo-banner__slide[data-ps-promotion-id]:not([hidden])[aria-hidden="false"], .ps-promo-banner__slide[data-ps-promotion-id]:not([hidden])'
+    );
+    if (firstPromo) trackPromoView(firstPromo);
   }
 
   function mergeAddedItems(items) {
@@ -525,6 +573,94 @@
     debug('Fetch instrumentation is unavailable in this browser.');
   }
 
+  function promotionFromSlide(slide) {
+    if (!slide || !slide.dataset) return null;
+    var promotionId = slide.dataset.psPromotionId || slide.dataset.heroPalette || '';
+    if (!promotionId) return null;
+    return {
+      promotion_id: String(promotionId),
+      promotion_name: slide.dataset.psPromotionName || slide.dataset.heroPalette || 'Promo banner',
+      creative_name: slide.dataset.psCreativeName || slide.dataset.heroPalette || '',
+      creative_slot: slide.dataset.psCreativeSlot || 'home_hero',
+      coupon: slide.dataset.psPromotionCoupon || ''
+    };
+  }
+
+  function promotionPayload(promo) {
+    return {
+      creative_name: promo.creative_name,
+      creative_slot: promo.creative_slot,
+      promotion_id: promo.promotion_id,
+      promotion_name: promo.promotion_name,
+      items: []
+    };
+  }
+
+  function trackPromoView(slide) {
+    var promo = promotionFromSlide(slide);
+    if (!promo) return;
+    var key = promo.promotion_id + '|' + promo.creative_name;
+    if (viewedPromotions[key]) return;
+    viewedPromotions[key] = true;
+    if (promo.coupon) rememberCoupon(promo.coupon);
+    send('view_promotion', promotionPayload(promo), { standard: true });
+  }
+
+  function trackPromoSelect(slide) {
+    var promo = promotionFromSlide(slide);
+    if (!promo) return;
+    var key = promo.promotion_id + '|' + promo.creative_name;
+    if (selectedPromotions[key]) return;
+    selectedPromotions[key] = true;
+    if (promo.coupon) rememberCoupon(promo.coupon);
+    send('select_promotion', promotionPayload(promo), { standard: true });
+  }
+
+  function beginCheckoutFromCart(source) {
+    if (Date.now() - lastCheckoutAt <= 1500) return;
+    lastCheckoutAt = Date.now();
+    var payload = ecommercePayload(cartState.items, cartState.value);
+    var coupon = storedCoupon();
+    if (coupon) payload.coupon = coupon;
+    if (source) payload.checkout_source = source;
+    send('begin_checkout', payload, { standard: true });
+  }
+
+  function purchaseFromFlexy() {
+    // Shopify Google & YouTube / custom pixel owns purchase — avoid doubles.
+    if (mode === 'shopify') {
+      send('flexype_order_complete', {
+        value: cartState.value,
+        currency: currency,
+        coupon: storedCoupon() || undefined,
+        item_count: cartState.items.length
+      }, { standard: false });
+      clarityUpgrade('purchase');
+      return;
+    }
+
+    if (Date.now() - lastFlexyPurchaseAt < 5000) return;
+    lastFlexyPurchaseAt = Date.now();
+
+    var dedupeKey = 'ps_flexy_purchase_' + Math.round(cartState.value * 100) + '_' + cartState.items.map(function (item) {
+      return item.item_id + 'x' + item.quantity;
+    }).join('-');
+    try {
+      if (sessionStorage.getItem(dedupeKey)) return;
+      sessionStorage.setItem(dedupeKey, '1');
+    } catch (e) {}
+
+    var payload = ecommercePayload(cartState.items, cartState.value);
+    payload.transaction_id = 'flexy_' + Date.now();
+    var coupon = storedCoupon();
+    if (coupon) payload.coupon = coupon;
+    send('purchase', payload, { standard: true });
+  }
+
+  document.addEventListener('ps-promo:slide-change', function (event) {
+    trackPromoView(event.detail && event.detail.slide);
+  });
+
   document.addEventListener('click', function (event) {
     var cardLink = event.target.closest('[data-analytics-product-card] a[href*="/products/"]');
     if (cardLink) {
@@ -534,6 +670,12 @@
         selection.item_list_name = listName();
         send('select_item', selection, { standard: true });
       }
+    }
+
+    var promoLink = event.target.closest('[data-ps-promotion-link], [data-ps-promotion-id] a');
+    if (promoLink) {
+      var promoSlide = promoLink.closest('[data-ps-promotion-id]');
+      trackPromoSelect(promoSlide);
     }
 
     if (event.target.closest('[data-account-entry-open]')) {
@@ -555,9 +697,16 @@
       }, { standard: false });
     }
 
-    var skinSmart = event.target.closest('a[href*="/pages/skin-profile"], [data-skin-smart-cta], [data-ps-skin-scan]');
+    var skinSmart = event.target.closest(
+      'a[href*="/pages/skin-profile"], a[href*="/pages/start-skin-twin"], a[href*="scan.theprojectskin.com"], [data-skin-smart-cta], [data-ps-skin-scan]'
+    );
     if (skinSmart) {
       send('skin_analysis_click', { page_path: window.location.pathname }, { standard: false });
+      send('generate_lead', {
+        lead_source: 'skin_twin',
+        form_name: 'skin_twin_cta',
+        page_path: window.location.pathname
+      }, { standard: false });
       clarityUpgrade('skin_analysis');
     }
 
@@ -573,12 +722,20 @@
       }, { standard: false });
     }
 
+    var flexyBtn = event.target.closest('.flexy-btn, [data-flexy-type]');
+    if (flexyBtn) {
+      beginCheckoutFromCart(flexyBtn.getAttribute('data-flexy-type') === 'buynow' ? 'flexype_buynow' : 'flexype_checkout');
+    }
+
     var buyNow = event.target.closest('[data-pdp-buy-now], #flo-buy-now-button, [name="flo-buy-now-button"]');
-    if (buyNow && Date.now() - lastCheckoutAt > 1500) {
+    if (buyNow && !flexyBtn && Date.now() - lastCheckoutAt > 1500) {
       lastCheckoutAt = Date.now();
       var buyItems = page.product ? [page.product] : cartState.items;
       var buyValue = page.product ? Number(page.product.price) : cartState.value;
-      send('begin_checkout', ecommercePayload(buyItems, buyValue), { standard: true });
+      var buyPayload = ecommercePayload(buyItems, buyValue);
+      var buyCoupon = storedCoupon();
+      if (buyCoupon) buyPayload.coupon = buyCoupon;
+      send('begin_checkout', buyPayload, { standard: true });
     }
 
     var atcButton = event.target.closest(
@@ -591,9 +748,8 @@
     }
 
     var checkout = event.target.closest('[name="checkout"], [data-shopflo-checkout], a[href*="/checkout"]');
-    if (checkout && !buyNow && Date.now() - lastCheckoutAt > 1500) {
-      lastCheckoutAt = Date.now();
-      send('begin_checkout', ecommercePayload(cartState.items, cartState.value), { standard: true });
+    if (checkout && !buyNow && !flexyBtn) {
+      beginCheckoutFromCart('shopify_checkout');
     }
 
     var removeLink = event.target.closest('a[href*="/cart/change"]');
@@ -618,7 +774,12 @@
       sessionStorage.setItem('projectSkinAccountEvent', 'sign_up');
     }
 
-    if (action.indexOf('/contact') !== -1 && form.querySelector('[name="contact[email]"]')) {
+    if (form.id === 'ProjectSkinConsultation' || form.id === 'ProjectSkinConsultationPack') {
+      send('generate_lead', {
+        lead_source: 'consultation',
+        form_name: form.id
+      }, { standard: false });
+    } else if (action.indexOf('/contact') !== -1 && form.querySelector('[name="contact[email]"]')) {
       send('generate_lead', { lead_source: 'storefront_form', form_name: form.id || 'contact' }, { standard: false });
     }
 
@@ -627,25 +788,58 @@
     }
   });
 
+  // FlexyPe posts SUCCESS with no order id — capture cart before SDK clears it.
+  window.addEventListener('message', function (event) {
+    var raw = typeof event.data === 'string' ? event.data : '';
+    if (!raw || raw.indexOf('flexy-checkout-success') === -1) return;
+    purchaseFromFlexy();
+  });
+
   window.ProjectSkinAnalytics = {
     track: function (name, parameters) { send(name, parameters, { standard: false }); },
+    trackPromotionView: trackPromoView,
+    trackPromotionSelect: trackPromoSelect,
     status: function () {
       return {
         mode: mode,
         ready: ready,
         initialized: initialized,
         debug: Boolean(config.debug),
-        clarity: clarityReady()
+        clarity: clarityReady(),
+        coupon: storedCoupon() || null
       };
     }
   };
 
   configNode.dataset.analyticsStatus = 'active';
   maskSensitiveForms();
-  initializePrivacy();
-  whenClarityReady(applyClarityPageTags);
 
-  if (mode === 'shopify') {
-    sendInitialEvents();
-  }
+  // Boot privacy + initial page tags after LCP-friendly idle/interaction.
+  // Event listeners above stay registered immediately so ATC/checkout are never missed.
+  (function scheduleAnalyticsBoot() {
+    var booted = false;
+    function boot() {
+      if (booted) return;
+      booted = true;
+      initializePrivacy();
+      whenClarityReady(applyClarityPageTags);
+      if (mode === 'shopify') {
+        sendInitialEvents();
+      } else if (mode === 'ga4' || mode === 'gtm') {
+        // External tags only after consent resolves inside initializePrivacy.
+        // If privacy API is missing, do not auto-load vendors.
+      }
+    }
+    function onIdle(fn) {
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(fn, { timeout: 4000 });
+      } else {
+        window.setTimeout(fn, 2000);
+      }
+    }
+    onIdle(boot);
+    ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (evt) {
+      window.addEventListener(evt, boot, { once: true, passive: true });
+    });
+  })();
 })();

@@ -3,6 +3,41 @@
     "faq": {
       "type": "ps-editorial-page",
       "blocks": {
+        "b1": {
+          "type": "faq",
+          "settings": {
+            "question": "What is Project Skin?",
+            "answer": "Project Skin is an Indian next-generation skincare brand combining science-led formulations with intelligent personalisation. Our tagline is Next-Gen Skincare, Backed by Science. Personalised for your skin. Designed to evolve with it."
+          }
+        },
+        "b2": {
+          "type": "faq",
+          "settings": {
+            "question": "What is Project Skin's official website?",
+            "answer": "The official website is theprojectskin.com. That is the home of the Project Skin brand online."
+          }
+        },
+        "b3": {
+          "type": "faq",
+          "settings": {
+            "question": "Who owns Project Skin?",
+            "answer": "Project Skin is a brand of Nureya Beauty and Wellness Pvt. Ltd."
+          }
+        },
+        "b4": {
+          "type": "faq",
+          "settings": {
+            "question": "Is Project Skin a clinic?",
+            "answer": "No. Project Skin is a science-led skincare brand and online store, not a dermatology clinic or hospital. We offer products, education, AI skin analysis, and optional virtual dermatologist consultations — we do not operate a physical clinic."
+          }
+        },
+        "b5": {
+          "type": "faq",
+          "settings": {
+            "question": "What makes Project Skin different?",
+            "answer": "We combine advanced formulations engineered for Indian climate and skin with a Digital Skin Twin approach — AI-powered analysis, personalised recommendations, and progress tracking so routines can evolve as your skin changes."
+          }
+        },
         "f1": {
           "type": "faq",
           "settings": {
@@ -42,7 +77,7 @@
           "type": "faq",
           "settings": {
             "question": "Can I book a dermatologist consultation?",
-            "answer": "Yes. Request an appointment on the consultation page. You get a focused video conversation and a written routine summary — not a product pitch."
+            "answer": "Yes. Request an appointment on the consultation page. You get a focused video conversation and a written routine summary — not a product pitch. Consultations support the brand; Project Skin remains a skincare brand, not a clinic."
           }
         },
         "f7": {
@@ -60,23 +95,23 @@
           }
         }
       },
-      "block_order": ["f1", "f2", "f3", "f4", "f5", "f6", "f7", "f8"],
+      "block_order": ["b1", "b2", "b3", "b4", "b5", "f1", "f2", "f3", "f4", "f5", "f6", "f7", "f8"],
       "settings": {
         "route_key": "faq",
         "eyebrow": "Help",
         "heading": "Questions worth answering properly.",
-        "text": "Climate, barrier, SPF, and routine choices — answered in Project Skin’s literacy voice. For order help, contact support directly.",
+        "text": "Who we are, what we sell, and how Indian climate shapes routine choices — answered in Project Skin’s literacy voice. For order help, contact support directly.",
         "primary_label": "Contact us",
         "primary_link": "/pages/contact",
-        "secondary_label": "Book a consultation",
-        "secondary_link": "/pages/consultation",
+        "secondary_label": "About Project Skin",
+        "secondary_link": "/pages/about",
         "fallback_asset": "project-skin-consultation-hero.jpg",
-        "body_heading": "Read the short answers",
-        "body_text": "If your question is about what is happening on your skin, start with the concern pages. If it is about an order, we are one message away.",
+        "body_heading": "Brand answers first",
+        "body_text": "Project Skin is a brand of Nureya Beauty and Wellness Pvt. Ltd. The official website is theprojectskin.com. We are a skincare brand — not a clinic.",
         "faq_heading": "Frequently asked",
-        "faq_text": "Biology first. Logistics second.",
+        "faq_text": "Brand identity first. Skin biology next. Logistics last.",
         "cta_heading": "Still unsure?",
-        "cta_text": "A dermatologist conversation can untangle climate, history, and the next useful step.",
+        "cta_text": "A dermatologist conversation can untangle climate, history, and the next useful step — without turning Project Skin into a clinic.",
         "cta_label": "Request consultation",
         "cta_link": "/pages/consultation",
         "cta_secondary_label": "Browse concerns",

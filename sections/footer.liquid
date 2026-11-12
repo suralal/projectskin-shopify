@@ -1,8 +1,8 @@
 {% liquid
-  assign facebook_url = settings.social_facebook | default: 'https://www.facebook.com/share/1BS6aAnFib/?mibextid=wwXIfr'
+  assign facebook_url = settings.social_facebook | default: 'https://www.facebook.com/profile.php?id=61591806119409'
   assign linkedin_url = settings.social_linkedin | default: 'https://www.linkedin.com/company/nureya-beauty-and-wellness-pvt-ltd-skin/'
-  assign instagram_url = settings.social_instagram | default: 'https://www.instagram.com/projectskin.co?igsh=MTdyMnJvb2FleXAwdw=='
-  assign youtube_url = settings.social_youtube | default: 'https://youtube.com/@projectskin-co?si=-XU6Nrk8cOZx7eyg'
+  assign instagram_url = settings.social_instagram | default: 'https://www.instagram.com/projectskin.co/'
+  assign youtube_url = settings.social_youtube | default: 'https://www.youtube.com/@projectskin-co'
   
   assign whatsapp_url = section.settings.whatsapp_url
   if whatsapp_url == blank
@@ -42,6 +42,12 @@
               class="ps-footer-logo-img"
             >
           </a>
+        </div>
+
+        <div class="ps-footer-brand-copy">
+          <p class="ps-footer-brand-name">{{ section.settings.brand_name | default: 'Project Skin' }}</p>
+          <p class="ps-footer-brand-tagline">{{ section.settings.brand_tagline | default: 'Next-Gen Skincare, Backed by Science.' }}</p>
+          <p class="ps-footer-brand-legal">{{ section.settings.brand_legal | default: 'A brand of Nureya Beauty and Wellness Pvt. Ltd. Official website: theprojectskin.com' }}</p>
         </div>
         
         <div class="ps-footer-socials" aria-label="Social media links">
@@ -156,7 +162,7 @@
       <div class="ps-footer-bottom">
         <div class="ps-footer-bottom-inner">
           <p class="ps-footer-copyright">
-            {{ section.settings.copyright_text | default: 'Copyright © 2026 Nureya Beauty and Wellness Pvt Limited' }}
+            {{ section.settings.copyright_text | default: 'Copyright © 2026 Nureya Beauty and Wellness Pvt. Ltd. | theprojectskin.com' }}
           </p>
         </div>
       </div>
@@ -227,6 +233,33 @@
   }
 
   /* Social Icons */
+  .ps-footer-brand-copy {
+    margin: 0 0 20px;
+    max-width: 280px;
+  }
+
+  .ps-footer-brand-name {
+    margin: 0 0 6px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: #FFFFFF !important;
+  }
+
+  .ps-footer-brand-tagline {
+    margin: 0 0 8px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.88) !important;
+  }
+
+  .ps-footer-brand-legal {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.62) !important;
+  }
+
   .ps-footer-socials {
     display: flex;
     align-items: center;
@@ -460,8 +493,13 @@
     { "type": "text", "id": "whatsapp_label", "label": "WhatsApp label", "default": "WhatsApp" },
     { "type": "url", "id": "whatsapp_url", "label": "WhatsApp link" },
 
+    { "type": "header", "content": "Brand identity" },
+    { "type": "text", "id": "brand_name", "label": "Brand name", "default": "Project Skin" },
+    { "type": "text", "id": "brand_tagline", "label": "Primary tagline", "default": "Next-Gen Skincare, Backed by Science." },
+    { "type": "textarea", "id": "brand_legal", "label": "Legal + official domain", "default": "A brand of Nureya Beauty and Wellness Pvt. Ltd. Official website: theprojectskin.com" },
+
     { "type": "header", "content": "Bottom Bar & WhatsApp Widget" },
-    { "type": "text", "id": "copyright_text", "label": "Copyright text", "default": "Copyright © 2026 Nureya Beauty and Wellness Pvt Limited" },
+    { "type": "text", "id": "copyright_text", "label": "Copyright text", "default": "Copyright © 2026 Nureya Beauty and Wellness Pvt. Ltd. | theprojectskin.com" },
     { "type": "checkbox", "id": "show_whatsapp_widget", "label": "Show floating WhatsApp button", "default": true }
   ],
   "presets": [{ "name": "Footer" }]

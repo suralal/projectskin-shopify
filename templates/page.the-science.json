@@ -3,13 +3,13 @@
     "hero": {
       "type": "project-skin-science-hero",
       "settings": {
-        "eyebrow": "Education is the product",
-        "heading": "Skin absorbs everything.\nTreat it like biology.",
-        "text": "We sell literacy first, formulations second. Understand the mechanism, the concentration, and the Indian-skin context — then choose the right product.",
+        "eyebrow": "Backed by Science",
+        "heading": "Science-led formulations.\nBuilt for Indian skin.",
+        "text": "Project Skin connects evidence-led ingredients and efficacious concentrations with intelligent personalisation — so routines can evolve as your skin changes. Literacy first, formulations second.",
         "primary_label": "Explore ingredients",
         "primary_link": "/pages/ingredients",
-        "secondary_label": "Speak to a dermatologist",
-        "secondary_link": "/pages/consultation"
+        "secondary_label": "Meet Digital Skin Twin",
+        "secondary_link": "/pages/skin-profile"
       }
     },
     "purpose": {
@@ -155,37 +155,7 @@
             "heading": "Acne",
             "text": "Congestion, oil, and barrier stress — not a cleanliness problem.",
             "link": "/pages/acne",
-            "link_label": "Read the concern"
-          }
-        },
-        "pigmentation": {
-          "type": "concern",
-          "settings": {
-            "eyebrow": "Concern",
-            "heading": "Pigmentation",
-            "text": "Melanin memory after inflammation and UV — not a scrub problem.",
-            "link": "/pages/pigmentation",
-            "link_label": "Read the concern"
-          }
-        },
-        "barrier": {
-          "type": "concern",
-          "settings": {
-            "eyebrow": "Concern",
-            "heading": "Barrier",
-            "text": "When cream fails, the lipid layer is usually the real issue.",
-            "link": "/pages/barrier",
-            "link_label": "Read the concern"
-          }
-        },
-        "spf": {
-          "type": "concern",
-          "settings": {
-            "eyebrow": "Concern",
-            "heading": "Daily SPF",
-            "text": "In India, photoprotection is structural — not seasonal.",
-            "link": "/pages/daily-spf",
-            "link_label": "Read the concern"
+            "link_label": "Shop acne care"
           }
         }
       },
@@ -260,16 +230,16 @@
           "type": "capability",
           "settings": {
             "mode": "digital_twin",
-            "tab_label": "Digital Twin",
+            "tab_label": "Digital Skin Twin",
             "tab_hint": "Organize visible signals",
-            "eyebrow": "Understand before you add",
-            "heading": "A living profile of your skin context",
-            "text": "A guided scan organizes visible concerns alongside the context you provide. It creates a reusable cosmetic skincare baseline; it does not replace medical diagnosis.",
-            "feature_1": "Organizes visible acne, pigmentation, texture and barrier cues",
-            "feature_2": "Adds climate, routine and lifestyle context",
-            "feature_3": "Creates a consistent baseline for future check-ins",
-            "button_label": "Start with a consultation",
-            "button_link": "/pages/consultation"
+            "eyebrow": "Your skin changes. Your skincare should too.",
+            "heading": "Meet Your Digital Skin Twin",
+            "text": "Discover a smarter approach to skincare through AI-powered skin analysis, personalised recommendations and ongoing progress tracking. Live today: guided skin analysis and product matching. Weekly tracking and deeper progress tools continue to expand — this is cosmetic guidance, not a medical diagnosis.",
+            "feature_1": "AI-powered skin analysis for visible concerns",
+            "feature_2": "Personalised routine and product recommendations",
+            "feature_3": "Progress tracking that evolves with your skin",
+            "button_label": "Start skin analysis",
+            "button_link": "/pages/skin-profile?go=scan"
           }
         },
         "recommend": {
@@ -323,9 +293,9 @@
       },
       "block_order": ["twin", "recommend", "routine", "progress"],
       "settings": {
-        "eyebrow": "One connected skin ecosystem",
-        "heading": "From signal to smarter routine",
-        "text": "Project Skin connects analysis, product matching and daily adherence so recommendations can become more relevant over time."
+        "eyebrow": "Technology identity",
+        "heading": "Meet Your Digital Skin Twin",
+        "text": "Your skin changes. Your skincare should too. Discover a smarter approach to skincare through AI-powered skin analysis, personalised recommendations and ongoing progress tracking."
       }
     },
     "quote": {
@@ -398,8 +368,8 @@
       "block_order": ["scope", "privacy", "human"],
       "settings": {
         "eyebrow": "What we stand for",
-        "heading": "Science you can feel. Claims you can defend.",
-        "text": "<p>Project Skin exists to help India take skincare seriously — honest, fact-based, clinically informed solutions for Indian skin, climate, and lifestyles.</p>",
+        "heading": "Next-Gen Skincare, Backed by Science.",
+        "text": "<p>Project Skin is an Indian science-led skincare brand of Nureya Beauty and Wellness Pvt. Ltd. Official website: theprojectskin.com. We exist to help India take skincare seriously — honest, fact-based, clinically informed solutions for Indian skin, climate, and lifestyles.</p>",
         "cta_label": "Browse the ingredient library",
         "cta_link": "/pages/ingredients",
         "secondary_label": "Read our philosophy",

@@ -229,16 +229,9 @@
           <button class="pdp-atc" type="submit" data-product-submit data-add-label="{{ section.settings.add_label | escape }}" {% unless current_variant.available %}disabled{% endunless %}>{% if current_variant.available %}{{ section.settings.add_label }} - {{ display_price }}{% else %}Sold out{% endif %}</button>
         </div>
         {% if section.settings.show_dynamic_checkout %}
-          <button
-            class="pdp-buy-now shopify-payment-button__button shopify-payment-button__button--unbranded"
-            type="button"
-            id="flo-buy-now-button"
-            name="flo-buy-now-button"
-            data-pdp-buy-now
-            onclick="if(typeof handleFloBuyNowBtn==='function'){handleFloBuyNowBtn(event);return false;}"
-          >
-            Buy it now
-          </button>
+          <div class="pdp-flexy-buynow">
+            {% render 'flexype-button', type: 'buynow' %}
+          </div>
         {% endif %}
         {% if section.settings.shipping_text != blank or section.settings.returns_text != blank %}
           <ul class="pdp-policy-list" role="list">

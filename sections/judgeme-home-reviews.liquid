@@ -35,11 +35,18 @@
           <span class="ps-home-reviews-aggregate__dot" aria-hidden="true">·</span>
           <span data-aggregate-count>{{ display_count }} verified reviews</span>
           <span class="ps-home-reviews-aggregate__dot" aria-hidden="true">·</span>
+{% if section.settings.write_product != blank %}
+  {% assign write_review_product_id = section.settings.write_product.id %}
+{% elsif all_products['5-niacinamide-serum-acne-prone-skin'] != blank %}
+  {% assign write_review_product_id = all_products['5-niacinamide-serum-acne-prone-skin'].id %}
+{% else %}
+  {% assign write_review_product_id = '' %}
+{% endif %}
           <button
             type="button"
             class="ps-home-reviews-aggregate__write"
             data-write-review-trigger
-            data-fallback-url="https://api.judge.me/storefront_reviews/new?shop_domain={{ shop.permanent_domain | default: 'q9wi15-80.myshopify.com' }}&platform=shopify"
+            {% if write_review_product_id != blank %}data-product-id="{{ write_review_product_id }}"{% endif %}
             aria-label="Write a verified review"
           >
             Write a review
@@ -319,6 +326,7 @@
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "What customers see" },
     { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Results You Can See" },
     { "type": "richtext", "id": "description", "label": "Description", "default": "<p>Texture, climate, and consistency — from people building the same routine.</p>" },
+    { "type": "product", "id": "write_product", "label": "Product for Write a review" },
     { "type": "range", "id": "padding_top", "label": "Top padding", "min": 20, "max": 140, "step": 4, "unit": "px", "default": 72 },
     { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 20, "max": 140, "step": 4, "unit": "px", "default": 72 }
   ],

@@ -22,14 +22,24 @@
 
       <div class="ps-promo-banner__board">
         <div class="ps-promo-banner__track" data-ps-track>
+          {% assign ps_lcp_mobile_set = false %}
+          {% assign ps_lcp_desktop_set = false %}
           {% for block in section.blocks %}
             {% liquid
               assign fallback_mobile_asset = blank
-              assign fallback_width = 3200
-              assign fallback_height = 851
+              assign fallback_width = 3840
+              assign fallback_height = 1022
               case block.settings.fallback_banner
                 when 'clear_seal'
-                  assign fallback_asset = 'project-skin-hero-clear-seal.jpg'
+                  assign fallback_asset = 'project-skin-hero-clear-seal.png'
+                  assign fallback_mobile_asset = 'project-skin-hero-clear-seal-mobile.jpg'
+                  assign fallback_width = 3840
+                  assign fallback_height = 1022
+                when 'banner_1'
+                  assign fallback_asset = 'project-skin-hero-sunscreen-desktop.png'
+                  assign fallback_mobile_asset = 'project-skin-hero-sunscreen-mobile.jpg'
+                  assign fallback_width = 3840
+                  assign fallback_height = 1022
                 when 'banner_2'
                   assign fallback_asset = 'project-skin-hero-2.jpg'
                 when 'banner_3'
@@ -45,33 +55,47 @@
                   assign fallback_mobile_asset = 'project-skin-hero-clearer-mobile.png'
                 when 'banner_5'
                   assign fallback_asset = 'project-skin-hero-5.jpg'
+                  assign fallback_mobile_asset = 'project-skin-hero-clear-seal-mobile.jpg'
+                  assign fallback_width = 1600
+                  assign fallback_height = 436
                 when 'banner_6'
                   assign fallback_asset = 'project-skin-hero-active-boba-desktop.png'
-                  assign fallback_mobile_asset = 'project-skin-hero-active-boba-mobile.png'
-                  assign fallback_width = 3200
-                  assign fallback_height = 865
+                  assign fallback_mobile_asset = 'project-skin-hero-active-boba-mobile.jpg'
+                  assign fallback_width = 3840
+                  assign fallback_height = 1022
                 when 'banner_kit'
                   assign fallback_asset = 'project-skin-hero-kit-desktop.png'
                   assign fallback_mobile_asset = 'project-skin-hero-kit-mobile.png'
-                  assign fallback_width = 3200
-                  assign fallback_height = 851
+                  assign fallback_width = 3840
+                  assign fallback_height = 1022
+                when 'banner_analytics'
+                  assign fallback_asset = 'project-skin-hero-analytics-desktop.png'
+                  assign fallback_mobile_asset = 'project-skin-hero-analytics-mobile.jpg'
+                  assign fallback_width = 3840
+                  assign fallback_height = 1022
                 when 'banner_ganesh'
                   assign fallback_asset = 'project-skin-hero-ganesh-desktop.png'
                   assign fallback_mobile_asset = 'project-skin-hero-ganesh-mobile.png'
                   assign fallback_width = 3200
                   assign fallback_height = 892
+                when 'banner_navratri'
+                  assign fallback_asset = 'project-skin-hero-navratri-desktop.jpg'
+                  assign fallback_mobile_asset = 'project-skin-hero-navratri-mobile.jpg'
+                  assign fallback_width = 3200
+                  assign fallback_height = 851
+                when 'banner_diwali'
+                  assign fallback_asset = 'project-skin-hero-diwali-desktop.png'
+                  assign fallback_mobile_asset = 'project-skin-hero-diwali-desktop.png'
+                  assign fallback_width = 2158
+                  assign fallback_height = 729
                 when 'scan_track_adapt'
-                  assign fallback_asset = 'project-skin-banner-3.jpg'
+                  assign fallback_asset = 'project-skin-hero-analytics-desktop.png'
+                  assign fallback_mobile_asset = 'project-skin-hero-analytics-mobile.jpg'
+                  assign fallback_width = 3840
+                  assign fallback_height = 1022
                 else
                   assign fallback_asset = 'project-skin-hero-1.jpg'
               endcase
-
-              assign image_loading = 'lazy'
-              assign image_priority = 'auto'
-              if forloop.first
-                assign image_loading = 'eager'
-                assign image_priority = 'high'
-              endif
 
               assign hero_palette = block.settings.palette | default: 'auto'
               if hero_palette == 'auto'
@@ -94,8 +118,14 @@
                     assign hero_palette = 'active-boba'
                   when 'banner_kit'
                     assign hero_palette = 'neutral'
+                  when 'banner_analytics'
+                    assign hero_palette = 'scan'
                   when 'banner_ganesh'
                     assign hero_palette = 'neutral'
+                  when 'banner_navratri'
+                    assign hero_palette = 'neutral'
+                  when 'banner_diwali'
+                    assign hero_palette = 'diwali'
                   when 'scan_track_adapt'
                     assign hero_palette = 'scan'
                   else
@@ -133,10 +163,16 @@
                     assign hero_product = all_products['active-boba-encapsulated-cream-acne-prone-skin']
                   when 'banner_kit'
                     assign hero_product = all_products['project-skin-complete-4-step-skincare-routine-kit']
+                  when 'banner_analytics'
+                    assign cta_url = '/pages/skin-profile'
                   when 'banner_ganesh'
                     assign cta_url = '/discount/MODAK15'
+                  when 'banner_navratri'
+                    assign cta_url = '/discount/SKIN50'
+                  when 'banner_diwali'
+                    assign cta_url = '/discount/DIWALI20?redirect=/collections/all'
                   when 'scan_track_adapt'
-                    assign cta_url = '/pages/the-science'
+                    assign cta_url = '/pages/skin-profile'
                   else
                     assign cta_url = routes.all_products_collection_url
                 endcase
@@ -161,41 +197,124 @@
               if block.settings.image == blank and fallback_mobile_asset != blank
                 assign has_responsive_fallback = true
               endif
+              assign slide_viewport = block.settings.viewport | default: 'all'
+              assign mobile_only = false
+              assign desktop_only = false
+              if slide_viewport == 'mobile'
+                assign mobile_only = true
+              elsif slide_viewport == 'desktop'
+                assign desktop_only = true
+              endif
+
+              comment
+                LCP priority by first *visible* slide per viewport (not DOM order).
+                Mobile skips desktop-only; desktop skips mobile-only.
+              endcomment
+              assign is_lcp_mobile = false
+              assign is_lcp_desktop = false
+              unless desktop_only
+                unless ps_lcp_mobile_set
+                  assign is_lcp_mobile = true
+                  assign ps_lcp_mobile_set = true
+                endunless
+              endunless
+              unless mobile_only
+                unless ps_lcp_desktop_set
+                  assign is_lcp_desktop = true
+                  assign ps_lcp_desktop_set = true
+                endunless
+              endunless
+
+              assign image_loading = 'lazy'
+              assign image_priority = 'auto'
+              if is_lcp_mobile or is_lcp_desktop
+                assign image_loading = 'eager'
+                assign image_priority = 'high'
+              endif
             %}
+            {%- liquid
+              assign promo_id = block.settings.fallback_banner | default: block.id
+              assign promo_name = image_alt | default: hero_palette | default: 'Promo banner'
+              assign promo_creative = hero_palette | default: 'hero'
+              assign promo_coupon = block.settings.offer_code | strip
+              if block.settings.fallback_banner == 'banner_diwali'
+                assign promo_id = 'diwali_20'
+                assign promo_name = 'Diwali Glow Sale · 20% off'
+                assign promo_creative = 'diwali_desktop_original'
+                if mobile_only
+                  assign promo_creative = 'diwali_mobile_original'
+                endif
+                if promo_coupon == blank
+                  assign promo_coupon = 'DIWALI20'
+                endif
+              endif
+            -%}
             <article
               class="ps-promo-banner__slide{% if has_copy %} ps-promo-banner__slide--split{% endif %}{% if has_responsive_fallback %} ps-promo-banner__slide--responsive{% endif %}"
               data-ps-slide
+              {% if mobile_only %}data-ps-mobile-only="true"{% endif %}
+              {% if desktop_only %}data-ps-desktop-only="true"{% endif %}
               data-hero-palette="{{ hero_palette }}"
-              aria-hidden="{% unless forloop.first %}true{% else %}false{% endunless %}"
+              data-ps-promotion-id="{{ promo_id | escape }}"
+              data-ps-promotion-name="{{ promo_name | escape }}"
+              data-ps-creative-name="{{ promo_creative | escape }}"
+              data-ps-creative-slot="home_hero"
+              {% if promo_coupon != blank %}data-ps-promotion-coupon="{{ promo_coupon | escape }}"{% endif %}
+              aria-hidden="{% if is_lcp_mobile or is_lcp_desktop %}false{% else %}true{% endif %}"
               {{ block.shopify_attributes }}
             >
-              <a class="ps-promo-banner__media" href="{{ cta_url }}"{% if has_copy %} tabindex="-1" aria-hidden="true"{% endif %}>
+              <a class="ps-promo-banner__media" href="{{ cta_url }}" data-ps-promotion-link{% if has_copy %} tabindex="-1" aria-hidden="true"{% endif %}>
                 {% if has_responsive_fallback %}
-                  {%- comment -%}
-                    Source packshots are 3200px wide (desktop) and 1080px (mobile)
-                    but the slide never renders wider than ~1180 CSS px. Without a
-                    width parameter Shopify serves the full 3200px file — this is
-                    the LCP element on the homepage, so it is sized explicitly.
-                  {%- endcomment -%}
                   {%- assign hero_desktop = fallback_asset | asset_url -%}
                   {%- assign hero_mobile = fallback_mobile_asset | asset_url -%}
-                  <picture>
-                    <source
-                      media="(max-width: 989px)"
-                      srcset="{{ hero_mobile }}"
-                    >
+                  {%- if mobile_only -%}
+                    {%- assign mobile_w = 1448 -%}
+                    {%- assign mobile_h = 1086 -%}
+                    {%- if block.settings.fallback_banner == 'banner_diwali' -%}
+                      {%- assign mobile_w = 2158 -%}
+                      {%- assign mobile_h = 729 -%}
+                    {%- endif -%}
                     <img
-                      src="{{ hero_desktop }}&width=1600"
-                      srcset="{{ hero_desktop }}&width=1280 1280w, {{ hero_desktop }}&width=1600 1600w, {{ hero_desktop }}&width=1920 1920w, {{ hero_desktop }}&width=2400 2400w"
-                      sizes="(min-width: 1280px) 1180px, calc(100vw - 48px)"
-                      width="1620"
-                      height="1215"
+                      src="{{ hero_mobile }}"
+                      width="{{ mobile_w }}"
+                      height="{{ mobile_h }}"
                       loading="{{ image_loading }}"
                       decoding="{% if image_priority == 'high' %}sync{% else %}async{% endif %}"
                       {% if image_priority != 'auto' %}fetchpriority="{{ image_priority }}"{% endif %}
                       alt="{{ image_alt | escape }}"
                     >
-                  </picture>
+                  {%- elsif desktop_only -%}
+                    {%- comment -%}
+                      No real src in HTML — mobile must not download desktop-only heroes.
+                      purity-home.js hydrates these on desktop viewports.
+                    {%- endcomment -%}
+                    <img
+                      src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                      data-ps-desktop-src="{{ hero_desktop }}"
+                      width="{{ fallback_width }}"
+                      height="{{ fallback_height }}"
+                      loading="lazy"
+                      decoding="async"
+                      alt="{{ image_alt | escape }}"
+                    >
+                  {%- else -%}
+                    <picture>
+                      <source
+                        media="(min-width: 990px)"
+                        srcset="{{ hero_desktop }}&width=1280 1280w, {{ hero_desktop }}&width=1600 1600w, {{ hero_desktop }}&width=1920 1920w"
+                        sizes="(min-width: 1280px) 1180px, calc(100vw - 48px)"
+                      >
+                      <img
+                        src="{{ hero_mobile }}"
+                        width="1448"
+                        height="1086"
+                        loading="{{ image_loading }}"
+                        decoding="{% if image_priority == 'high' %}sync{% else %}async{% endif %}"
+                        {% if image_priority != 'auto' %}fetchpriority="{{ image_priority }}"{% endif %}
+                        alt="{{ image_alt | escape }}"
+                      >
+                    </picture>
+                  {%- endif -%}
                 {% else %}
                   {% render 'purity-image', image: block.settings.image, fallback_asset: fallback_asset, fallback_width: 2400, fallback_height: 900, alt: image_alt, loading: image_loading, fetchpriority: image_priority, sizes: '(min-width: 1280px) 1180px, calc(100vw - 48px)' %}
                 {% endif %}
@@ -207,11 +326,7 @@
                     <p class="ps-promo-banner__eyebrow">{{ block.settings.eyebrow }}</p>
                   {% endif %}
                   {% if block.settings.heading != blank %}
-                    {% if forloop.first %}
-                      <h1 class="ps-promo-banner__heading">{{ block.settings.heading | newline_to_br }}</h1>
-                    {% else %}
-                      <h2 class="ps-promo-banner__heading">{{ block.settings.heading | newline_to_br }}</h2>
-                    {% endif %}
+                    <h2 class="ps-promo-banner__heading">{{ block.settings.heading | newline_to_br }}</h2>
                   {% endif %}
                   {% if block.settings.text != blank %}
                     <div class="ps-promo-banner__text">{{ block.settings.text }}</div>
@@ -219,16 +334,13 @@
                   {% if block.settings.offer_code != blank %}
                     <p class="ps-promo-banner__code">Code: <strong>{{ block.settings.offer_code }}</strong></p>
                   {% endif %}
-                  <a class="ps-promo-banner__cta" href="{{ cta_url }}">{{ cta_label }}</a>
+                  <a class="ps-promo-banner__cta" href="{{ cta_url }}" data-ps-promotion-link>{{ cta_label }}</a>
                 </div>
               {% else %}
-                {% if forloop.first %}<h1 class="visually-hidden">{{ image_alt }}</h1>{% endif %}
                 {%- comment -%}
-                  The floating price pill used to sit here. On every slide it
-                  landed on the product itself, and it duplicated a SHOP NOW
-                  already baked into the artwork. The whole media area is the
-                  link instead, so the banner stays tappable and reachable by
-                  keyboard without covering the image.
+                  Page H1 lives in the Brand identity section (SEO plan).
+                  Banner slides stay image-led — no competing H1 here.
+                  The whole media area is the link so the banner stays tappable.
                 {%- endcomment -%}
               {% endif %}
             </article>
@@ -245,7 +357,15 @@
       {% if section.blocks.size > 1 %}
         <div class="ps-promo-banner__dots" role="tablist" aria-label="Banner slides">
           {% for block in section.blocks %}
-            <button class="ps-promo-banner__dot{% if forloop.first %} is-active{% endif %}" type="button" data-ps-dot aria-label="Go to slide {{ forloop.index }}"></button>
+            {% assign dot_viewport = block.settings.viewport | default: 'all' %}
+            <button
+              class="ps-promo-banner__dot{% if forloop.first %} is-active{% endif %}"
+              type="button"
+              data-ps-dot
+              {% if dot_viewport == 'mobile' %}data-ps-mobile-only="true"{% endif %}
+              {% if dot_viewport == 'desktop' %}data-ps-desktop-only="true"{% endif %}
+              aria-label="Go to slide {{ forloop.index }}"
+            ></button>
           {% endfor %}
         </div>
       {% endif %}
@@ -285,9 +405,23 @@
           { "value": "banner_5", "label": "5 · Clean Seal (legacy)" },
           { "value": "banner_6", "label": "6 · Active Boba / Skinphy (desktop + mobile)" },
           { "value": "banner_kit", "label": "7 · Complete kit (desktop + mobile)" },
-          { "value": "banner_ganesh", "label": "8 · Ganesh Chaturthi · MODAK15 (desktop + mobile)" },
+          { "value": "banner_analytics", "label": "8 · Skincare analytics (desktop + mobile)" },
+          { "value": "banner_ganesh", "label": "9 · Ganesh Chaturthi · MODAK15 (desktop + mobile)" },
+          { "value": "banner_navratri", "label": "10 · Navratri · SKIN50 (desktop + mobile)" },
+          { "value": "banner_diwali", "label": "11 · Diwali Glow Sale · 20% off (desktop + mobile)" },
           { "value": "scan_track_adapt", "label": "Scan · Track · Adapt" }
         ] },
+        {
+          "type": "select",
+          "id": "viewport",
+          "label": "Show on",
+          "default": "all",
+          "options": [
+            { "value": "all", "label": "Desktop + mobile" },
+            { "value": "desktop", "label": "Desktop only" },
+            { "value": "mobile", "label": "Mobile only" }
+          ]
+        },
         { "type": "product", "id": "product", "label": "Shop product" },
         { "type": "text", "id": "image_alt", "label": "Image alt text" },
         { "type": "text", "id": "eyebrow", "label": "Eyebrow (split layout)" },
@@ -306,12 +440,13 @@
           { "value": "clean-seal", "label": "Clear Seal" },
           { "value": "active-boba", "label": "Active Boba" },
           { "value": "scan", "label": "Scan" },
-          { "value": "neutral", "label": "Neutral" }
+          { "value": "neutral", "label": "Neutral" },
+          { "value": "diwali", "label": "Diwali" }
         ] }
       ]
     }
   ],
-  "max_blocks": 8,
+  "max_blocks": 12,
   "presets": [{ "name": "Promo banner", "blocks": [{ "type": "slide" }] }]
 }
 {% endschema %}

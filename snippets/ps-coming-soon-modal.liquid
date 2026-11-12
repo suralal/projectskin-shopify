@@ -232,24 +232,43 @@
     color: #2c2a27;
   }
 
+  .ps-cs-modal__form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
   .ps-cs-modal__input-row {
     display: flex;
-    gap: 8px;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
   }
 
   .ps-cs-modal__input {
-    flex: 1;
-    min-width: 0;
-    height: 44px;
-    padding: 0 14px;
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 48px;
+    height: 48px;
+    margin: 0;
+    padding: 12px 16px;
     background: #ffffff;
-    border: 1px solid rgba(0, 0, 0, 0.14);
-    border-radius: 8px;
+    border: 1px solid rgba(0, 0, 0, 0.16);
+    border-radius: 10px;
     font-family: inherit;
-    font-size: 13px;
-    color: #111;
+    font-size: 16px;
+    line-height: 1.35;
+    color: #171714;
     outline: none;
     transition: border-color 160ms ease, box-shadow 160ms ease;
+  }
+
+  .ps-cs-modal__input::placeholder {
+    color: #8a867f;
+    opacity: 1;
   }
 
   .ps-cs-modal__input:focus {
@@ -258,14 +277,23 @@
   }
 
   .ps-cs-modal__submit {
-    height: 44px;
+    -webkit-appearance: none;
+    appearance: none;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 48px;
+    height: 48px;
+    margin: 0;
     padding: 0 20px;
     background: #252724;
     color: #ffffff;
     border: none;
-    border-radius: 8px;
+    border-radius: 10px;
     font-family: inherit;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -322,15 +350,26 @@
     border-color: rgba(0, 0, 0, 0.22);
   }
 
+  @media (min-width: 601px) {
+    .ps-cs-modal__input-row {
+      flex-direction: row;
+      align-items: stretch;
+    }
+    .ps-cs-modal__input {
+      flex: 1;
+      min-width: 0;
+      font-size: 15px;
+    }
+    .ps-cs-modal__submit {
+      width: auto;
+      flex: 0 0 auto;
+      padding: 0 22px;
+    }
+  }
+
   @media (max-width: 600px) {
     .ps-cs-modal__dialog {
       padding: 28px 20px 24px;
-    }
-    .ps-cs-modal__input-row {
-      flex-direction: column;
-    }
-    .ps-cs-modal__submit {
-      width: 100%;
     }
   }
 </style>
@@ -347,7 +386,7 @@
       analysis: {
         title: 'Skin Analysis & Report',
         subtitle: 'Digital Diagnostic Intake',
-        desc: 'Our digital skin analysis captures your facial signals, habits, and climate context to generate an evidence-backed skin report for your daily routine. This feature is currently in testing and launching soon.',
+        desc: 'Our digital skin analysis captures your facial signals, habits, and climate context to generate an evidence-backed skin report. It is live — start from Get Skin Smart or /pages/skin-profile.',
         icon: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><circle cx="12" cy="12" r="3"></circle><path d="M12 7v1"></path><path d="M12 16v1"></path><path d="M7 12h1"></path><path d="M16 12h1"></path></svg>'
       },
       routine: {
@@ -431,16 +470,22 @@
         return;
       }
 
-      // Live destinations — allow normal navigation
-      const liveLink = e.target.closest('a[href*="/pages/skin-profile"]');
+      // Live destinations — allow normal navigation (skin analysis is live)
+      const liveLink = e.target.closest(
+        'a[href*="/pages/skin-profile"], a[href*="scan.theprojectskin.com"]'
+      );
       if (liveLink) return;
 
-      const liveCard = e.target.closest('.ps-smart__card[data-feature="scan"]:not([data-coming-soon])');
+      const liveCard = e.target.closest(
+        '.ps-smart__card[data-feature="scan"]:not([data-coming-soon]), .ps-smart__step[data-feature="scan"]:not([data-coming-soon])'
+      );
       if (liveCard) return;
 
       // Check if click is inside or on a coming-soon card or link
       const target = e.target;
-      const card = target.closest('.ps-smart__card[data-coming-soon="true"], [data-coming-soon="true"]');
+      const card = target.closest(
+        '.ps-smart__card[data-coming-soon="true"], .ps-smart__step[data-coming-soon="true"], [data-coming-soon="true"]'
+      );
       const link = target.closest('a[href*="/pages/consultation"], a[href*="/pages/routine-finder"]');
 
       if (card) {

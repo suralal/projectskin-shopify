@@ -1,5 +1,6 @@
 {% comment %}
-  Get Skin Smart — three feature cards → dedicated landing pages.
+  Get Skin Smart — numbered journey steps (pastel panels + circular imagery).
+  Desktop: 3 soft cards. Mobile: stacked zigzag with labeled CTAs.
 {% endcomment %}
 <section
   class="ps-smart"
@@ -8,72 +9,116 @@
 >
   <div class="ps-smart__intro">
     {% if section.settings.heading != blank %}
-      <h2 class="ps-smart__heading">{{ section.settings.heading }}</h2>
+      {% liquid
+        assign heading_raw = section.settings.heading | strip
+        assign heading_parts = heading_raw | split: ' '
+        assign heading_last = heading_parts | last
+      %}
+      <h2 class="ps-smart__heading">
+        {%- for word in heading_parts -%}
+          {%- if forloop.last -%}
+            <span class="ps-smart__accent">{{ word }}</span>
+          {%- else -%}
+            {{ word }}{{ ' ' }}
+          {%- endif -%}
+        {%- endfor -%}
+      </h2>
     {% endif %}
     {% if section.settings.text != blank %}
       <p class="ps-smart__text">{{ section.settings.text }}</p>
     {% endif %}
-    {% if section.settings.explore_label != blank %}
-      {% if section.settings.explore_link != blank %}
-        <a class="ps-smart__explore" href="{{ section.settings.explore_link }}">{{ section.settings.explore_label }}</a>
-      {% else %}
-        <a class="ps-smart__explore" href="#SkinSmart-{{ section.id }}">{{ section.settings.explore_label }}</a>
-      {% endif %}
+    {% if section.settings.explore_label != blank and section.settings.explore_link != blank %}
+      <a class="ps-smart__explore" href="{{ section.settings.explore_link }}">{{ section.settings.explore_label }}</a>
     {% endif %}
   </div>
 
   {% if section.blocks.size > 0 %}
-    <div class="ps-smart__rail" data-smart-rail>
-      <div class="ps-smart__track">
-        {% for block in section.blocks %}
-          {% liquid
-            assign card_image = block.settings.image
-            assign fallback = 'ps-smart-consult.png'
-            assign focus = 'center'
-            case block.settings.fallback_image
-              when 'scan'
-                assign fallback = 'ps-smart-analysis-card.png'
-                assign focus = 'center'
-              when 'quiz'
-                assign fallback = 'ps-smart-routine-card.png'
-                assign focus = 'center'
-              when 'routine'
-                assign fallback = 'ps-smart-routine-card.png'
-                assign focus = 'center'
-              when 'philosophy'
-                assign fallback = 'project-skin-philosophy-people.jpg'
-              else
-                assign fallback = 'ps-smart-consult-card.png'
-                assign focus = 'center'
-            endcase
-            assign card_href = block.settings.link | default: '#'
-            assign is_live = false
-            if block.settings.fallback_image == 'scan' or card_href contains '/pages/skin-profile'
-              assign is_live = true
-            endif
-          %}
-          <article
-            class="ps-smart__card"
-            {{ block.shopify_attributes }}
-            {% unless is_live %}data-coming-soon="true"{% endunless %}
-            data-feature="{{ block.settings.fallback_image | default: 'consultation' }}"
-            data-feature-title="{{ block.settings.title | escape }}"
-            data-feature-desc="{{ block.settings.text | escape }}"
-          >
-            <a class="ps-smart__media ps-smart__media--{{ focus }}" href="{{ card_href }}" aria-label="{{ block.settings.title | escape }}"{% unless is_live %} data-coming-soon="true"{% endunless %}>
-              {% render 'purity-image',
-                image: card_image,
-                fallback_asset: fallback,
-                fallback_width: 880,
-                fallback_height: 1100,
-                alt: block.settings.title,
-                sizes: '(min-width: 990px) 32vw, 78vw',
-                loading: 'lazy'
-              %}
-              <span class="ps-smart__shade" aria-hidden="true"></span>
-            </a>
+    <ol class="ps-smart__steps">
+      {% for block in section.blocks %}
+        {% liquid
+          assign card_image = block.settings.image
+          assign fallback = 'ps-smart-consult-card.png'
+          assign tone = 'consult'
+          assign icon = 'chat'
+          case block.settings.fallback_image
+            when 'scan'
+              assign fallback = 'ps-smart-analysis-card.png'
+              assign tone = 'scan'
+              assign icon = 'chart'
+            when 'quiz'
+              assign fallback = 'ps-smart-routine-card.png'
+              assign tone = 'routine'
+              assign icon = 'bottles'
+            when 'routine'
+              assign fallback = 'ps-smart-routine-card.png'
+              assign tone = 'routine'
+              assign icon = 'bottles'
+            when 'philosophy'
+              assign fallback = 'project-skin-philosophy-people.jpg'
+              assign tone = 'consult'
+              assign icon = 'chat'
+            else
+              assign fallback = 'ps-smart-consult-card.png'
+              assign tone = 'consult'
+              assign icon = 'chat'
+          endcase
 
-            <div class="ps-smart__body">
+          assign card_href = block.settings.link | default: '#'
+          assign is_live = false
+          if block.settings.fallback_image == 'scan' or card_href contains '/pages/skin-profile'
+            assign is_live = true
+          endif
+
+          if forloop.index < 10
+            assign step_num = forloop.index | prepend: '0'
+          else
+            assign step_num = forloop.index
+          endif
+        %}
+        <li
+          class="ps-smart__step{% if forloop.index == 2 %} ps-smart__step--flip{% endif %}"
+          data-tone="{{ tone }}"
+          {{ block.shopify_attributes }}
+          {% unless is_live %}data-coming-soon="true"{% endunless %}
+          data-feature="{{ block.settings.fallback_image | default: 'consultation' }}"
+          data-feature-title="{{ block.settings.title | escape }}"
+          data-feature-desc="{{ block.settings.text | escape }}"
+        >
+          <div class="ps-smart__panel">
+            <div class="ps-smart__visual">
+              <a
+                class="ps-smart__avatar"
+                href="{{ card_href }}"
+                aria-label="{{ block.settings.title | escape }}"
+                {% unless is_live %}data-coming-soon="true"{% endunless %}
+              >
+                {% render 'purity-image',
+                  image: card_image,
+                  fallback_asset: fallback,
+                  fallback_width: 880,
+                  fallback_height: 1100,
+                  alt: block.settings.title,
+                  sizes: '(min-width: 990px) 18vw, 42vw',
+                  loading: 'lazy'
+                %}
+              </a>
+              <span class="ps-smart__icon" aria-hidden="true">
+                {% case icon %}
+                  {% when 'chart' %}
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V5M4 19h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M8 15v-4M12 15V8M16 15v-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                  {% when 'bottles' %}
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M8 3h3v3.2c0 .6-.2 1.1-.6 1.5L9.2 9v9.2A1.8 1.8 0 0 1 7.4 20H6.6A1.8 1.8 0 0 1 4.8 18.2V9l-1.2-1.3A2 2 0 0 1 3 6.2V3h3" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M15 4h4v2.4c0 .5-.2 1-.5 1.3L17.5 9v7.4A1.6 1.6 0 0 1 15.9 18h-.8a1.6 1.6 0 0 1-1.6-1.6V9l-1-1.3A1.8 1.8 0 0 1 12 6.4V4h3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+                  {% else %}
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M5 11.5c0-3.6 3.1-6.5 7-6.5s7 2.9 7 6.5-3.1 6.5-7 6.5c-.7 0-1.4-.1-2-.3L5.5 19l.8-2.7A6.3 6.3 0 0 1 5 11.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                {% endcase %}
+              </span>
+              {% if is_live %}
+                <span class="ps-smart__live">Live</span>
+              {% endif %}
+            </div>
+
+            <div class="ps-smart__copy">
+              <span class="ps-smart__num">{{ step_num }}</span>
               {% if block.settings.title != blank %}
                 <h3 class="ps-smart__title">
                   <a href="{{ card_href }}"{% unless is_live %} data-coming-soon="true"{% endunless %}>{{ block.settings.title }}</a>
@@ -83,20 +128,16 @@
                 <p class="ps-smart__desc">{{ block.settings.text }}</p>
               {% endif %}
               {% if block.settings.button_label != blank %}
-                <a class="ps-smart__cta" href="{{ card_href }}"{% unless is_live %} data-coming-soon="true"{% endunless %}>{{ block.settings.button_label }}</a>
+                <a class="ps-smart__cta" href="{{ card_href }}"{% unless is_live %} data-coming-soon="true"{% endunless %}>
+                  <span>{{ block.settings.button_label }}</span>
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
               {% endif %}
             </div>
-          </article>
-        {% endfor %}
-      </div>
-      {% if section.blocks.size > 1 %}
-        <div class="ps-smart__dots" role="tablist" aria-label="Feature cards">
-          {% for block in section.blocks %}
-            <button class="ps-smart__dot{% if forloop.first %} is-active{% endif %}" type="button" aria-label="Go to card {{ forloop.index }}" data-smart-dot="{{ forloop.index0 }}"></button>
-          {% endfor %}
-        </div>
-      {% endif %}
-    </div>
+          </div>
+        </li>
+      {% endfor %}
+    </ol>
   {% endif %}
 </section>
 
@@ -110,7 +151,8 @@
       "type": "text",
       "id": "heading",
       "label": "Heading",
-      "default": "Get skin smart"
+      "default": "Get skin smart",
+      "info": "Last word is accented in green."
     },
     {
       "type": "textarea",
@@ -121,13 +163,13 @@
     {
       "type": "text",
       "id": "explore_label",
-      "label": "Explore link label",
-      "default": "Explore"
+      "label": "Optional link label",
+      "info": "Only shows when a link is set. Leave blank to hide."
     },
     {
       "type": "url",
       "id": "explore_link",
-      "label": "Explore link"
+      "label": "Optional link URL"
     },
     {
       "type": "range",
@@ -153,30 +195,30 @@
   "blocks": [
     {
       "type": "card",
-      "name": "Feature card",
+      "name": "Feature step",
       "settings": [
         { "type": "image_picker", "id": "image", "label": "Image" },
         {
           "type": "select",
           "id": "fallback_image",
-          "label": "Fallback image",
+          "label": "Fallback image / tone",
           "options": [
-            { "value": "consultation", "label": "Consultation" },
-            { "value": "scan", "label": "Skin analysis" },
-            { "value": "quiz", "label": "Routine finder" },
-            { "value": "routine", "label": "Routine" },
+            { "value": "scan", "label": "Skin analysis (lavender)" },
+            { "value": "consultation", "label": "Consultation (mint)" },
+            { "value": "quiz", "label": "Routine finder (peach)" },
+            { "value": "routine", "label": "Routine (peach)" },
             { "value": "philosophy", "label": "People / philosophy" }
           ],
-          "default": "consultation"
+          "default": "scan"
         },
-        { "type": "text", "id": "title", "label": "Title", "default": "Dermatologist consultation" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Skin analysis & report" },
         {
           "type": "textarea",
           "id": "text",
           "label": "Description",
-          "default": "Book a guided conversation about recurring concerns and your current routine."
+          "default": "Capture your face signals, habits, and lifestyle — then get a comprehensive report for recommendations."
         },
-        { "type": "text", "id": "button_label", "label": "Button label", "default": "Book now" },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Get started" },
         { "type": "url", "id": "link", "label": "Link" }
       ]
     }
@@ -188,21 +230,21 @@
         {
           "type": "card",
           "settings": {
-            "fallback_image": "consultation",
-            "title": "Dermatologist consultation",
-            "text": "Book a guided conversation about recurring concerns and your current routine.",
-            "button_label": "Book now",
-            "link": "/pages/consultation"
+            "fallback_image": "scan",
+            "title": "Skin analysis & report",
+            "text": "Capture your face signals, habits, and lifestyle — then get a comprehensive report for recommendations.",
+            "button_label": "Get started",
+            "link": "/pages/skin-profile"
           }
         },
         {
           "type": "card",
           "settings": {
-            "fallback_image": "scan",
-            "title": "Skin analysis & report",
-            "text": "Capture your face signals, habits, and lifestyle — then get a comprehensive report for recommendations or your dermatologist.",
-            "button_label": "Get started",
-            "link": "/pages/skin-profile"
+            "fallback_image": "consultation",
+            "title": "Dermatologist consultation",
+            "text": "Book a guided conversation about recurring concerns and your current routine.",
+            "button_label": "Book now",
+            "link": "/pages/consultation"
           }
         },
         {

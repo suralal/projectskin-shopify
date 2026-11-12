@@ -1,8 +1,30 @@
 {% liquid
   assign default_brand_desc = 'Science-backed acne skincare engineered for Indian skin. Real active concentrations, lightweight barrier-first formulas, and dermatologist guidance.'
+  assign brand_tagline = 'Next-Gen Skincare, Backed by Science.'
+  assign brand_secondary = 'Personalised for your skin. Designed to evolve with it.'
+  assign homepage_seo_title = 'Project Skin | Next-Gen Skincare, Backed by Science'
+  assign homepage_seo_description = "Project Skin is an online Indian skincare brand of Nureya Beauty and Wellness Pvt. Ltd. Official website: theprojectskin.com. Next-Gen Skincare, Backed by Science."
 
   if request.page_type == 'index'
-    assign seo_title = 'Project Skin™ – Science-Backed Acne Skincare Online in India'
+    assign seo_title = homepage_seo_title
+    assign seo_description = homepage_seo_description
+    assign og_description = brand_secondary
+  elsif request.page_type == 'page' and page.handle == 'about'
+    assign seo_title = 'About Project Skin | Next-Gen Skincare, Backed by Science'
+    assign seo_description = "Project Skin is an Indian next-generation skincare brand of Nureya Beauty and Wellness Pvt. Ltd. Official website: theprojectskin.com. Personalised for your skin. Designed to evolve with it."
+    assign og_description = brand_secondary
+  elsif request.page_type == 'page' and page.handle == 'the-science'
+    assign seo_title = 'The Science | Next-Gen Skincare, Backed by Science | Project Skin'
+    assign seo_description = "Explore Project Skin's science-led formulations for Indian skin — evidence-led ingredients, efficacious concentrations, and intelligent personalisation via Digital Skin Twin."
+    assign og_description = brand_secondary
+  elsif request.page_type == 'page' and page.handle == 'skin-profile'
+    assign seo_title = 'Digital Skin Twin | AI Skin Analysis | Project Skin'
+    assign seo_description = "Meet Your Digital Skin Twin. Your skin changes. Your skincare should too. AI-powered skin analysis, personalised recommendations and ongoing progress tracking."
+    assign og_description = 'Your skin changes. Your skincare should too.'
+  elsif request.page_type == 'page' and page.handle == 'faq'
+    assign seo_title = 'FAQ | What is Project Skin? | Project Skin'
+    assign seo_description = "What is Project Skin? Who owns it? Is it a clinic? Official website theprojectskin.com — brand of Nureya Beauty and Wellness Pvt. Ltd. Plus routine and shipping answers."
+    assign og_description = brand_secondary
   elsif request.page_type == 'collection'
     if collection.handle == 'all' or collection.title == 'Products' or collection.title == blank
       assign seo_title = 'Targeted Acne Care & Barrier Formulations for Indian Skin | Project Skin'
@@ -62,8 +84,12 @@
     else
       assign seo_description = 'Science-led skincare education from Project Skin Journal — acne literacy, ingredients, seasons, and routines for Indian skin.'
     endif
-  else
+  elsif request.page_type != 'index' and seo_description == blank
     assign seo_description = page_description | default: shop.description | default: default_brand_desc | strip_html | strip_newlines | truncate: 160
+  endif
+
+  if og_description == blank
+    assign og_description = seo_description
   endif
 
   if request.page_type == 'article' and article and article.image
@@ -141,7 +167,7 @@
 <meta property="og:url" content="{{ canonical_url }}">
 <meta property="og:title" content="{{ seo_title | escape }}">
 <meta property="og:type" content="{{ og_type }}">
-{% if seo_description != blank %}<meta property="og:description" content="{{ seo_description | escape }}">{% endif %}
+{% if og_description != blank %}<meta property="og:description" content="{{ og_description | escape }}">{% endif %}
 {% if share_image %}
   <meta property="og:image" content="https:{{ share_image | image_url: width: 1200 }}">
   <meta property="og:image:width" content="1200">
@@ -159,5 +185,5 @@
 <!-- Twitter Card Metadata -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ seo_title | escape }}">
-{% if seo_description != blank %}<meta name="twitter:description" content="{{ seo_description | escape }}">{% endif %}
+{% if og_description != blank %}<meta name="twitter:description" content="{{ og_description | escape }}">{% endif %}
 {% if share_image %}<meta name="twitter:image" content="https:{{ share_image | image_url: width: 1200 }}">{% endif %}

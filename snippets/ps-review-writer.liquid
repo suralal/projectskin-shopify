@@ -1,0 +1,51 @@
+{% comment %}
+  In-site review writer bridge for Judge.me.
+  - Prefills logged-in customer email/name (Verified Buyer match without inbox hop)
+  - Never sends shoppers to an external Judge.me / email tab
+  - Shows an on-page fallback if the Judge.me modal fails to mount
+
+  Admin checklist (Judge.me dashboard — not theme):
+  1. Keep Verified Buyer ON
+  2. Enable on-site / modal write reviews
+  3. Review request emails: use one-tap magic links (not “reply to this email”)
+  4. Prefer WhatsApp/SMS review invites 7–14 days after delivery for India
+{% endcomment %}
+<script>
+  window.PS_REVIEW_WRITER = Object.assign({}, window.PS_REVIEW_WRITER || {}, {
+    shopDomain: {{ shop.permanent_domain | default: shop.domain | json }},
+    loggedIn: {% if customer %}true{% else %}false{% endif %},
+    email: {% if customer %}{{ customer.email | json }}{% else %}null{% endif %},
+    name: {% if customer %}{{ customer.name | default: customer.first_name | json }}{% else %}null{% endif %},
+    loginUrl: {{ routes.account_login_url | json }},
+    accountUrl: {{ routes.account_url | json }}
+  });
+</script>
+
+<dialog class="ps-review-fallback" id="PsReviewFallback" aria-labelledby="PsReviewFallbackTitle">
+  <form method="dialog" class="ps-review-fallback__panel">
+    <button type="submit" class="ps-review-fallback__close" value="cancel" aria-label="Close">×</button>
+    <p class="ps-review-fallback__eyebrow">Verified reviews</p>
+    <h2 id="PsReviewFallbackTitle">Write your review here</h2>
+    <p class="ps-review-fallback__lede">
+      Stay on this page — no email hop. Use the <strong>same email as your order</strong> so we can mark you as a Verified Buyer.
+    </p>
+
+    <div class="ps-review-fallback__hint" role="note">
+      {% if customer %}
+        You’re signed in as <strong>{{ customer.email }}</strong>. We’ll prefill that when the form opens.
+      {% else %}
+        Bought with us? <a href="{{ routes.account_login_url }}">Sign in</a> with your order email for the fastest verified review.
+      {% endif %}
+    </div>
+
+    <div class="ps-review-fallback__actions">
+      <button type="button" class="ps-review-fallback__primary" data-ps-review-retry>
+        Open review form
+      </button>
+      {% unless customer %}
+        <a class="ps-review-fallback__secondary" href="{{ routes.account_login_url }}">Sign in first</a>
+      {% endunless %}
+    </div>
+    <p class="ps-review-fallback__foot">Photos are optional. One honest note beats a perfect essay.</p>
+  </form>
+</dialog>

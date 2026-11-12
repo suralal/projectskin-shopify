@@ -1,0 +1,366 @@
+{% comment %}
+  Real People · Skin Journeys — concern tabs, stage progress, timeline, quote + metrics.
+{% endcomment %}
+
+{%- if section.blocks.size > 0 -%}
+<ps-skin-journeys
+  class="ps-journeys"
+  id="SkinJourneys-{{ section.id }}"
+  style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px; --ps-journeys-top: {{ section.settings.padding_top }}px; --ps-journeys-bottom: {{ section.settings.padding_bottom }}px;"
+  data-section-id="{{ section.id }}"
+>
+  <div class="ps-journeys__shell">
+    <div class="ps-journeys__intro">
+      {% if section.settings.eyebrow != blank %}
+        <p class="ps-journeys__eyebrow">{{ section.settings.eyebrow }}</p>
+      {% endif %}
+      {% if section.settings.heading != blank %}
+        <h2 class="ps-journeys__heading">{{ section.settings.heading | replace: '. ', '.<br>' }}</h2>
+      {% endif %}
+      {% if section.settings.text != blank %}
+        <p class="ps-journeys__text">{{ section.settings.text }}</p>
+      {% endif %}
+      {% if section.settings.cta_label != blank %}
+        <a class="ps-journeys__cta ps-journeys__cta--desk" href="{{ section.settings.cta_link | default: '#HomeReviews' }}">
+          {{ section.settings.cta_label }}
+          <span aria-hidden="true">→</span>
+        </a>
+      {% endif %}
+    </div>
+
+    {% if section.blocks.size > 1 %}
+      <div class="ps-journeys__tabs" role="tablist" aria-label="{{ section.settings.tabs_label | default: 'Skin concerns' | escape }}">
+        {% for block in section.blocks %}
+          {% assign tab_id = 'journey-tab-' | append: section.id | append: '-' | append: forloop.index0 %}
+          {% assign panel_id = 'journey-panel-' | append: section.id | append: '-' | append: forloop.index0 %}
+          <button
+            type="button"
+            class="ps-journeys__tab{% if forloop.first %} is-active{% endif %}"
+            role="tab"
+            id="{{ tab_id }}"
+            aria-controls="{{ panel_id }}"
+            aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+            tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
+            data-journey-tab
+            data-journey-index="{{ forloop.index0 }}"
+          >
+            {{ block.settings.concern | default: 'Journey' }}
+          </button>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% for block in section.blocks %}
+      {% liquid
+        assign panel_id = 'journey-panel-' | append: section.id | append: '-' | append: forloop.index0
+        assign tab_id = 'journey-tab-' | append: section.id | append: '-' | append: forloop.index0
+        assign is_first = forloop.first
+      %}
+      <div
+        class="ps-journeys__panel{% if is_first %} is-active{% endif %}"
+        id="{{ panel_id }}"
+        role="tabpanel"
+        {% if section.blocks.size > 1 %}aria-labelledby="{{ tab_id }}"{% endif %}
+        {% unless is_first %}hidden{% endunless %}
+        data-journey-panel
+        data-journey-index="{{ forloop.index0 }}"
+        {{ block.shopify_attributes }}
+      >
+        <div class="ps-journeys__progress">
+            <div class="ps-journeys__stages">
+              <svg class="ps-journeys__path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false" hidden>
+                <path class="ps-journeys__path-line" d="" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              {% for i in (1..3) %}
+                {% liquid
+                  case i
+                    when 1
+                      assign stage_image = block.settings.stage_1_image
+                      assign stage_label = block.settings.stage_1_label
+                      assign stage_caption = block.settings.stage_1_caption
+                      assign stage_fallback = 'ps-journey-stage-1.jpg'
+                    when 2
+                      assign stage_image = block.settings.stage_2_image
+                      assign stage_label = block.settings.stage_2_label
+                      assign stage_caption = block.settings.stage_2_caption
+                      assign stage_fallback = 'ps-journey-stage-2.jpg'
+                    else
+                      assign stage_image = block.settings.stage_3_image
+                      assign stage_label = block.settings.stage_3_label
+                      assign stage_caption = block.settings.stage_3_caption
+                      assign stage_fallback = 'ps-journey-stage-3.jpg'
+                  endcase
+                %}
+                <figure class="ps-journeys__stage-card" data-step="{{ i }}">
+                  <div class="ps-journeys__stage-media">
+                    {% render 'purity-image',
+                      image: stage_image,
+                      fallback_asset: stage_fallback,
+                      fallback_width: 900,
+                      fallback_height: 900,
+                      alt: stage_label,
+                      sizes: '(min-width: 1200px) 18vw, (min-width: 990px) 22vw, 58vw',
+                      loading: 'lazy',
+                      class: 'ps-journeys__stage-img'
+                    %}
+                    {% if stage_label != blank %}
+                      <span class="ps-journeys__stage-badge">{{ stage_label }}</span>
+                    {% endif %}
+                  </div>
+                  <span class="ps-journeys__stage-node" aria-hidden="true"></span>
+                  <figcaption class="ps-journeys__stage-caption">
+                    {% if stage_label != blank %}<strong>{{ stage_label }}</strong>{% endif %}
+                    {% if stage_caption != blank %}<span>{{ stage_caption }}</span>{% endif %}
+                  </figcaption>
+                </figure>
+                {% unless forloop.last %}
+                  <span class="ps-journeys__stage-arrow" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                {% endunless %}
+              {% endfor %}
+            </div>
+
+            <div class="ps-journeys__timeline" aria-label="Journey milestones">
+              {% if section.settings.summary_heading != blank %}
+                <h3 class="ps-journeys__summary">{{ section.settings.summary_heading }}</h3>
+              {% endif %}
+              <div class="ps-journeys__timeline-rail" aria-hidden="true">
+                <span class="ps-journeys__timeline-fill"></span>
+                <span class="ps-journeys__timeline-node" style="--n:0"></span>
+                <span class="ps-journeys__timeline-node" style="--n:1"></span>
+                <span class="ps-journeys__timeline-node" style="--n:2"></span>
+                <span class="ps-journeys__timeline-node is-end" style="--n:3"></span>
+              </div>
+              <ol class="ps-journeys__milestones">
+                {% for i in (1..4) %}
+                  {% liquid
+                    case i
+                      when 1
+                        assign m_label = block.settings.m1_label
+                        assign m_detail = block.settings.m1_detail
+                        assign m_icon = 'routine'
+                      when 2
+                        assign m_label = block.settings.m2_label
+                        assign m_detail = block.settings.m2_detail
+                        assign m_icon = 'calendar'
+                      when 3
+                        assign m_label = block.settings.m3_label
+                        assign m_detail = block.settings.m3_detail
+                        assign m_icon = 'scan'
+                      else
+                        assign m_label = block.settings.m4_label
+                        assign m_detail = block.settings.m4_detail
+                        assign m_icon = 'chart'
+                    endcase
+                  %}
+                  {% if m_label != blank or m_detail != blank %}
+                    <li class="ps-journeys__milestone">
+                      <span class="ps-journeys__milestone-icon" aria-hidden="true" data-icon="{{ m_icon }}">
+                        {% case m_icon %}
+                          {% when 'calendar' %}
+                            <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="15" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M8 3.5v3M16 3.5v3M3.5 10h17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                          {% when 'scan' %}
+                            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="10" r="3.2" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 19c1.2-2.6 3.1-4 5.5-4s4.3 1.4 5.5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M20 8V5.5A1.5 1.5 0 0 0 18.5 4H16M4 16v2.5A1.5 1.5 0 0 0 5.5 20H8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                          {% when 'chart' %}
+                            <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V5M4 19h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M8 15v-4M12 15V8M16 15v-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                          {% else %}
+                            <svg viewBox="0 0 24 24" fill="none"><path d="M8 3h3v3.2c0 .6-.2 1.1-.6 1.5L9.2 9v9.2A1.8 1.8 0 0 1 7.4 20H6.6A1.8 1.8 0 0 1 4.8 18.2V9l-1.2-1.3A2 2 0 0 1 3 6.2V3h3" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M15 4h4v2.4c0 .5-.2 1-.5 1.3L17.5 9v7.4A1.6 1.6 0 0 1 15.9 18h-.8a1.6 1.6 0 0 1-1.6-1.6V9l-1-1.3A1.8 1.8 0 0 1 12 6.4V4h3Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                        {% endcase %}
+                      </span>
+                      <span class="ps-journeys__milestone-copy">
+                        {% if m_label != blank %}<strong>{{ m_label }}</strong>{% endif %}
+                        {% if m_detail != blank %}<span>{{ m_detail }}</span>{% endif %}
+                      </span>
+                    </li>
+                  {% endif %}
+                {% endfor %}
+              </ol>
+            </div>
+          </div>
+
+          <aside class="ps-journeys__aside">
+            {% if block.settings.quote != blank %}
+              <blockquote class="ps-journeys__quote">
+                <span class="ps-journeys__quote-mark" aria-hidden="true">“</span>
+                <p>{{ block.settings.quote }}</p>
+              </blockquote>
+            {% endif %}
+
+            {% if block.settings.author_name != blank or block.settings.author_image != blank %}
+              <div class="ps-journeys__author">
+                <span class="ps-journeys__avatar">
+                  {% if block.settings.author_image != blank %}
+                    {% render 'purity-image',
+                      image: block.settings.author_image,
+                      fallback_width: 120,
+                      fallback_height: 120,
+                      alt: block.settings.author_name,
+                      sizes: '44px',
+                      loading: 'lazy',
+                      class: 'ps-journeys__avatar-img'
+                    %}
+                  {% else %}
+                    <img
+                      class="ps-journeys__avatar-img"
+                      src="{{ 'ps-journey-avatar.jpg' | asset_url }}&width=160"
+                      width="44"
+                      height="44"
+                      alt="{{ block.settings.author_name | escape }}"
+                      loading="lazy"
+                      decoding="async"
+                    >
+                  {% endif %}
+                </span>
+                <span class="ps-journeys__author-meta">
+                  {% if block.settings.author_name != blank %}
+                    <strong>{{ block.settings.author_name }}{% if block.settings.author_detail != blank %}, {{ block.settings.author_detail }}{% endif %}</strong>
+                  {% endif %}
+                  {% if block.settings.author_location != blank %}
+                    <span>{{ block.settings.author_location }}</span>
+                  {% endif %}
+                </span>
+              </div>
+            {% endif %}
+
+            {% liquid
+              assign has_metrics = false
+              if block.settings.metric_1_value != blank or block.settings.metric_2_value != blank or block.settings.metric_3_value != blank
+                assign has_metrics = true
+              endif
+            %}
+            {% if has_metrics %}
+              <ul class="ps-journeys__metrics">
+                {% for i in (1..3) %}
+                  {% liquid
+                    case i
+                      when 1
+                        assign mv = block.settings.metric_1_value
+                        assign ml = block.settings.metric_1_label
+                        assign md = block.settings.metric_1_dir
+                      when 2
+                        assign mv = block.settings.metric_2_value
+                        assign ml = block.settings.metric_2_label
+                        assign md = block.settings.metric_2_dir
+                      else
+                        assign mv = block.settings.metric_3_value
+                        assign ml = block.settings.metric_3_label
+                        assign md = block.settings.metric_3_dir
+                    endcase
+                  %}
+                  {% if mv != blank %}
+                    <li class="ps-journeys__metric" data-dir="{{ md | default: 'down' }}">
+                      <span class="ps-journeys__metric-value">
+                        <span class="ps-journeys__metric-arrow" aria-hidden="true">{% if md == 'up' %}↑{% else %}↓{% endif %}</span>
+                        {{ mv }}
+                      </span>
+                      {% if ml != blank %}<span class="ps-journeys__metric-label">{{ ml }}</span>{% endif %}
+                    </li>
+                  {% endif %}
+                {% endfor %}
+              </ul>
+            {% endif %}
+        </aside>
+      </div>
+    {% endfor %}
+
+    {% if section.settings.disclaimer != blank %}
+      <p class="ps-journeys__disclaimer">{{ section.settings.disclaimer }}</p>
+    {% endif %}
+
+    {% if section.settings.cta_label != blank %}
+      <a class="ps-journeys__cta ps-journeys__cta--mobile" href="{{ section.settings.cta_link | default: '#HomeReviews' }}">
+        {{ section.settings.cta_label }}
+        <span aria-hidden="true">→</span>
+      </a>
+    {% endif %}
+  </div>
+</ps-skin-journeys>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Skin journeys",
+  "tag": "section",
+  "class": "section-ps-skin-journeys",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Real people. Real skin journeys." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Real skin. Real progress." },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Supporting text",
+      "default": "Consistency changes skin. See how one routine, the right formulations and regular tracking helped reduce acne and calm the skin."
+    },
+    { "type": "text", "id": "cta_label", "label": "CTA label", "default": "See More Journeys" },
+    { "type": "url", "id": "cta_link", "label": "CTA link" },
+    {
+      "type": "text",
+      "id": "summary_heading",
+      "label": "Summary heading (mobile)",
+      "default": "8 weeks. One consistent routine."
+    },
+    { "type": "text", "id": "tabs_label", "label": "Tabs accessibility label", "default": "Skin concerns" },
+    {
+      "type": "textarea",
+      "id": "disclaimer",
+      "label": "Disclaimer",
+      "default": "Individual results vary. Photos are illustrative of a tracked acne routine."
+    },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 40, "max": 180, "step": 4, "unit": "px", "default": 120 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 40, "max": 180, "step": 4, "unit": "px", "default": 120 }
+  ],
+  "blocks": [
+    {
+      "type": "journey",
+      "name": "Journey",
+      "settings": [
+        { "type": "text", "id": "concern", "label": "Concern tab", "default": "Acne" },
+        { "type": "header", "content": "Stage photos" },
+        { "type": "image_picker", "id": "stage_1_image", "label": "Stage 1 image" },
+        { "type": "text", "id": "stage_1_label", "label": "Stage 1 label", "default": "Day 1" },
+        { "type": "textarea", "id": "stage_1_caption", "label": "Stage 1 caption", "default": "Active acne, redness and uneven texture." },
+        { "type": "image_picker", "id": "stage_2_image", "label": "Stage 2 image" },
+        { "type": "text", "id": "stage_2_label", "label": "Stage 2 label", "default": "Week 4" },
+        { "type": "textarea", "id": "stage_2_caption", "label": "Stage 2 caption", "default": "Calmer skin, fewer breakouts and reduced redness." },
+        { "type": "image_picker", "id": "stage_3_image", "label": "Stage 3 image" },
+        { "type": "text", "id": "stage_3_label", "label": "Stage 3 label", "default": "Week 8" },
+        { "type": "textarea", "id": "stage_3_caption", "label": "Stage 3 caption", "default": "Smoother skin, more even tone and visibly clearer." },
+        { "type": "header", "content": "Journey timeline" },
+        { "type": "text", "id": "m1_label", "label": "Milestone 1 label", "default": "Started routine" },
+        { "type": "text", "id": "m1_detail", "label": "Milestone 1 detail", "default": "4-step kit" },
+        { "type": "text", "id": "m2_label", "label": "Milestone 2 label", "default": "Stayed consistent" },
+        { "type": "text", "id": "m2_detail", "label": "Milestone 2 detail", "default": "6 out of 7 days." },
+        { "type": "text", "id": "m3_label", "label": "Milestone 3 label", "default": "Skin tracking" },
+        { "type": "text", "id": "m3_detail", "label": "Milestone 3 detail", "default": "Weekly check-ins" },
+        { "type": "text", "id": "m4_label", "label": "Milestone 4 label", "default": "Visible improvement" },
+        { "type": "text", "id": "m4_detail", "label": "Milestone 4 detail", "default": "Calmer, clearer skin." },
+        { "type": "header", "content": "Quote" },
+        { "type": "textarea", "id": "quote", "label": "Quote", "default": "I stopped changing products every two weeks. Project Skin helped me understand what my skin actually needs." },
+        { "type": "image_picker", "id": "author_image", "label": "Author photo" },
+        { "type": "text", "id": "author_name", "label": "Author name", "default": "Aishwarya" },
+        { "type": "text", "id": "author_detail", "label": "Author detail", "default": "24" },
+        { "type": "text", "id": "author_location", "label": "Author location", "default": "Trivandrum" },
+        { "type": "header", "content": "Metrics (optional)" },
+        { "type": "text", "id": "metric_1_value", "label": "Metric 1 value" },
+        { "type": "text", "id": "metric_1_label", "label": "Metric 1 label" },
+        { "type": "select", "id": "metric_1_dir", "label": "Metric 1 direction", "options": [{ "value": "down", "label": "Down" }, { "value": "up", "label": "Up" }], "default": "down" },
+        { "type": "text", "id": "metric_2_value", "label": "Metric 2 value" },
+        { "type": "text", "id": "metric_2_label", "label": "Metric 2 label" },
+        { "type": "select", "id": "metric_2_dir", "label": "Metric 2 direction", "options": [{ "value": "down", "label": "Down" }, { "value": "up", "label": "Up" }], "default": "down" },
+        { "type": "text", "id": "metric_3_value", "label": "Metric 3 value" },
+        { "type": "text", "id": "metric_3_label", "label": "Metric 3 label" },
+        { "type": "select", "id": "metric_3_dir", "label": "Metric 3 direction", "options": [{ "value": "down", "label": "Down" }, { "value": "up", "label": "Up" }], "default": "up" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Skin journeys",
+      "blocks": [
+        { "type": "journey", "settings": { "concern": "Acne" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

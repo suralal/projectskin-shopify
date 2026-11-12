@@ -90,6 +90,7 @@
   data-item-variant="{{ current_variant.title | escape }}"
   data-item-price="{{ current_variant.price | divided_by: 100.0 }}"
 >
+  <div class="ps-best-card__frame">
   <div class="ps-best-card__media">
     {% if loved_badge != blank %}
       <span class="ps-best-card__badge">{{ loved_badge }}</span>
@@ -245,5 +246,6 @@
         <a class="ps-best-card__atc ps-best-card__atc--link" href="{{ p.url }}">View product</a>
       {% endif %}
     {% endif %}
+  </div>
   </div>
 </article>

@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "launch": {
+      "type": "ps-skin-twin-launch",
+      "settings": {
+        "force_launch": true,
+        "title": "Opening Skin Twin",
+        "subtitle": "Preparing your scan…",
+        "scan_url": "https://scan.theprojectskin.com/skin-check"
+      }
+    }
+  },
+  "order": ["launch"]
+}

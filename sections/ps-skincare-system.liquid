@@ -1,0 +1,336 @@
+{% comment %}
+  Our Skincare System — premium homepage routine showcase.
+  Layout: intro + CTA | scrollable steps | kit card | trust strip.
+{% endcomment %}
+
+{%- liquid
+  assign kit = section.settings.kit_product
+  if kit == blank
+    assign kit = all_products['project-skin-complete-4-step-skincare-routine-kit']
+  endif
+  assign kit_compare = kit.compare_at_price | default: kit.price
+  if kit != blank and kit.compare_at_price == blank
+    assign kit_compare = 259600
+  endif
+-%}
+
+<section
+  class="ps-sys"
+  id="SkincareSystem-{{ section.id }}"
+  style="--ps-sys-pad-top: {{ section.settings.padding_top }}px; --ps-sys-pad-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="ps-sys__shell">
+    <div class="ps-sys__top">
+      <header class="ps-sys__intro">
+        {% if section.settings.eyebrow != blank %}
+          <p class="ps-sys__eyebrow">{{ section.settings.eyebrow }}</p>
+        {% endif %}
+        {% if section.settings.heading != blank %}
+          <h2 class="ps-sys__heading">{{ section.settings.heading }}</h2>
+        {% endif %}
+        {% if section.settings.text != blank %}
+          <p class="ps-sys__text">{{ section.settings.text }}</p>
+        {% endif %}
+        {% if section.settings.note != blank %}
+          <p class="ps-sys__note">{{ section.settings.note }}</p>
+        {% endif %}
+      </header>
+
+      <div class="ps-sys__explore">
+        {% if section.settings.explore_eyebrow != blank %}
+          <p class="ps-sys__explore-eyebrow">{{ section.settings.explore_eyebrow }}</p>
+        {% endif %}
+        {% if section.settings.explore_heading != blank %}
+          <h3 class="ps-sys__explore-heading">{{ section.settings.explore_heading }}</h3>
+        {% endif %}
+        {% if section.settings.explore_text != blank %}
+          <p class="ps-sys__explore-text">{{ section.settings.explore_text }}</p>
+        {% endif %}
+        {% if section.settings.cta_label != blank %}
+          <a class="ps-sys__cta" href="{{ section.settings.cta_link | default: '/pages/skin-profile' }}">
+            {{ section.settings.cta_label }}
+            <span aria-hidden="true">→</span>
+          </a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="ps-sys__stage">
+      <ps-skincare-system class="ps-sys__rail" data-sys-rail>
+        <div class="ps-sys__viewport" data-sys-viewport>
+          <div class="ps-sys__track" data-sys-track>
+            {% for block in section.blocks %}
+              {% unless block.type == 'step' %}{% continue %}{% endunless %}
+              {% liquid
+                assign step_product = block.settings.product
+                assign step_handle = block.settings.fallback_handle | strip
+                if step_product == blank and step_handle != blank
+                  assign step_product = all_products[step_handle]
+                endif
+                assign step_title = block.settings.title
+                assign step_actives = block.settings.actives
+                assign step_url = '#'
+                if step_product != blank
+                  assign step_url = step_product.url
+                endif
+                assign step_price = blank
+                if step_product != blank
+                  assign step_price = step_product.price | money
+                elsif block.settings.price_fallback != blank
+                  assign step_price = block.settings.price_fallback
+                endif
+                assign badge = block.settings.badge | default: 'in_kit'
+                assign fallback_asset = block.settings.fallback_asset | default: 'product-cleanser-1-card.png'
+                assign step_num = forloop.index | prepend: '00' | slice: -2, 2
+              %}
+              {% if step_title == blank and step_product != blank %}
+                {% capture step_title %}{% render 'product-display-title', product: step_product %}{% endcapture %}
+                {% assign step_title = step_title | strip %}
+              {% endif %}
+              {% if step_actives == blank and step_product != blank %}
+                {% capture step_actives %}{% render 'product-active-line', product: step_product %}{% endcapture %}
+                {% assign step_actives = step_actives | strip %}
+              {% endif %}
+              <article class="ps-sys__step" {{ block.shopify_attributes }} data-sys-step>
+                <p class="ps-sys__step-index">
+                  <span>{{ step_num }}</span>
+                  <span>{{ block.settings.role | default: 'Step' }}</span>
+                </p>
+                <div class="ps-sys__step-media">
+                  {% if badge == 'add_on' %}
+                    <span class="ps-sys__badge ps-sys__badge--outline">Add if needed</span>
+                  {% else %}
+                    <span class="ps-sys__badge">In the kit</span>
+                  {% endif %}
+                  <a class="ps-sys__step-pack" href="{{ step_url }}" aria-label="{{ step_title | escape }}">
+                    {% render 'purity-image',
+                      fallback_asset: fallback_asset,
+                      fallback_width: 640,
+                      fallback_height: 800,
+                      alt: step_title,
+                      sizes: '(min-width: 1100px) 14vw, 48vw',
+                      loading: 'lazy'
+                    %}
+                  </a>
+                </div>
+                <div class="ps-sys__step-body">
+                  <h3 class="ps-sys__step-title">
+                    <a href="{{ step_url }}">{{ step_title }}</a>
+                  </h3>
+                  {% if step_actives != blank %}
+                    <p class="ps-sys__step-actives">{{ step_actives }}</p>
+                  {% endif %}
+                  {% if block.settings.blurb != blank %}
+                    <p class="ps-sys__step-blurb">{{ block.settings.blurb }}</p>
+                  {% endif %}
+                  {% if step_price != blank %}
+                    <p class="ps-sys__step-price">{{ step_price }}</p>
+                  {% endif %}
+                  <a class="ps-sys__step-link" href="{{ step_url }}">
+                    View product
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </article>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="ps-sys__controls" data-sys-controls>
+          <div class="ps-sys__progress" aria-hidden="true">
+            <span class="ps-sys__progress-bar" data-sys-progress></span>
+          </div>
+          <p class="ps-sys__counter" data-sys-counter>01 / 06</p>
+          <div class="ps-sys__arrows">
+            <button type="button" class="ps-sys__arrow" data-sys-prev aria-label="Previous products">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6 9 12l6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="ps-sys__arrow" data-sys-next aria-label="Next products">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </ps-skincare-system>
+
+      <aside class="ps-sys__kit">
+        <span class="ps-sys__kit-badge">Best value</span>
+        <h3 class="ps-sys__kit-title">{{ section.settings.kit_title | default: 'Project Skin Essential Kit' }}</h3>
+        {% if section.settings.kit_text != blank %}
+          <p class="ps-sys__kit-text">{{ section.settings.kit_text }}</p>
+        {% endif %}
+        <div class="ps-sys__kit-media">
+          {% liquid
+            assign kit_image_alt = section.settings.kit_title | default: 'Project Skin Essential Kit'
+          %}
+          {% render 'purity-image',
+            fallback_asset: 'project-skin-routine-kit.png',
+            fallback_width: 720,
+            fallback_height: 900,
+            alt: kit_image_alt,
+            sizes: '(min-width: 1100px) 18vw, 70vw',
+            loading: 'lazy'
+          %}
+        </div>
+        {% if section.settings.kit_includes != blank %}
+          <ul class="ps-sys__kit-list">
+            {% assign includes = section.settings.kit_includes | split: ',' %}
+            {% for item in includes %}
+              {% assign label = item | strip %}
+              {% if label != blank %}
+                <li>
+                  <span class="ps-sys__check" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="none"><path d="m3.5 8.2 2.8 2.8 6.2-6.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  {{ label }}
+                </li>
+              {% endif %}
+            {% endfor %}
+          </ul>
+        {% endif %}
+        <div class="ps-sys__kit-price">
+          {% if kit != blank %}
+            <strong>{{ kit.price | money }}</strong>
+            {% if kit.compare_at_price > kit.price %}
+              <s>{{ kit.compare_at_price | money }}</s>
+            {% elsif section.settings.kit_compare_fallback != blank %}
+              <s>{{ section.settings.kit_compare_fallback }}</s>
+            {% endif %}
+          {% else %}
+            <strong>{{ section.settings.kit_price_fallback | default: '₹ 1,999.00' }}</strong>
+            {% if section.settings.kit_compare_fallback != blank %}
+              <s>{{ section.settings.kit_compare_fallback }}</s>
+            {% endif %}
+          {% endif %}
+        </div>
+        <a
+          class="ps-sys__kit-cta"
+          href="{{ section.settings.kit_link | default: kit.url | default: '/products/project-skin-complete-4-step-skincare-routine-kit' }}"
+        >
+          {{ section.settings.kit_cta | default: 'Get the Complete Kit' }}
+          <span aria-hidden="true">→</span>
+        </a>
+      </aside>
+    </div>
+
+    {% if section.blocks.size > 0 %}
+      {% assign trust_blocks = section.blocks | where: 'type', 'trust' %}
+      {% if trust_blocks.size > 0 %}
+        <ul class="ps-sys__trust">
+          {% for block in trust_blocks %}
+            <li {{ block.shopify_attributes }}>
+              <span class="ps-sys__trust-icon" aria-hidden="true">
+                {% case block.settings.icon %}
+                  {% when 'leaf' %}
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M5 14c4-1 7-4 9-9 3 6 2 11-1 14-3 2-6 2-8 1 2-2 2-4 0-6Z" stroke="currentColor" stroke-width="1.4"/><path d="M8 16c2-2 4-5 5-8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                  {% when 'stack' %}
+                    <svg viewBox="0 0 24 24" fill="none"><rect x="5" y="5" width="14" height="4" rx="1.2" stroke="currentColor" stroke-width="1.4"/><rect x="5" y="10" width="14" height="4" rx="1.2" stroke="currentColor" stroke-width="1.4"/><rect x="5" y="15" width="14" height="4" rx="1.2" stroke="currentColor" stroke-width="1.4"/></svg>
+                  {% else %}
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M12 4c3 3 5 6 5 9a5 5 0 1 1-10 0c0-3 2-6 5-9Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                {% endcase %}
+              </span>
+              <div>
+                {% if block.settings.title != blank %}
+                  <strong>{{ block.settings.title }}</strong>
+                {% endif %}
+                {% if block.settings.text != blank %}
+                  <span>{{ block.settings.text }}</span>
+                {% endif %}
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Skincare system",
+  "tag": "section",
+  "class": "section-ps-skincare-system",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Our skincare system" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "More isn't better. Right is better." },
+    { "type": "textarea", "id": "text", "label": "Supporting text", "default": "Six purposeful formulations for oily, acne-prone skin. Designed to work individually or together as a simple, science-led routine." },
+    { "type": "text", "id": "note", "label": "Handwritten note", "default": "A focused routine for real skin concerns. Not just trends." },
+    { "type": "text", "id": "explore_eyebrow", "label": "Explore eyebrow", "default": "Explore the routine" },
+    { "type": "text", "id": "explore_heading", "label": "Explore heading", "default": "Calm breakouts. Support clearer skin." },
+    { "type": "textarea", "id": "explore_text", "label": "Explore text", "default": "Start with your skin profile for a clearer path through the system." },
+    { "type": "text", "id": "cta_label", "label": "CTA label", "default": "Meet your Skin Twin" },
+    { "type": "url", "id": "cta_link", "label": "CTA link" },
+    { "type": "header", "content": "Kit card" },
+    { "type": "product", "id": "kit_product", "label": "Kit product" },
+    { "type": "text", "id": "kit_title", "label": "Kit title", "default": "Project Skin Essential Kit" },
+    { "type": "textarea", "id": "kit_text", "label": "Kit text", "default": "Your complete 4-step routine for clearer, healthier skin." },
+    { "type": "text", "id": "kit_includes", "label": "Includes (comma-separated)", "default": "Cleanse, Treat, Support, Protect" },
+    { "type": "text", "id": "kit_cta", "label": "Kit button", "default": "Get the Complete Kit" },
+    { "type": "url", "id": "kit_link", "label": "Kit link override" },
+    { "type": "text", "id": "kit_price_fallback", "label": "Kit price fallback", "default": "₹ 1,999.00" },
+    { "type": "text", "id": "kit_compare_fallback", "label": "Compare-at fallback", "default": "₹ 2,596.00" },
+    { "type": "range", "id": "padding_top", "min": 24, "max": 140, "step": 4, "unit": "px", "label": "Top padding", "default": 88 },
+    { "type": "range", "id": "padding_bottom", "min": 24, "max": 140, "step": 4, "unit": "px", "label": "Bottom padding", "default": 88 }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Routine step",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "fallback_handle", "label": "Fallback product handle" },
+        { "type": "text", "id": "role", "label": "Step role", "default": "Cleanse" },
+        { "type": "text", "id": "title", "label": "Display title override" },
+        { "type": "text", "id": "actives", "label": "Actives override" },
+        { "type": "text", "id": "blurb", "label": "Benefit line", "default": "Deep yet gentle cleansing." },
+        { "type": "text", "id": "fallback_asset", "label": "Fallback image asset", "default": "product-cleanser-1-card.png" },
+        { "type": "text", "id": "price_fallback", "label": "Price fallback" },
+        {
+          "type": "select",
+          "id": "badge",
+          "label": "Badge",
+          "default": "in_kit",
+          "options": [
+            { "value": "in_kit", "label": "In the kit" },
+            { "value": "add_on", "label": "Add if needed" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "trust",
+      "name": "Trust point",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "drop",
+          "options": [
+            { "value": "drop", "label": "Drop" },
+            { "value": "leaf", "label": "Leaf" },
+            { "value": "stack", "label": "Stack" }
+          ]
+        },
+        { "type": "text", "id": "title", "label": "Title", "default": "Dermatologist inspired" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Formulated with care and backed by science." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Skincare system",
+      "blocks": [
+        { "type": "step", "settings": { "role": "Cleanse", "fallback_handle": "refreshing-cleanser-acne-prone-skin", "fallback_asset": "product-cleanser-2-card.png", "badge": "in_kit", "blurb": "Deep yet gentle cleansing.", "price_fallback": "₹ 399.00" } },
+        { "type": "step", "settings": { "role": "Treat", "fallback_handle": "5-niacinamide-serum-acne-prone-skin", "fallback_asset": "product-serum-1-card.png", "badge": "in_kit", "blurb": "Targets acne and excess oil.", "price_fallback": "₹ 649.00" } },
+        { "type": "step", "settings": { "role": "Support", "fallback_handle": "active-boba-encapsulated-cream-acne-prone-skin", "fallback_asset": "product-active-boba-7-card.png", "badge": "add_on", "blurb": "Multi-action cream when skin needs more.", "price_fallback": "₹ 899.00" } },
+        { "type": "step", "settings": { "role": "Hydrate", "fallback_handle": "calming-moisturiser-acne-prone-skin", "fallback_asset": "product-moisturiser-1-card.png", "badge": "in_kit", "blurb": "Barrier care that keeps skin calm.", "price_fallback": "₹ 449.00" } },
+        { "type": "step", "settings": { "role": "Protect", "fallback_handle": "protecting-sunscreen-acne-prone-skin", "fallback_asset": "product-sunscreen-1-card.png", "badge": "in_kit", "blurb": "Daily SPF without white cast.", "price_fallback": "₹ 649.00" } },
+        { "type": "step", "settings": { "role": "Target", "fallback_handle": "clear-seal", "fallback_asset": "product-clear-seal-1-card.png", "badge": "add_on", "blurb": "Spot care for active breakouts.", "price_fallback": "₹ 499.00" } },
+        { "type": "trust", "settings": { "icon": "drop", "title": "Dermatologist inspired", "text": "Formulated with care and backed by science." } },
+        { "type": "trust", "settings": { "icon": "leaf", "title": "Gentle on skin barrier", "text": "Effective care without overstripping." } },
+        { "type": "trust", "settings": { "icon": "stack", "title": "Fewer, better formulations", "text": "Only what your skin actually needs." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

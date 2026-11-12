@@ -193,11 +193,11 @@ Dev N.|India|Consultation path|Knew when to escalate vs stay cosmetic. That alon
         class="phd-btn phd-btn--primary"
         data-write-review-trigger
         data-product-id="{{ product.id }}"
-        data-fallback-url="https://api.judge.me/storefront_reviews/new?shop_domain={{ shop.permanent_domain | default: 'q9wi15-80.myshopify.com' }}&platform=shopify&product_id={{ product.id }}"
         aria-label="Write a verified review for {{ product.title | escape }}"
       >
         Rate Us
       </button>
+      <p class="ps-review-action-hint">Use your order email — Verified Buyer, no inbox hop.</p>
       <a
         href="https://wa.me/918073577789?text={{ wa_fallback_msg }}"
         target="_blank"

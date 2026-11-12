@@ -1280,7 +1280,7 @@ a.ps-offer-strip__inner:hover {
 /* Section heading gains a route out ("See all") instead of a filler subhead. */
 .ps-best-head--with-link {
   max-width: none;
-  margin-inline: 0;
+  margin: 0 0 40px;
   text-align: left;
 }
 .ps-best-head--with-link .ps-best-head__row {
@@ -1289,12 +1289,20 @@ a.ps-offer-strip__inner:hover {
   justify-content: space-between;
   gap: 16px;
 }
+.ps-best-head--with-link .ps-best-head__title {
+  font-family: var(--font-body-family);
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.15;
+}
 .ps-best-head__link {
   flex: 0 0 auto;
   color: var(--psr-carbon, #2c2c2a);
-  font-size: 13px;
+  font-family: var(--font-body-family);
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: .06em;
+  letter-spacing: .08em;
   text-transform: uppercase;
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -1314,11 +1322,90 @@ a.ps-offer-strip__inner:hover {
   text-transform: uppercase;
 }
 
-/* The packshots are white on white, so the card well needs its own edge to
-   stop the row reading as one continuous white field. */
+/* Bestsellers — soft studio card wells (light gray, rounded, quiet lift) */
+.ps-products--loved {
+  background: #faf9f7 !important;
+}
+.ps-products--loved .ps-best-card {
+  gap: 0;
+}
+.ps-products--loved .ps-best-card__frame {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  box-shadow: none;
+}
 .ps-products--loved .ps-best-card__media {
-  border: 1px solid #ece8e1;
-  border-radius: 12px;
+  border: 1px solid #eceae6 !important;
+  border-radius: 18px !important;
+  background: #f3f2ef !important;
+  aspect-ratio: 3 / 4;
+  overflow: hidden !important;
+  box-shadow: 0 10px 28px rgba(28, 28, 26, 0.06) !important;
+}
+.ps-products--loved .ps-best-card__stage {
+  background: #f3f2ef !important;
+}
+.ps-products--loved .ps-best-card__image {
+  /* Packshots already include soft studio ground — fill the well cleanly */
+  object-fit: cover !important;
+  object-position: center center !important;
+  padding: 0 !important;
+}
+.ps-products--loved .ps-best-card__body {
+  padding: 16px 6px 4px;
+  gap: 8px;
+  background: transparent;
+}
+.ps-products--loved .ps-best-card__title {
+  font-family: var(--font-body-family);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  min-height: 0;
+  max-width: none;
+}
+.ps-products--loved .ps-best-card__actives {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+.ps-products--loved .ps-best-card__price {
+  font-size: 15px;
+  font-weight: 700;
+}
+.ps-products--loved .ps-best-card__atc {
+  min-height: 40px;
+  margin-top: 4px;
+  border-radius: 999px;
+  background: transparent;
+  border: 1px solid #1c1c1a;
+  color: #1c1c1a;
+  letter-spacing: 0.06em;
+}
+.ps-products--loved .ps-best-card__atc:hover {
+  background: #1c1c1a;
+  color: #fff;
+}
+.ps-products--loved .ps-best-card__wish {
+  width: 32px;
+  height: 32px;
+  color: #3a3834;
+}
+.ps-products--loved .ps-best-card__rating-pill {
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* Skincare system step wells — clean white studio panels */
+.ps-sys__step-media {
+  background: #ffffff !important;
+  border: 1px solid #eceae6 !important;
+  box-shadow: 0 12px 30px rgba(28, 28, 26, 0.06) !important;
 }
 
 /* Our back-to-top moves left so it does not stack on the chat bubble that
@@ -1728,4 +1815,186 @@ a.ps-offer-strip__inner:hover {
 [data-product-carousel-track] [data-reveal] {
   opacity: 1;
   transform: none;
+}
+
+/* —— Skin Twin entry points (header + mobile top bar) —— */
+.ps-twin-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #1f4d3a;
+  color: #fff;
+  font-family: var(--font-body-family, inherit);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 160ms ease, transform 160ms ease;
+}
+.ps-twin-cta:hover,
+.ps-twin-cta:focus-visible {
+  background: #163828;
+  color: #fff;
+  transform: translateY(-1px);
+}
+.ps-twin-cta--desk {
+  margin-right: 4px;
+}
+.ps-twin-cta--drawer {
+  width: 100%;
+  min-height: 48px;
+  margin: 8px 0 18px;
+  padding: 0 18px;
+  font-size: 14px;
+  justify-content: space-between;
+}
+
+.ps-twin-bar {
+  display: none;
+  border-top: 1px solid #e7ebe8;
+  background: #f4f7f4;
+}
+.ps-twin-bar__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: min(1400px, calc(100% - 32px));
+  margin-inline: auto;
+  min-height: 48px;
+  padding: 8px 0;
+  color: #1c1c1a;
+  text-decoration: none;
+}
+.ps-twin-bar__copy {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+.ps-twin-bar__copy small {
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6f6a62;
+}
+.ps-twin-bar__copy strong {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.ps-twin-bar__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: #1f4d3a;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+@media (max-width: 1100px) {
+  .ps-twin-cta--desk { display: none; }
+  .ps-twin-bar { display: block; }
+}
+
+@media (min-width: 1101px) {
+  .ps-twin-bar { display: none !important; }
+}
+
+/* —— Skin Twin launch / loading handoff —— */
+html.ps-twin-launch-active,
+html.ps-twin-launch-active body {
+  overflow: hidden;
+}
+.ps-twin-launch {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(120% 80% at 50% 0%, #e8f0ea 0%, transparent 55%),
+    linear-gradient(180deg, #f7faf7 0%, #eef3ef 100%);
+  color: #1c1c1a;
+}
+.ps-twin-launch[hidden] {
+  display: none !important;
+}
+.ps-twin-launch__inner {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+  max-width: 28rem;
+}
+.ps-twin-launch__brand {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #1f4d3a;
+}
+.ps-twin-launch__title {
+  margin: 0;
+  font-family: var(--font-heading-family, inherit);
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.ps-twin-launch__sub {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: #5c635e;
+}
+.ps-twin-launch__spinner {
+  width: 36px;
+  height: 36px;
+  margin-top: 10px;
+  border: 2px solid rgba(31, 77, 58, 0.18);
+  border-top-color: #1f4d3a;
+  border-radius: 50%;
+  animation: ps-twin-spin 0.7s linear infinite;
+}
+.ps-twin-launch__fallback {
+  margin-top: 18px;
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  min-height: 44px;
+  padding: 0 22px;
+  background: #1f4d3a;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ps-twin-launch__fallback[hidden] {
+  display: none !important;
+}
+a.ps-twin-launch__fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+@keyframes ps-twin-spin {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ps-twin-launch__spinner { animation: none; border-top-color: rgba(31, 77, 58, 0.35); }
 }

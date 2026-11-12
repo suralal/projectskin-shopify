@@ -562,6 +562,16 @@
   font-size: 13px;
   margin-bottom: 0;
 }
+.ps-order-product__rate {
+  margin-top: 10px;
+}
+.ps-order-product__rate .ps-button-account--secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: 13px;
+}
 
 .ps-order-totals {
   background: var(--color-surface);

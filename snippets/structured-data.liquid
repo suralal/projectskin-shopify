@@ -5,8 +5,10 @@
   "@id": "{{ shop.url }}/#organization",
   "name": "Project Skin",
   "alternateName": ["The Project Skin", "Project Skin India"],
-  "legalName": "Nureya Beauty and Wellness Pvt Limited",
-  "url": {{ shop.url | json }},
+  "legalName": "Nureya Beauty and Wellness Pvt. Ltd.",
+  "url": {{ shop.url | append: '/' | json }},
+  "slogan": "Next-Gen Skincare, Backed by Science.",
+  "description": "Project Skin is an Indian science-led skincare brand combining advanced formulations with intelligent personalisation. Personalised for your skin. Designed to evolve with it.",
   "logo": {
     "@type": "ImageObject",
     "url": "{{ 'LOGO_PNG.jpg' | asset_url | prepend: 'https:' }}",
@@ -14,10 +16,10 @@
     "height": 50
   },
   "sameAs": [
-    "https://www.instagram.com/projectskin.co",
+    "https://www.instagram.com/projectskin.co/",
     "https://www.linkedin.com/company/nureya-beauty-and-wellness-pvt-ltd-skin/",
-    "https://www.facebook.com/share/1BS6aAnFib/",
-    "https://youtube.com/@projectskin-co"
+    "https://www.facebook.com/profile.php?id=61591806119409",
+    "https://www.youtube.com/@projectskin-co"
   ],
   "contactPoint": [
     {
@@ -43,9 +45,10 @@
   "@id": "{{ shop.url }}/#brand",
   "name": "Project Skin",
   "alternateName": ["The Project Skin", "Project Skin India"],
-  "url": {{ shop.url | json }},
+  "url": {{ shop.url | append: '/' | json }},
   "logo": "{{ 'LOGO_PNG.jpg' | asset_url | prepend: 'https:' }}",
-  "description": "Science-backed acne skincare engineered for Indian skin. Real active concentrations, lightweight barrier-first formulas, and dermatologist guidance."
+  "slogan": "Next-Gen Skincare, Backed by Science.",
+  "description": "Project Skin is an Indian science-led skincare brand combining advanced formulations with intelligent personalisation. Personalised for your skin. Designed to evolve with it."
 }
 </script>
 {% if request.page_type == 'index' %}
@@ -109,7 +112,10 @@
   "@id": "{{ shop.url }}/#website",
   "name": "Project Skin",
   "alternateName": ["The Project Skin", "Project Skin India"],
-  "url": {{ shop.url | json }},
+  "url": {{ shop.url | append: '/' | json }},
+  "publisher": {
+    "@id": "{{ shop.url }}/#organization"
+  },
   "potentialAction": {
     "@type": "SearchAction",
     "target": {

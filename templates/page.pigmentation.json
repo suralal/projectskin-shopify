@@ -1,13 +1,9 @@
 {
   "sections": {
-    "landing": {
-      "type": "ps-concern-landing",
-      "settings": {
-        "concern_key": "pigmentation",
-        "primary_label": "Shop pigmentation products",
-        "secondary_label": "How it works"
-      }
+    "redirect": {
+      "type": "ps-redirect-acne",
+      "settings": {}
     }
   },
-  "order": ["landing"]
+  "order": ["redirect"]
 }
