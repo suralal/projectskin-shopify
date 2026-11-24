@@ -12,28 +12,6 @@
     "hero": {
       "type": "ps-promo-banner",
       "blocks": {
-        "diwali_banner": {
-          "type": "slide",
-          "settings": {
-            "fallback_banner": "banner_diwali",
-            "viewport": "desktop",
-            "image_alt": "This Diwali, Gift Your Skin the Care it Truly Deserves \u00b7 Project Skin 20% off. Shop now.",
-            "button_label": "Shop now",
-            "link": "/discount/DIWALI20?redirect=/collections/all",
-            "palette": "diwali"
-          }
-        },
-        "diwali_mobile": {
-          "type": "slide",
-          "settings": {
-            "fallback_banner": "banner_diwali",
-            "viewport": "mobile",
-            "image_alt": "This Diwali, Gift Your Skin the Care it Truly Deserves \u00b7 Project Skin 20% off.",
-            "button_label": "Shop now",
-            "link": "/discount/DIWALI20?redirect=/collections/all",
-            "palette": "diwali"
-          }
-        },
         "active_boba_banner": {
           "type": "slide",
           "settings": {
@@ -135,13 +113,11 @@
         }
       },
       "block_order": [
-        "diwali_banner",
         "active_boba_banner",
         "kit_banner",
         "clear_seal_banner",
         "sunscreen_banner",
         "analytics_banner",
-        "diwali_mobile",
         "active_boba_mobile",
         "clear_seal_mobile",
         "sunscreen_mobile",
@@ -285,13 +261,15 @@
         }
       },
       "block_order": [
-        "pick_serum",
+        "pick_boba",
         "pick_sunscreen",
+        "pick_clear_seal",
+        "pick_serum",
         "pick_cleanser",
         "pick_moisturiser"
       ],
       "settings": {
-        "background": "#faf9f7",
+        "background": "#ffffff",
         "card_layout": "loved",
         "eyebrow": "Shop all",
         "heading": "Explore our bestsellers",
@@ -457,7 +435,8 @@
         "badge": "Evidence-led",
         "padding_top": 72,
         "padding_bottom": 80
-      }
+      },
+      "disabled": true
     },
     "indian_context": {
       "type": "ps-climate-signature",

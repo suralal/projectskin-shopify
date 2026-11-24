@@ -79,6 +79,7 @@
   </div>
 
   <div class="pdp-thumbnail-gallery__stage" data-thumbnail-stage tabindex="0" aria-label="{{ display_title | escape }} product media carousel">
+    {% render 'pdp-cert-stamp', product: product %}
     <div class="pdp-thumbnail-gallery__track" data-thumbnail-track>
       {% if use_product_media and product.media.size > 0 %}
         {% for media in product.media %}

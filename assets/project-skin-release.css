@@ -156,8 +156,16 @@ h1,h2,h3,h4,h5,h6{font-family:var(--font-heading-family);letter-spacing:0}
   transform:none!important;
   padding:0;
   background:transparent;
+  /* Keep inactive slides hidden — opacity:1 here stacked every gallery image. */
+  opacity:0;
+  transition:opacity .28s ease, transform .25s ease;
+  pointer-events:none;
+}
+.psr-edu-products .ps-product--edu .ps-product__gallery-image.is-active,
+.psr-edu-products .ps-product--edu .ps-product__image.is-active,
+.psr-edu-products .product-card.ps-product .ps-product__gallery-image.is-active{
   opacity:1;
-  transition:transform .25s ease;
+  z-index:1;
 }
 .psr-edu-products .ps-product__media:hover{
   border-color:transparent;
@@ -1324,7 +1332,7 @@ a.ps-offer-strip__inner:hover {
 
 /* Bestsellers — soft studio card wells (light gray, rounded, quiet lift) */
 .ps-products--loved {
-  background: #faf9f7 !important;
+  background: #ffffff !important;
 }
 .ps-products--loved .ps-best-card {
   gap: 0;
@@ -1341,15 +1349,16 @@ a.ps-offer-strip__inner:hover {
   box-shadow: none;
 }
 .ps-products--loved .ps-best-card__media {
-  border: 1px solid #eceae6 !important;
+  border: 1px solid #eeeeee !important;
   border-radius: 18px !important;
-  background: #f3f2ef !important;
+  /* Cool studio gray (not warm cream) so the page canvas reads as pure white */
+  background: #f5f5f5 !important;
   aspect-ratio: 3 / 4;
   overflow: hidden !important;
-  box-shadow: 0 10px 28px rgba(28, 28, 26, 0.06) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.04) !important;
 }
 .ps-products--loved .ps-best-card__stage {
-  background: #f3f2ef !important;
+  background: #f5f5f5 !important;
 }
 .ps-products--loved .ps-best-card__image {
   /* Packshots already include soft studio ground — fill the well cleanly */
@@ -1377,6 +1386,14 @@ a.ps-offer-strip__inner:hover {
 .ps-products--loved .ps-best-card__price {
   font-size: 15px;
   font-weight: 700;
+}
+.ps-products--loved .ps-best-card__price-was {
+  font-size: 12px;
+}
+.ps-products--loved .ps-best-card__price-save {
+  min-height: 20px;
+  padding: 0 7px;
+  font-size: 10px;
 }
 .ps-products--loved .ps-best-card__atc {
   min-height: 40px;
@@ -1909,6 +1926,12 @@ a.ps-offer-strip__inner:hover {
 
 @media (min-width: 1101px) {
   .ps-twin-bar { display: none !important; }
+}
+
+/* Product pages never show the mobile Skin Twin strip. */
+body.template-product .ps-twin-bar,
+body.page-type-product .ps-twin-bar {
+  display: none !important;
 }
 
 /* —— Skin Twin launch / loading handoff —— */

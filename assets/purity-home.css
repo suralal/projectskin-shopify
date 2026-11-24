@@ -1,3 +1,46 @@
+/* Homepage white canvas (aligned with PDP flattened-white trial) */
+html:has(body.template-index),
+html:has(body.page-type-index),
+body.template-index,
+body.page-type-index {
+  --color-linen: #ffffff;
+  --color-surface: #ffffff;
+  --color-canvas: #ffffff;
+  --psr-linen: #ffffff;
+  --surface: #ffffff;
+  --border: #eeeeee;
+  --line: #eeeeee;
+  --psr-line: #eeeeee;
+  background: #ffffff !important;
+}
+body.template-index #MainContent,
+body.page-type-product #MainContent,
+body.page-type-index #MainContent {
+  background: #ffffff !important;
+}
+body.template-index .site-header-wrap,
+body.page-type-index .site-header-wrap,
+body.template-index .site-header-wrap.is-scrolled,
+body.page-type-index .site-header-wrap.is-scrolled {
+  background: #ffffff !important;
+  backdrop-filter: none !important;
+  box-shadow: none;
+}
+body.template-index .psr-section--linen,
+body.page-type-index .psr-section--linen,
+body.template-index .ps-products--loved,
+body.page-type-index .ps-products--loved,
+body.template-index .ps-smart,
+body.page-type-index .ps-smart,
+body.template-index .ps-journeys,
+body.page-type-index .ps-journeys,
+body.template-index .ps-section,
+body.page-type-index .ps-section {
+  background: #ffffff !important;
+  --ps-bg: #ffffff;
+  --ps-journeys-bg: #ffffff;
+}
+
 /* Purity homepage components. All rules are scoped to ps-* classes. */
 .ps-section {
   --ps-bg: var(--color-canvas, #ffffff);
@@ -393,15 +436,25 @@
   background: var(--ps-bg, #ffffff);
   padding-block: var(--ps-pad-top, 56px) var(--ps-pad-bottom, 72px);
 }
+/* Desktop bestsellers: keep scroll arrows always visible (not hover-only).
+   Mobile already forces opaque discs in the max-width:800px block. */
 .ps-products--loved .ps-product-carousel__arrow {
-  background: transparent;
-  box-shadow: none;
-  color: #111;
-  opacity: 0.55;
-}
-.ps-products--loved .ps-product-carousel:hover .ps-product-carousel__arrow,
-.ps-products--loved .ps-product-carousel:focus-within .ps-product-carousel__arrow {
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 8px 28px rgba(25, 25, 25, 0.12);
+  color: #242424;
   opacity: 1;
+  pointer-events: auto;
+  transform: translateY(-50%) scale(1);
+}
+.ps-products--loved .ps-product-carousel__arrow:hover {
+  background: #fff;
+}
+.ps-products--loved .ps-product-carousel__arrow:disabled,
+.ps-products--loved .ps-product-carousel__arrow[hidden] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  box-shadow: none;
 }
 .ps-best-head {
   max-width: 640px;
@@ -701,11 +754,36 @@
   cursor: pointer;
 }
 .ps-best-card__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px 8px;
   margin: 0;
   color: #111;
   font-size: 16px;
   font-weight: 700;
   letter-spacing: -0.01em;
+}
+.ps-best-card__price-now {
+  font-weight: 700;
+}
+.ps-best-card__price-was {
+  color: #8a847c;
+  font-size: 13px;
+  font-weight: 500;
+}
+.ps-best-card__price-save {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: #e8f5ee;
+  color: #1f7a4c;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 .ps-best-card__atc {
   display: inline-flex;
@@ -2661,6 +2739,10 @@
   top: var(--ps-announcement-h, 32px);
   z-index: 310;
   background: var(--color-paper, #ffffff);
+}
+/* Keep open mobile menu above drawer-backdrop (overlay z 330). */
+.shopify-section-group-header-group:has(.mobile-nav.is-open) {
+  z-index: 360;
 }
 .site-header {
   position: relative;
@@ -5615,7 +5697,7 @@
   --ps-smart-muted: #5c5852;
   --ps-smart-accent: #1f4d3a;
   padding: var(--ps-smart-top, 72px) 0 var(--ps-smart-bottom, 88px);
-  background: #faf9f6;
+  background: #ffffff;
   color: var(--ps-smart-ink);
 }
 .ps-smart__intro {
@@ -6239,7 +6321,7 @@
   --ps-journeys-muted: #6f6a62;
   --ps-journeys-line: rgba(23, 23, 22, 0.1);
   --ps-journeys-accent: #2f8a82;
-  --ps-journeys-bg: #f6f3ed;
+  --ps-journeys-bg: #ffffff;
   --ps-journeys-pill: #ebe6dc;
   display: block;
   width: 100%;

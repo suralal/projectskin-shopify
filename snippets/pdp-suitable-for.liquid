@@ -1,0 +1,14 @@
+{% comment %}
+  Compact skin-suitability line on the PDP buy path.
+  Active Boba = all skin types; other formulas = oily / acne-prone skin.
+{% endcomment %}
+{% liquid
+  assign suitable_label = 'Oily / acne-prone skin'
+  if product.handle == 'active-boba-encapsulated-cream-acne-prone-skin'
+    assign suitable_label = 'All skin types'
+  endif
+%}
+<div class="pdp-suitable" aria-label="Suitable for">
+  <span class="pdp-suitable__label">Suitable for</span>
+  <span class="pdp-suitable__value">{{ suitable_label }}</span>
+</div>

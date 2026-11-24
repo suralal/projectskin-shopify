@@ -8,48 +8,70 @@
   assign share_text = share_title | append: ' — ' | append: shop.name
 %}
 <div class="pdp-share" data-pdp-share>
-  <span class="pdp-share__label">Share</span>
-  <div class="pdp-share__actions">
-    <a
-      class="pdp-share__btn"
-      href="https://wa.me/?text={{ share_text | append: ' ' | append: share_url | url_encode }}"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Share on WhatsApp"
-    >
-      {% render 'icon', name: 'whatsapp' %}
-      <span class="pdp-share__name">WhatsApp</span>
-    </a>
-    <a
-      class="pdp-share__btn"
-      href="https://www.facebook.com/sharer/sharer.php?u={{ share_url | url_encode }}"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Share on Facebook"
-    >
-      {% render 'icon', name: 'facebook' %}
-      <span class="pdp-share__name">Facebook</span>
-    </a>
-    <a
-      class="pdp-share__btn"
-      href="https://twitter.com/intent/tweet?url={{ share_url | url_encode }}&text={{ share_title | url_encode }}"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Share on X"
-    >
-      {% render 'icon', name: 'x' %}
-      <span class="pdp-share__name">X</span>
-    </a>
+  <button
+    class="pdp-share__toggle"
+    type="button"
+    data-pdp-share-toggle
+    aria-expanded="false"
+    aria-controls="PdpShareMenu-{{ product.id }}"
+    aria-label="Share this product"
+  >
+    {% render 'icon', name: 'share' %}
+  </button>
+  <div
+    class="pdp-share__menu"
+    id="PdpShareMenu-{{ product.id }}"
+    data-pdp-share-menu
+    hidden
+  >
     <button
-      class="pdp-share__btn"
+      class="pdp-share__item"
       type="button"
       data-copy-link
       data-copy-url="{{ share_url }}"
-      aria-label="Copy product link"
     >
-      {% render 'icon', name: 'link' %}
-      <span class="pdp-share__name">Copy link</span>
+      {% render 'icon', name: 'copy' %}
+      <span>Copy link</span>
       <span class="pdp-share__copied" data-copy-feedback hidden>Copied</span>
     </button>
+    <button
+      class="pdp-share__item"
+      type="button"
+      data-copy-link
+      data-copy-url="{{ share_url }}"
+      data-copy-done="Copied — paste in Instagram"
+      data-open-after-copy="https://www.instagram.com/"
+    >
+      {% render 'icon', name: 'instagram' %}
+      <span>Instagram</span>
+      <span class="pdp-share__copied" data-copy-feedback hidden>Copied</span>
+    </button>
+    <a
+      class="pdp-share__item"
+      href="https://wa.me/?text={{ share_text | append: ' ' | append: share_url | url_encode }}"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {% render 'icon', name: 'whatsapp' %}
+      <span>WhatsApp</span>
+    </a>
+    <a
+      class="pdp-share__item"
+      href="https://www.facebook.com/sharer/sharer.php?u={{ share_url | url_encode }}"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {% render 'icon', name: 'facebook' %}
+      <span>Facebook</span>
+    </a>
+    <a
+      class="pdp-share__item"
+      href="https://twitter.com/intent/tweet?url={{ share_url | url_encode }}&text={{ share_title | url_encode }}"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {% render 'icon', name: 'x' %}
+      <span>X</span>
+    </a>
   </div>
 </div>

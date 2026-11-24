@@ -56,7 +56,7 @@
           "settings": {
             "heading": "What's included",
             "content": "<ul><li><strong>Refreshing Cleanser</strong> — gentle cleanse that won’t strip skin</li><li><strong>5% Niacinamide Serum</strong> — treat step for pores, oiliness and uneven tone</li><li><strong>Calming Moisturiser</strong> — barrier comfort for acne-prone skin</li><li><strong>Protecting Sunscreen SPF 50</strong> — lightweight daily protect</li></ul>",
-            "open": true
+            "open": false
           }
         },
         "accordion_howto": {
@@ -328,6 +328,14 @@
         "show_cta": false
       }
     },
+    "education": {
+      "type": "pdp-education-cta",
+      "settings": {
+        "padding_top": 48,
+        "padding_bottom": 56
+      },
+      "disabled": true
+    },
     "faq": {
       "type": "pdp-faq",
       "blocks": {
@@ -387,6 +395,7 @@
     "reviews",
     "trust",
     "inside_products",
+    "education",
     "faq"
   ]
 }

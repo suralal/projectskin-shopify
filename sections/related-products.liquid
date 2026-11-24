@@ -18,37 +18,34 @@
     {% liquid
       assign related_limit = section.settings.products_to_show | default: 4
       assign shown = 0
-      assign used_collection = false
       assign related_collection = section.settings.collection
-      if related_collection == blank and product != blank
-        assign related_collection = product.collections.first
-      endif
     %}
 
     <div class="psr-edu-products pdp-related__grid" style="--psr-columns: {{ section.settings.columns | default: 4 }};">
-      {% if related_collection != blank and related_collection.products_count > 1 %}
-        {% assign used_collection = true %}
-        {% for related_product in related_collection.products %}
-          {% if related_product.id != product.id %}
-            {% render 'product-card', product: related_product %}
+      {%- comment -%}
+        Curated routine partners first (cleanser / treat / moisturiser / protect).
+        Collection fill is only a fallback when the handle map yields nothing.
+      {%- endcomment -%}
+      {% capture handle_blob %}{% render 'product-related-handles', product: product %}{% endcapture %}
+      {% assign handle_list = handle_blob | strip | split: ',' %}
+      {% for handle in handle_list %}
+        {% assign handle_clean = handle | strip %}
+        {% if handle_clean != blank %}
+          {% assign related_product = all_products[handle_clean] %}
+          {% if related_product != blank and related_product.id != product.id %}
+            {% render 'product-card', product: related_product, compact_shop: true %}
             {% assign shown = shown | plus: 1 %}
             {% if shown >= related_limit %}{% break %}{% endif %}
           {% endif %}
-        {% endfor %}
-      {% endif %}
+        {% endif %}
+      {% endfor %}
 
-      {% if shown == 0 %}
-        {% capture handle_blob %}{% render 'product-related-handles', product: product %}{% endcapture %}
-        {% assign handle_list = handle_blob | strip | split: ',' %}
-        {% for handle in handle_list %}
-          {% assign handle_clean = handle | strip %}
-          {% if handle_clean != blank %}
-            {% assign related_product = all_products[handle_clean] %}
-            {% if related_product != blank and related_product.id != product.id %}
-              {% render 'product-card', product: related_product %}
-              {% assign shown = shown | plus: 1 %}
-              {% if shown >= related_limit %}{% break %}{% endif %}
-            {% endif %}
+      {% if shown == 0 and related_collection != blank %}
+        {% for related_product in related_collection.products %}
+          {% if related_product.id != product.id %}
+            {% render 'product-card', product: related_product, compact_shop: true %}
+            {% assign shown = shown | plus: 1 %}
+            {% if shown >= related_limit %}{% break %}{% endif %}
           {% endif %}
         {% endfor %}
       {% endif %}

@@ -1,14 +1,29 @@
+{%- liquid
+  assign ps_brand_name = 'The Project Skin'
+  assign ps_shipping_url = shop.shipping_policy.url | default: '/policies/shipping-policy'
+  assign ps_return_url = shop.refund_policy.url | default: '/policies/refund-policy'
+  if ps_shipping_url contains 'http'
+    assign ps_shipping_abs = ps_shipping_url
+  else
+    assign ps_shipping_abs = shop.url | append: ps_shipping_url
+  endif
+  if ps_return_url contains 'http'
+    assign ps_return_abs = ps_return_url
+  else
+    assign ps_return_abs = shop.url | append: ps_return_url
+  endif
+-%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": ["Organization", "OnlineStore"],
   "@id": "{{ shop.url }}/#organization",
-  "name": "Project Skin",
-  "alternateName": ["The Project Skin", "Project Skin India"],
+  "name": {{ ps_brand_name | json }},
+  "alternateName": ["Project Skin", "Project SKIN", "Project Skin India"],
   "legalName": "Nureya Beauty and Wellness Pvt. Ltd.",
   "url": {{ shop.url | append: '/' | json }},
   "slogan": "Next-Gen Skincare, Backed by Science.",
-  "description": "Project Skin is an Indian science-led skincare brand combining advanced formulations with intelligent personalisation. Personalised for your skin. Designed to evolve with it.",
+  "description": "The Project Skin is an Indian science-led skincare brand combining advanced formulations with intelligent personalisation. Personalised for your skin. Designed to evolve with it.",
   "logo": {
     "@type": "ImageObject",
     "url": "{{ 'LOGO_PNG.jpg' | asset_url | prepend: 'https:' }}",
@@ -35,6 +50,47 @@
     "addressLocality": "Bengaluru",
     "addressRegion": "Karnataka",
     "addressCountry": "IN"
+  },
+  "areaServed": {
+    "@type": "Country",
+    "name": "IN"
+  },
+  "hasMerchantReturnPolicy": {
+    "@type": "MerchantReturnPolicy",
+    "applicableCountry": "IN",
+    "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+    "merchantReturnDays": 30,
+    "returnMethod": "https://schema.org/ReturnByMail",
+    "returnFees": "https://schema.org/FreeReturn",
+    "url": {{ ps_return_abs | json }}
+  },
+  "shippingDetails": {
+    "@type": "OfferShippingDetails",
+    "shippingRate": {
+      "@type": "MonetaryAmount",
+      "value": "0",
+      "currency": "INR"
+    },
+    "shippingDestination": {
+      "@type": "DefinedRegion",
+      "addressCountry": "IN"
+    },
+    "deliveryTime": {
+      "@type": "ShippingDeliveryTime",
+      "handlingTime": {
+        "@type": "QuantitativeValue",
+        "minValue": 1,
+        "maxValue": 2,
+        "unitCode": "DAY"
+      },
+      "transitTime": {
+        "@type": "QuantitativeValue",
+        "minValue": 2,
+        "maxValue": 7,
+        "unitCode": "DAY"
+      }
+    },
+    "url": {{ ps_shipping_abs | json }}
   }
 }
 </script>
@@ -43,12 +99,12 @@
   "@context": "https://schema.org",
   "@type": "Brand",
   "@id": "{{ shop.url }}/#brand",
-  "name": "Project Skin",
-  "alternateName": ["The Project Skin", "Project Skin India"],
+  "name": {{ ps_brand_name | json }},
+  "alternateName": ["Project Skin", "Project SKIN", "Project Skin India"],
   "url": {{ shop.url | append: '/' | json }},
   "logo": "{{ 'LOGO_PNG.jpg' | asset_url | prepend: 'https:' }}",
   "slogan": "Next-Gen Skincare, Backed by Science.",
-  "description": "Project Skin is an Indian science-led skincare brand combining advanced formulations with intelligent personalisation. Personalised for your skin. Designed to evolve with it."
+  "description": "The Project Skin is an Indian science-led skincare brand combining advanced formulations with intelligent personalisation. Personalised for your skin. Designed to evolve with it."
 }
 </script>
 {% if request.page_type == 'index' %}
@@ -56,7 +112,7 @@
 {
   "@context": "https://schema.org",
   "@type": "ItemList",
-  "name": "Project Skin Site Navigation",
+  "name": "The Project Skin Site Navigation",
   "itemListElement": [
     {
       "@type": "SiteNavigationElement",
@@ -96,7 +152,7 @@
     {
       "@type": "SiteNavigationElement",
       "position": 6,
-      "name": "About Project Skin",
+      "name": "About The Project Skin",
       "description": "Science-backed dermatological skincare by Nureya Beauty and Wellness Pvt Limited",
       "url": "{{ shop.url }}/pages/about"
     }
@@ -110,8 +166,8 @@
   "@context": "https://schema.org",
   "@type": "WebSite",
   "@id": "{{ shop.url }}/#website",
-  "name": "Project Skin",
-  "alternateName": ["The Project Skin", "Project Skin India"],
+  "name": {{ ps_brand_name | json }},
+  "alternateName": ["Project Skin", "Project SKIN", "Project Skin India", "theprojectskin.com"],
   "url": {{ shop.url | append: '/' | json }},
   "publisher": {
     "@id": "{{ shop.url }}/#organization"
@@ -240,8 +296,8 @@
 {% if request.page_type == 'product' and product %}
 {% liquid
   assign brand_name = product.vendor
-  if brand_name == blank or brand_name == 'My Store'
-    assign brand_name = 'Project Skin'
+  if brand_name == blank or brand_name == 'My Store' or brand_name == 'Project Skin' or brand_name == 'Project SKIN'
+    assign brand_name = ps_brand_name
   endif
   assign jm_rating = product.metafields.judgeme.all_reviews_rating | default: product.metafields.reviews.rating.value
   assign jm_count = product.metafields.judgeme.all_reviews_count | default: product.metafields.reviews.rating_count.value
@@ -263,7 +319,7 @@
   {% elsif product.featured_image %}
   "image": [{{ product.featured_image | image_url: width: 1600 | prepend: 'https:' | json }}],
   {% endif %}
-  "brand": {"@type":"Brand","name":{{ brand_name | json }}},
+  "brand": {"@type":"Brand","name":{{ brand_name | json }},"@id":"{{ shop.url }}/#brand"},
   {% if product.selected_or_first_available_variant.sku != blank %}"sku": {{ product.selected_or_first_available_variant.sku | json }},{% endif %}
   {% if product.selected_or_first_available_variant.barcode != blank %}"gtin": {{ product.selected_or_first_available_variant.barcode | json }},{% endif %}
   {% if jm_count and jm_count > 0 and jm_rating and jm_rating > 0 %}
@@ -280,6 +336,7 @@
     "price": {{ product.selected_or_first_available_variant.price | divided_by: 100.0 | json }},
     "availability": "https://schema.org/{% if product.selected_or_first_available_variant.available %}InStock{% else %}OutOfStock{% endif %}",
     "itemCondition": "https://schema.org/NewCondition",
+    "seller": {"@id": "{{ shop.url }}/#organization"},
     "areaServed": "IN",
     "shippingDetails": {
       "@type": "OfferShippingDetails",
@@ -291,6 +348,21 @@
         "@type": "MonetaryAmount",
         "value": "0",
         "currency": "INR"
+      },
+      "deliveryTime": {
+        "@type": "ShippingDeliveryTime",
+        "handlingTime": {
+          "@type": "QuantitativeValue",
+          "minValue": 1,
+          "maxValue": 2,
+          "unitCode": "DAY"
+        },
+        "transitTime": {
+          "@type": "QuantitativeValue",
+          "minValue": 2,
+          "maxValue": 7,
+          "unitCode": "DAY"
+        }
       }
     },
     "hasMerchantReturnPolicy": {
@@ -299,7 +371,8 @@
       "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
       "merchantReturnDays": 30,
       "returnMethod": "https://schema.org/ReturnByMail",
-      "returnFees": "https://schema.org/FreeReturn"
+      "returnFees": "https://schema.org/FreeReturn",
+      "url": {{ ps_return_abs | json }}
     }
   }
 }
@@ -325,12 +398,12 @@
   "dateModified": {{ article.updated_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
   "author": {
     "@type": "Organization",
-    "name": {{ article.author | default: 'Project Skin' | json }},
+    "name": {{ article.author | default: ps_brand_name | json }},
     "url": {{ shop.url | json }}
   },
   "publisher": {
     "@type": "Organization",
-    "name": "Project Skin",
+    "name": {{ ps_brand_name | json }},
     "logo": {
       "@type": "ImageObject",
       "url": "{{ 'LOGO_PNG.jpg' | asset_url | prepend: 'https:' }}"
@@ -384,12 +457,12 @@
 {
   "@context": "https://schema.org",
   "@type": "Blog",
-  "name": {{ blog.title | append: ' | Project Skin Journal' | json }},
+  "name": {{ blog.title | append: ' | The Project Skin Journal' | json }},
   "url": {{ canonical_url | json }},
-  "description": "Science-led skincare education from Project Skin — acne literacy, ingredients, seasons, and routines for Indian skin.",
+  "description": "Science-led skincare education from The Project Skin — acne literacy, ingredients, seasons, and routines for Indian skin.",
   "publisher": {
     "@type": "Organization",
-    "name": "Project Skin",
+    "name": {{ ps_brand_name | json }},
     "url": {{ shop.url | json }}
   },
   "inLanguage": "en-IN"

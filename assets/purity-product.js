@@ -103,6 +103,39 @@
       button.addEventListener('click', () => scrollRail(q('[data-pdp-pair-rail]', root), button.dataset.pdpPairDir === 'next' ? 1 : -1));
     });
 
+    qa('[data-pdp-may-like]', root).forEach((block) => {
+      const rail = q('[data-may-like-rail]', block);
+      const prev = q('[data-may-like-prev]', block);
+      const next = q('[data-may-like-next]', block);
+      if (!rail || (!prev && !next)) return;
+
+      const updateArrows = () => {
+        const max = Math.max(0, rail.scrollWidth - rail.clientWidth);
+        const canScroll = max > 2;
+        if (prev) {
+          prev.disabled = !canScroll || rail.scrollLeft <= 2;
+        }
+        if (next) {
+          next.disabled = !canScroll || rail.scrollLeft >= max - 2;
+        }
+      };
+
+      const step = (direction) => {
+        const card = rail.querySelector('.pdp-may-like__card');
+        const gap = Number.parseFloat(getComputedStyle(rail).columnGap || getComputedStyle(rail).gap) || 10;
+        const distance = (card?.getBoundingClientRect().width || rail.clientWidth * 0.86) + gap;
+        rail.scrollBy({ left: direction * distance, behavior: 'smooth' });
+      };
+
+      prev?.addEventListener('click', () => step(-1));
+      next?.addEventListener('click', () => step(1));
+      rail.addEventListener('scroll', updateArrows, { passive: true });
+      if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(updateArrows).observe(rail);
+      }
+      updateArrows();
+    });
+
     const videoDialog = q('[data-pdp-video-dialog]', root);
     const dialogVideo = q('[data-pdp-dialog-video]', videoDialog);
     qa('[data-pdp-video-open]', root).forEach((button) => {
@@ -219,9 +252,16 @@
       if (stickyVariant) stickyVariant.textContent = variant.title;
       if (stickySubmit) {
         stickySubmit.disabled = !variant.available;
-        stickySubmit.textContent = variant.available ? `Add to cart - ${formattedPrice}` : 'Sold out';
+        stickySubmit.textContent = variant.available
+          ? (stickySubmit.dataset.addLabel || mainSubmit?.dataset.addLabel || 'Add to cart')
+          : 'Sold out';
       }
-      if (mainSubmit) mainSubmit.textContent = variant.available ? `${mainSubmit.dataset.addLabel} - ${formattedPrice}` : 'Sold out';
+      if (mainSubmit) {
+        mainSubmit.disabled = !variant.available;
+        mainSubmit.textContent = variant.available
+          ? (mainSubmit.dataset.addLabel || 'Add to cart')
+          : 'Sold out';
+      }
     });
 
     const gallery = q('.pdp-gallery', root);
@@ -261,6 +301,33 @@
   };
 
   const initShare = (context = document) => {
+    qa('[data-pdp-share]', context).forEach((root) => {
+      if (root.dataset.pdpReady === 'true') return;
+      root.dataset.pdpReady = 'true';
+      const toggle = q('[data-pdp-share-toggle]', root);
+      const menu = q('[data-pdp-share-menu]', root);
+      if (!toggle || !menu) return;
+
+      const setOpen = (open) => {
+        root.classList.toggle('is-open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        menu.hidden = !open;
+      };
+
+      toggle.addEventListener('click', (event) => {
+        event.stopPropagation();
+        setOpen(menu.hidden);
+      });
+
+      document.addEventListener('click', (event) => {
+        if (!root.contains(event.target)) setOpen(false);
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') setOpen(false);
+      });
+    });
+
     qa('[data-copy-link]', context).forEach((button) => {
       if (button.dataset.pdpReady === 'true') return;
       button.dataset.pdpReady = 'true';
@@ -277,17 +344,56 @@
           input.remove();
         }
         const feedback = q('[data-copy-feedback]', button);
-        if (!feedback) return;
-        feedback.hidden = false;
-        window.clearTimeout(button._copyTimer);
-        button._copyTimer = window.setTimeout(() => {
-          feedback.hidden = true;
-        }, 1600);
+        if (feedback) {
+          const doneLabel = button.getAttribute('data-copy-done');
+          if (doneLabel) feedback.textContent = doneLabel;
+          feedback.hidden = false;
+          window.clearTimeout(button._copyTimer);
+          button._copyTimer = window.setTimeout(() => {
+            feedback.hidden = true;
+          }, 1800);
+        }
+        const openAfter = button.getAttribute('data-open-after-copy');
+        if (openAfter) window.open(openAfter, '_blank', 'noopener,noreferrer');
       });
     });
   };
 
+  const initActivesMotion = (context = document) => {
+    qa('[data-pdp-actives]', context).forEach((section) => {
+      if (section.dataset.activesMotion === 'true') return;
+      section.dataset.activesMotion = 'true';
+
+      qa('.ps-ingredient', section).forEach((card, index) => {
+        card.style.setProperty('--i', String(index));
+      });
+
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduceMotion || window.Shopify?.designMode) {
+        section.classList.add('is-inview');
+        return;
+      }
+
+      if (typeof IntersectionObserver === 'undefined') {
+        section.classList.add('is-inview');
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          section.classList.add('is-inview');
+          observer.disconnect();
+        });
+      }, { threshold: 0.22, rootMargin: '0px 0px -8% 0px' });
+
+      observer.observe(section);
+    });
+  };
+
   const initActives = (context = document) => {
+    initActivesMotion(context);
+
     qa('[data-pdp-actives]', context).forEach((section) => {
       if (section.dataset.pdpReady === 'true') return;
       section.dataset.pdpReady = 'true';
@@ -323,6 +429,18 @@
           (item.querySelector('summary')?.textContent || '').toLowerCase().includes('full ingredients')
         );
         if (details) details.open = true;
+      });
+    });
+
+    qa('[data-pdp-cert-open], a[href="#ProductCertificates"]', context).forEach((link) => {
+      if (link.dataset.pdpCertReady === 'true') return;
+      link.dataset.pdpCertReady = 'true';
+      link.addEventListener('click', (event) => {
+        const tab = q('#ProductCertificates');
+        if (!tab) return;
+        event.preventDefault();
+        tab.open = true;
+        tab.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       });
     });
   };

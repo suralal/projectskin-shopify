@@ -1,0 +1,56 @@
+{% comment %}
+  Short certification trust chips in the PDP buy box.
+  Link opens the on-page Certificates accordion when present.
+{% endcomment %}
+{% liquid
+  assign cert_anchor = blank
+  assign chip_1 = blank
+  assign chip_2 = blank
+  assign chip_3 = blank
+
+  case product.handle
+    when 'refreshing-cleanser-acne-prone-skin'
+      assign cert_anchor = 'cleanser'
+      assign chip_1 = 'FDA approved'
+      assign chip_2 = 'Dermatologically tested'
+    when '5-niacinamide-serum-acne-prone-skin'
+      assign cert_anchor = 'serum'
+      assign chip_1 = 'FDA approved'
+      assign chip_2 = 'Dermatologically tested'
+    when 'calming-moisturiser-acne-prone-skin'
+      assign cert_anchor = 'moisturiser'
+      assign chip_1 = 'FDA approved'
+      assign chip_2 = 'Dermatologically tested'
+    when 'protecting-sunscreen-acne-prone-skin'
+      assign cert_anchor = 'sunscreen'
+      assign chip_1 = 'FDA approved'
+      assign chip_2 = 'Dermatologically tested'
+      assign chip_3 = 'SPF lab verified'
+    when 'clear-seal'
+      assign cert_anchor = 'clear-seal'
+      assign chip_1 = 'Dermatologically tested'
+      assign chip_2 = 'Claim tested'
+    when 'active-boba-encapsulated-cream-acne-prone-skin'
+      assign cert_anchor = 'boba'
+      assign chip_1 = 'Dermatologically tested'
+      assign chip_2 = 'Claim tested'
+    when 'project-skin-complete-4-step-skincare-routine-kit'
+      assign cert_anchor = 'brand'
+      assign chip_1 = 'FDA approved range'
+      assign chip_2 = 'Dermatologically tested'
+  endcase
+%}
+{% if cert_anchor != blank %}
+  <div class="pdp-cert-chips" aria-label="Product certifications">
+    <p class="pdp-cert-chips__label">Verified</p>
+    <div class="pdp-cert-chips__row">
+      {% if chip_1 != blank %}<span class="pdp-cert-chip">{{ chip_1 }}</span>{% endif %}
+      {% if chip_2 != blank %}<span class="pdp-cert-chip">{{ chip_2 }}</span>{% endif %}
+      {% if chip_3 != blank %}<span class="pdp-cert-chip">{{ chip_3 }}</span>{% endif %}
+      <a class="pdp-cert-chip pdp-cert-chip--link" href="#ProductCertificates" data-pdp-cert-open>
+        View certificates
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+{% endif %}

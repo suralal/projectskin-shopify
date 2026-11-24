@@ -59,7 +59,7 @@
           "settings": {
             "heading": "Why these actives",
             "content": "<ul><li><strong>Encapsulated Niacinamide 5%</strong> — oil balance, pores, and tone in a stabilised delivery matrix.</li><li><strong>SEPICONCONTROL™ A5 + Zinc PCA</strong> — dual sebum pathways most single-active serums skip.</li><li><strong>PDRN + Saccharide Isomerate</strong> — recovery signalling and lasting hydration so treatment stays comfortable.</li></ul><p><a href=\"/pages/ingredients#ingredient-niacinamide\">Read: Niacinamide at 5%</a> · <a href=\"/pages/acne\">Acne literacy</a></p>",
-            "open": true
+            "open": false
           }
         },
         "accordion_dos": {
@@ -383,6 +383,14 @@
         "padding_bottom": 72
       }
     },
+    "education": {
+      "type": "pdp-education-cta",
+      "settings": {
+        "padding_top": 48,
+        "padding_bottom": 56
+      },
+      "disabled": true
+    },
     "faq": {
       "type": "pdp-faq",
       "blocks": {
@@ -483,13 +491,14 @@
   },
   "order": [
     "main",
+    "ingredients",
     "differentiation",
     "experience",
-    "ingredients",
     "steps",
     "reviews",
     "trust",
     "related",
+    "education",
     "faq"
   ]
 }

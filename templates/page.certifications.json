@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "certs": {
+      "type": "ps-certifications",
+      "settings": {
+        "eyebrow": "Testing & approvals",
+        "heading": "Certifications",
+        "text": "Download FDA approvals, dermatological certificates, SPF testing, and claim reports for Project Skin products.",
+        "note": "Documents reflect product approvals and laboratory testing. “FDA” here refers to applicable Indian regulatory approvals for cosmetics / drugs as issued for these products — not a US FDA drug approval claim.",
+        "footer_note": "Need a specific batch COA or an older revision? Email support@theprojectskin.com and we will share what we can."
+      }
+    }
+  },
+  "order": ["certs"]
+}

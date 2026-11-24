@@ -9,23 +9,11 @@
     assign display_title = product.title
   endif
   assign display_price = current_variant.price | money
-  assign display_description = section.settings.product_description
   assign display_inventory_text = 'In stock and ready to ship'
   assign display_inventory_tone = 'available'
   if section.settings.use_custom_content
     assign display_title = section.settings.title_override | default: product.title
     assign display_price = section.settings.price_override | default: display_price
-  endif
-  if display_description == blank
-    capture catalog_description
-      render 'product-description-catalog', product: product
-    endcapture
-    assign catalog_description = catalog_description | strip
-    if catalog_description != blank
-      assign display_description = catalog_description
-    else
-      assign display_description = product.description
-    endif
   endif
   unless current_variant.available
     assign display_inventory_text = 'Currently unavailable'
@@ -53,6 +41,21 @@
     endcapture
     assign concern_line = concern_line | strip
   endif
+
+  assign has_multi_choice_option = false
+  assign single_size_label = blank
+  for option in product.options_with_values
+    if option.values.size > 1
+      assign has_multi_choice_option = true
+    elsif option.values.size == 1
+      assign option_name_down = option.name | downcase
+      if option_name_down contains 'size' or option_name_down contains 'volume' or option_name_down contains 'weight'
+        assign single_size_label = option.values.first
+      elsif single_size_label == blank and product.has_only_default_variant == false
+        assign single_size_label = option.values.first
+      endif
+    endif
+  endfor
 %}
 
 <section class="pdp-main pdp-main--{{ section.settings.gallery_layout }}" data-product-section data-pdp-root data-product-palette="{{ product_palette }}">
@@ -65,6 +68,7 @@
       {% render 'pdp-thumbnail-gallery', section: section, product: product, display_title: display_title %}
     {% else %}
     <div class="pdp-gallery" data-product-gallery>
+      {% render 'pdp-cert-stamp', product: product %}
       {% comment %}
         Shopify Admin product media is the source of truth.
         Theme-asset galleries are only a fallback when a product has no media yet.
@@ -118,7 +122,12 @@
           {% if concern_line != blank %}
             <p class="pdp-concern">{{ concern_line }}</p>
           {% endif %}
-          <h1>{{ display_title }}</h1>
+          <h1>
+            {{ display_title }}
+            {% if single_size_label != blank and has_multi_choice_option == false %}
+              <span class="pdp-title__size">{{ single_size_label }}</span>
+            {% endif %}
+          </h1>
           {% capture pdp_active_line %}{% render 'product-active-line', product: product %}{% endcapture %}
           {% assign pdp_active_line = pdp_active_line | strip %}
           {% if pdp_active_line != blank %}
@@ -129,9 +138,10 @@
           {% if section.settings.mechanism_line != blank %}
             {% assign mechanism_line = section.settings.mechanism_line %}
           {% endif %}
-          {% if mechanism_line != blank %}
-            <p class="pdp-mechanism">{{ mechanism_line }}</p>
-          {% endif %}
+          {% comment %}
+            Long mechanism prose is moved out of the buy path — outcomes +
+            description below cover formula detail without crowding the ATC.
+          {% endcomment %}
           {% liquid
             comment
               Judge.me prints the count inside its badge markup. Read its own
@@ -147,48 +157,66 @@
               assign jm_thin = true
             endif
           %}
-          {% if section.settings.use_judgeme_rating %}
-            <div class="pdp-rating pdp-rating--judgeme{% if jm_thin %} pdp-rating--thin{% endif %}">
-              <div class="jdgm-widget jdgm-preview-badge" data-id="{{ product.id }}">
-                {{ product.metafields.judgeme.badge }}
+          {% render 'pdp-suitable-for', product: product %}
+          <div class="pdp-info__meta">
+            {% if section.settings.use_judgeme_rating %}
+              <div class="pdp-rating pdp-rating--judgeme{% if jm_thin %} pdp-rating--thin{% endif %}">
+                <div class="jdgm-widget jdgm-preview-badge" data-id="{{ product.id }}">
+                  {{ product.metafields.judgeme.badge }}
+                </div>
+                <span class="pdp-rating__divider" aria-hidden="true">·</span>
+                <button
+                  type="button"
+                  class="pdp-rating__write-btn"
+                  data-write-review-trigger
+                  data-product-id="{{ product.id }}"
+                  aria-label="Write a review for {{ product.title | escape }}"
+                >
+                  Write a review
+                </button>
               </div>
-              <span class="pdp-rating__divider" aria-hidden="true">·</span>
-              <button
-                type="button"
-                class="pdp-rating__write-btn"
-                data-write-review-trigger
-                data-product-id="{{ product.id }}"
-                aria-label="Write a review for {{ product.title | escape }}"
-              >
-                Write a review
-              </button>
-            </div>
-          {% elsif section.settings.show_rating %}
-            <div class="pdp-rating" aria-label="{{ section.settings.rating }} out of 5 stars">
-              <span class="pdp-stars" aria-hidden="true">★★★★★</span>
-              <strong>{{ section.settings.rating }}</strong>
-              {%- comment -%}
-                A 5.0 from two reviews reads as "nobody has bought this".
-                Below the threshold the score stands alone and the count is withheld.
-              {%- endcomment -%}
-              {% assign review_count_num = section.settings.review_count | plus: 0 %}
-              {% if review_count_num >= section.settings.review_count_threshold %}
-                <a href="#PdpReviews">({{ section.settings.review_count }} reviews)</a>
+            {% elsif section.settings.show_rating %}
+              <div class="pdp-rating" aria-label="{{ section.settings.rating }} out of 5 stars">
+                <span class="pdp-stars" aria-hidden="true">★★★★★</span>
+                <strong>{{ section.settings.rating }}</strong>
+                {%- comment -%}
+                  A 5.0 from two reviews reads as "nobody has bought this".
+                  Below the threshold the score stands alone and the count is withheld.
+                {%- endcomment -%}
+                {% assign review_count_num = section.settings.review_count | plus: 0 %}
+                {% if review_count_num >= section.settings.review_count_threshold %}
+                  <a href="#PdpReviews">({{ section.settings.review_count }} reviews)</a>
+                {% endif %}
+                <span class="pdp-rating__divider" aria-hidden="true">·</span>
+                <button
+                  type="button"
+                  class="pdp-rating__write-btn"
+                  data-write-review-trigger
+                  data-product-id="{{ product.id }}"
+                  aria-label="Write a review for {{ product.title | escape }}"
+                >
+                  Write a review
+                </button>
+              </div>
+            {% else %}
+              <span class="pdp-info__meta-spacer" aria-hidden="true"></span>
+            {% endif %}
+            {% render 'pdp-share', product: product %}
+          </div>
+          <div class="pdp-price" {% unless section.settings.use_custom_content %}data-product-price{% endunless %}>
+            {% if current_variant.compare_at_price > current_variant.price %}
+              <span class="pdp-price__now">{{ display_price }}</span>
+              <s class="pdp-price__was">{{ current_variant.compare_at_price | money }}</s>
+              {% assign save_amount = current_variant.compare_at_price | minus: current_variant.price %}
+              {% assign save_pct = save_amount | times: 100.0 | divided_by: current_variant.compare_at_price | round %}
+              {% if save_pct > 0 %}
+                <span class="pdp-price__save">Save {{ save_pct }}%</span>
               {% endif %}
-              <span class="pdp-rating__divider" aria-hidden="true">·</span>
-              <button
-                type="button"
-                class="pdp-rating__write-btn"
-                data-write-review-trigger
-                data-product-id="{{ product.id }}"
-                aria-label="Write a review for {{ product.title | escape }}"
-              >
-                Write a review
-              </button>
-            </div>
-          {% endif %}
-          <div class="pdp-price" {% unless section.settings.use_custom_content %}data-product-price{% endunless %}>{{ display_price }}</div>
-          <p class="pdp-tax">Taxes included. <a href="{{ shop.shipping_policy.url }}">Shipping</a> calculated at checkout.</p>
+            {% else %}
+              {{ display_price }}
+            {% endif %}
+          </div>
+          <p class="pdp-tax">Inclusive of taxes</p>
         </header>
 
         {% if section.settings.show_demo_swatches %}
@@ -199,12 +227,14 @@
               <label title="{{ section.settings.swatch_2_label }}"><input type="radio" name="display-color-{{ section.id }}" value="{{ section.settings.swatch_2_label }}"><span style="--swatch: {{ section.settings.swatch_2_color }}"></span></label>
             </div>
           </fieldset>
-        {% elsif section.settings.show_variant_picker and product.has_only_default_variant == false %}
+        {% elsif section.settings.show_variant_picker and has_multi_choice_option %}
           {% for option in product.options_with_values %}
-            <fieldset class="pdp-variants">
-              <legend>{{ option.name }}: <strong>{{ option.selected_value }}</strong></legend>
-              <div>{% for value in option.values %}<label><input type="radio" name="option-{{ option.position }}-{{ section.id }}" value="{{ value | escape }}" data-option-index="{{ forloop.parentloop.index0 }}" {% if option.selected_value == value %}checked{% endif %}><span>{{ value }}</span></label>{% endfor %}</div>
-            </fieldset>
+            {% if option.values.size > 1 %}
+              <fieldset class="pdp-variants">
+                <legend>{{ option.name }}: <strong>{{ option.selected_value }}</strong></legend>
+                <div>{% for value in option.values %}<label><input type="radio" name="option-{{ option.position }}-{{ section.id }}" value="{{ value | escape }}" data-option-index="{{ forloop.parentloop.index0 }}" {% if option.selected_value == value %}checked{% endif %}><span>{{ value }}</span></label>{% endfor %}</div>
+              </fieldset>
+            {% endif %}
           {% endfor %}
         {% endif %}
 
@@ -224,52 +254,39 @@
         </div>
         {% endif %}
 
-        <div class="pdp-buy-row">
-          <div class="quantity pdp-quantity"><button type="button" data-qty="minus" aria-label="Decrease quantity">−</button><input name="quantity" value="1" min="1" inputmode="numeric" aria-label="Quantity"><button type="button" data-qty="plus" aria-label="Increase quantity">+</button></div>
-          <button class="pdp-atc" type="submit" data-product-submit data-add-label="{{ section.settings.add_label | escape }}" {% unless current_variant.available %}disabled{% endunless %}>{% if current_variant.available %}{{ section.settings.add_label }} - {{ display_price }}{% else %}Sold out{% endif %}</button>
+        <div class="pdp-buy">
+          <div class="pdp-buy__qty">
+            <span class="pdp-buy__qty-label">Qty</span>
+            <div class="quantity pdp-quantity"><button type="button" data-qty="minus" aria-label="Decrease quantity">−</button><input name="quantity" value="1" min="1" inputmode="numeric" aria-label="Quantity"><button type="button" data-qty="plus" aria-label="Increase quantity">+</button></div>
+          </div>
+          <button class="pdp-atc" type="submit" data-product-submit data-add-label="{{ section.settings.add_label | escape }}" {% unless current_variant.available %}disabled{% endunless %}>{% if current_variant.available %}{{ section.settings.add_label }}{% else %}Sold out{% endif %}</button>
+          {% if section.settings.show_dynamic_checkout %}
+            <div class="pdp-flexy-buynow">
+              {% render 'flexype-button', type: 'buynow' %}
+            </div>
+          {% endif %}
         </div>
-        {% if section.settings.show_dynamic_checkout %}
-          <div class="pdp-flexy-buynow">
-            {% render 'flexype-button', type: 'buynow' %}
-          </div>
-        {% endif %}
-        {% if section.settings.shipping_text != blank or section.settings.returns_text != blank %}
-          <ul class="pdp-policy-list" role="list">
-            {% if section.settings.shipping_text != blank %}
-              <li>{% render 'icon', name: 'shipping' %}{{ section.settings.shipping_text }}</li>
-            {% endif %}
-            {% if section.settings.returns_text != blank %}
-              <li>{% render 'icon', name: 'guarantee' %}{{ section.settings.returns_text }}</li>
-            {% endif %}
-          </ul>
-        {% endif %}
-        {% render 'pdp-share', product: product %}
-        {% if outcome_blocks.size > 0 %}
-          <div class="pdp-outcomes" aria-label="Key product outcomes">
-            {% for block in outcome_blocks %}
-              <article class="pdp-outcome" {{ block.shopify_attributes }}>
-                {% if block.settings.stat != blank %}<strong>{{ block.settings.stat }}</strong>{% endif %}
-                <span>{{ block.settings.label }}</span>
-                {% if block.settings.detail != blank %}<small>{{ block.settings.detail }}</small>{% endif %}
-              </article>
-            {% endfor %}
-          </div>
-        {% else %}
-          {% render 'product-outcomes', product: product %}
-        {% endif %}
-        {% if display_description != blank %}<div class="pdp-description rte">{{ display_description }}</div>{% endif %}
+        {% render 'pdp-buy-assurances', shipping_text: section.settings.shipping_text, returns_text: section.settings.returns_text %}
         {% if section.settings.gift_text != blank %}<div class="pdp-gift">{{ section.settings.gift_text }}</div>{% endif %}
       {% endform %}
 
-      {% if highlight_blocks.size > 0 %}<div class="pdp-highlights">
-        {% assign highlight_index = 0 %}
-        {% for block in section.blocks %}{% if block.type == 'highlight' %}
-          {% assign highlight_index = highlight_index | plus: 1 %}
-          {% assign fallback_highlight = 'pdp-highlight-cruelty.jpg' %}{% if highlight_index == 2 %}{% assign fallback_highlight = 'pdp-highlight-paraben.jpg' %}{% elsif highlight_index == 3 %}{% assign fallback_highlight = 'pdp-highlight-vegan.jpg' %}{% endif %}
-          {% if section.settings.gallery_layout == 'thumbnails' %}{% assign fallback_highlight = 'pdp-hydra-highlight-vegan.jpg' %}{% if highlight_index == 2 %}{% assign fallback_highlight = 'pdp-hydra-highlight-alcohol.jpg' %}{% elsif highlight_index == 3 %}{% assign fallback_highlight = 'pdp-hydra-highlight-paraben.jpg' %}{% endif %}{% endif %}
-          <article {{ block.shopify_attributes }}>{% render 'purity-image', image: block.settings.image, fallback_asset: fallback_highlight, fallback_width: 130, fallback_height: 130, alt: block.settings.heading, sizes: '72px' %}<span>{{ block.settings.heading }}</span></article>
-        {% endif %}{% endfor %}
-      </div>{% endif %}
+      {% if outcome_blocks.size > 0 %}
+        <div class="pdp-outcomes pdp-outcomes--secondary" aria-label="Key product outcomes">
+          {% for block in outcome_blocks %}
+            <article class="pdp-outcome" {{ block.shopify_attributes }}>
+              {% if block.settings.stat != blank %}<strong>{{ block.settings.stat }}</strong>{% endif %}
+              <span>{{ block.settings.label }}</span>
+              {% if block.settings.detail != blank %}<small>{{ block.settings.detail }}</small>{% endif %}
+            </article>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="pdp-outcomes-wrap pdp-outcomes--secondary">
+          {% render 'product-outcomes', product: product %}
+        </div>
+      {% endif %}
+
+      {% render 'pdp-may-like', product: product, limit: 4 %}
 
       {% if benefit_blocks.size > 0 %}<div class="pdp-benefits"><h2>{{ section.settings.benefits_heading }}</h2><ul role="list">{% for block in benefit_blocks %}<li {{ block.shopify_attributes }}><span>✓</span>{{ block.settings.text }}</li>{% endfor %}</ul></div>{% endif %}
 
@@ -287,12 +304,13 @@
       {% endif %}
 
       {% if accordion_blocks.size > 0 %}
-        <div class="pdp-accordions" id="ProductIngredients">{% for block in accordion_blocks %}<details {% if block.settings.open %}open{% endif %} {{ block.shopify_attributes }}><summary>{{ block.settings.heading }} <span aria-hidden="true">+</span></summary><div class="pdp-accordion__content rte">{{ block.settings.content }}</div></details>{% endfor %}</div>
+        <div class="pdp-accordions" id="ProductIngredients">{% for block in accordion_blocks %}<details {% if block.settings.open %}open{% endif %} {{ block.shopify_attributes }}><summary>{{ block.settings.heading }} <span aria-hidden="true">+</span></summary><div class="pdp-accordion__content rte">{{ block.settings.content }}</div></details>{% endfor %}{% render 'pdp-certificates-accordion', product: product %}</div>
       {% else %}
         {% render 'product-accordion-defaults', product: product %}
+        <div class="pdp-accordions pdp-accordions--certs-only">
+          {% render 'pdp-certificates-accordion', product: product %}
+        </div>
       {% endif %}
-
-      {% render 'product-education-cta', product: product %}
 
       {% if pair_blocks.size > 0 %}<div class="pdp-pairs">
         <div class="pdp-pairs__head"><h2>{{ section.settings.pairs_heading }}</h2><div><button type="button" data-pdp-pair-dir="prev" aria-label="Previous product">{% render 'icon', name: 'arrow-left' %}</button><button type="button" data-pdp-pair-dir="next" aria-label="Next product">{% render 'icon', name: 'arrow-right' %}</button></div></div>
@@ -323,7 +341,7 @@
     </div>
   </div>
 
-  {% if section.settings.sticky_add_to_cart %}<div class="pdp-sticky-atc" data-sticky-atc><div class="pdp-sticky-atc__inner"><div class="pdp-sticky-atc__product">{% if product.handle == 'project-skin-complete-4-step-skincare-routine-kit' %}<img src="{{ 'project-skin-routine-kit.jpg' | asset_url }}" width="100" height="126" loading="lazy" alt="{{ display_title | escape }}">{% elsif product.featured_image %}{{ product.featured_image | image_url: width: 100 | image_tag: loading: 'lazy', alt: display_title }}{% endif %}<div><strong>{{ display_title }}</strong><span>{{ display_price }}</span></div></div>{% unless product.has_only_default_variant %}<div class="pdp-sticky-atc__variant">{{ current_variant.title }}</div>{% endunless %}{% form 'product', product %}<input type="hidden" name="id" value="{{ current_variant.id }}"><div class="quantity pdp-quantity"><button type="button" data-qty="minus">−</button><input name="quantity" value="1" min="1" inputmode="numeric" aria-label="Quantity"><button type="button" data-qty="plus">+</button></div><button class="pdp-atc" type="submit">{{ section.settings.add_label }}</button>{% endform %}</div></div>{% endif %}
+  {% if section.settings.sticky_add_to_cart %}<div class="pdp-sticky-atc" data-sticky-atc><div class="pdp-sticky-atc__inner"><div class="pdp-sticky-atc__product">{% if product.handle == 'project-skin-complete-4-step-skincare-routine-kit' %}<img src="{{ 'project-skin-routine-kit.jpg' | asset_url }}" width="100" height="126" loading="lazy" alt="{{ display_title | escape }}">{% elsif product.featured_image %}{{ product.featured_image | image_url: width: 100 | image_tag: loading: 'lazy', alt: display_title }}{% endif %}<div><strong>{{ display_title }}</strong><span>{{ display_price }}</span></div></div>{% unless product.has_only_default_variant %}<div class="pdp-sticky-atc__variant">{{ current_variant.title }}</div>{% endunless %}{% form 'product', product %}<input type="hidden" name="id" value="{{ current_variant.id }}"><div class="quantity pdp-quantity"><button type="button" data-qty="minus">−</button><input name="quantity" value="1" min="1" inputmode="numeric" aria-label="Quantity"><button type="button" data-qty="plus">+</button></div><button class="pdp-atc" type="submit" data-add-label="{{ section.settings.add_label | escape }}" {% unless current_variant.available %}disabled{% endunless %}>{% if current_variant.available %}{{ section.settings.add_label }}{% else %}Sold out{% endif %}</button>{% endform %}</div></div>{% endif %}
 
   <dialog class="pdp-video-dialog" data-pdp-video-dialog><button class="pdp-video-dialog__close" type="button" data-pdp-video-close aria-label="Close video">{% render 'icon', name: 'close' %}</button><video controls playsinline data-pdp-dialog-video></video></dialog>
   <dialog class="pdp-question-dialog" data-pdp-question-dialog><button class="pdp-question-dialog__close" type="button" data-pdp-question-close aria-label="Close question form">{% render 'icon', name: 'close' %}</button><p class="pdp-eyebrow">Help Center</p><h2>{{ section.settings.question_heading }}</h2>{% form 'contact', data-clarity-mask: 'true' %}<label>Name<input type="text" name="contact[name]" autocomplete="name"></label><label>Email<input type="email" name="contact[email]" autocomplete="email" required></label><label>Your question<textarea name="contact[body]" rows="5" required></textarea></label><button class="pdp-atc" type="submit">Send Question</button>{% endform %}</dialog>

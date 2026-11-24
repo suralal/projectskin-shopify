@@ -1,0 +1,267 @@
+{% comment %}
+  Certifications & testing landing.
+  Dense accordion UX + sticky product jump + filter counts.
+{% endcomment %}
+{{ 'ps-certifications.css' | asset_url | stylesheet_tag }}
+
+{% liquid
+  assign groups = 'cleanser|Refreshing Cleanser|Daily cleanse approvals & clinical testing|refreshing-cleanser-acne-prone-skin|RC||serum|5% Niacinamide Serum|Treat-step approvals & clinical testing|5-niacinamide-serum-acne-prone-skin|NS||moisturiser|Calming Moisturiser|Barrier-support approvals & clinical testing|calming-moisturiser-acne-prone-skin|CM||sunscreen|Protecting Sunscreen SPF 50|FDA, clinical & SPF lab reports|protecting-sunscreen-acne-prone-skin|SP||clear-seal|Clear Seal|Dermatological & claim documentation|clear-seal|CS||boba|Active Boba Cream|Clinical certificate & claim report|active-boba-encapsulated-cream-acne-prone-skin|AB||brand|Brand & quality|Licence, range claims & COAs||BQ' | split: '||'
+%}
+
+<section class="ps-certs" id="Certifications-{{ section.id }}" data-ps-certs>
+  <div class="ps-certs__hero">
+    <div class="ps-certs__wrap">
+      {% if section.settings.eyebrow != blank %}
+        <p class="ps-certs__kicker">{{ section.settings.eyebrow }}</p>
+      {% endif %}
+      <h1>{{ section.settings.heading }}</h1>
+      {% if section.settings.text != blank %}
+        <p class="ps-certs__lede">{{ section.settings.text }}</p>
+      {% endif %}
+      {% if section.settings.note != blank %}
+        <p class="ps-certs__note">{{ section.settings.note }}</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="ps-certs__wrap">
+    <div class="ps-certs__controls">
+      <div class="ps-certs__filters" role="tablist" aria-label="Filter by document type">
+        <button type="button" class="ps-certs__filter is-active" data-certs-filter="all" aria-pressed="true">
+          All <span class="ps-certs__filter-count" data-count-for="all">0</span>
+        </button>
+        <button type="button" class="ps-certs__filter" data-certs-filter="fda" aria-pressed="false">
+          FDA <span class="ps-certs__filter-count" data-count-for="fda">0</span>
+        </button>
+        <button type="button" class="ps-certs__filter" data-certs-filter="derm" aria-pressed="false">
+          Dermatological <span class="ps-certs__filter-count" data-count-for="derm">0</span>
+        </button>
+        <button type="button" class="ps-certs__filter" data-certs-filter="spf" aria-pressed="false">
+          SPF testing <span class="ps-certs__filter-count" data-count-for="spf">0</span>
+        </button>
+        <button type="button" class="ps-certs__filter" data-certs-filter="claim" aria-pressed="false">
+          Claims <span class="ps-certs__filter-count" data-count-for="claim">0</span>
+        </button>
+        <button type="button" class="ps-certs__filter" data-certs-filter="quality" aria-pressed="false">
+          COA <span class="ps-certs__filter-count" data-count-for="quality">0</span>
+        </button>
+      </div>
+
+      <nav class="ps-certs__jumps" aria-label="Jump to product">
+        {% for group in groups %}
+          {% assign parts = group | split: '|' %}
+          <a class="ps-certs__jump" href="#{{ parts[0] }}" data-certs-jump="{{ parts[0] }}">{{ parts[1] }}</a>
+        {% endfor %}
+      </nav>
+
+      <p class="ps-certs__meta" data-certs-meta>Showing all documents</p>
+    </div>
+
+    <div class="ps-certs__list">
+      {% for group in groups %}
+        {% assign parts = group | split: '|' %}
+        {% assign gid = parts[0] %}
+        {% assign gtitle = parts[1] %}
+        {% assign gcopy = parts[2] %}
+        {% assign ghandle = parts[3] %}
+        {% assign ginitials = parts[4] %}
+        {% assign gproduct = blank %}
+        {% if ghandle != blank %}
+          {% assign gproduct = all_products[ghandle] %}
+        {% endif %}
+
+        <details class="ps-certs__panel" id="{{ gid }}" data-certs-group="{{ gid }}" {% if forloop.first %}open{% endif %}>
+          <summary class="ps-certs__summary">
+            {% if gproduct != blank and gproduct.featured_image != blank %}
+              {{
+                gproduct.featured_image
+                | image_url: width: 120
+                | image_tag: class: 'ps-certs__thumb', loading: 'lazy', widths: '52,104,120', sizes: '52px', alt: gtitle
+              }}
+            {% else %}
+              <span class="ps-certs__thumb ps-certs__thumb--placeholder" aria-hidden="true">{{ ginitials }}</span>
+            {% endif %}
+            <div class="ps-certs__summary-copy">
+              <h2>{{ gtitle }}</h2>
+              <p>{{ gcopy }}</p>
+            </div>
+            <div class="ps-certs__summary-meta">
+              <span data-certs-group-count>—</span>
+              <span class="ps-certs__chevron" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 4.25L6 7.75L9.5 4.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+          </summary>
+
+          <div class="ps-certs__rows">
+            {% case gid %}
+              {% when 'cleanser' %}
+                {% render 'ps-cert-card', category: 'fda', title: 'FDA approval — Refreshing Cleanser', summary: 'Product approval documentation.', file: 'cert-fda-cleanser.pdf' %}
+                {% render 'ps-cert-card', category: 'derm', title: 'Dermatological clinical certificate', summary: 'Clinical certificate from dermatological testing.', file: 'cert-derm-cleanser.pdf' %}
+              {% when 'serum' %}
+                {% render 'ps-cert-card', category: 'fda', title: 'FDA approval — Niacinamide serum', summary: 'Product approval documentation.', file: 'cert-fda-serum.pdf' %}
+                {% render 'ps-cert-card', category: 'derm', title: 'Dermatological clinical certificate', summary: 'Clinical certificate from dermatological testing.', file: 'cert-derm-serum.pdf' %}
+              {% when 'moisturiser' %}
+                {% render 'ps-cert-card', category: 'fda', title: 'FDA approval — Moisturiser', summary: 'Product approval documentation.', file: 'cert-fda-moisturiser.pdf' %}
+                {% render 'ps-cert-card', category: 'derm', title: 'Dermatological clinical certificate', summary: 'Clinical certificate from dermatological testing.', file: 'cert-derm-moisturiser.pdf' %}
+              {% when 'sunscreen' %}
+                {% render 'ps-cert-card', category: 'fda', title: 'FDA approval — SPF 50 sunscreen', summary: 'Product approval documentation.', file: 'cert-fda-sunscreen.pdf' %}
+                {% render 'ps-cert-card', category: 'derm', title: 'Dermatological clinical certificate', summary: 'Clinical certificate from dermatological testing.', file: 'cert-derm-sunscreen.pdf' %}
+                {% render 'ps-cert-card', category: 'derm', title: 'SPF in-vitro testing certificate', summary: 'In-vitro SPF estimation certificate.', file: 'cert-derm-spf-invitro.pdf' %}
+                {% render 'ps-cert-card', category: 'spf', title: 'CCFT SPF sunscreen certificate', summary: 'CCFT certificate for SPF sunscreen.', file: 'cert-spf-ccft-certificate.pdf' %}
+                {% render 'ps-cert-card', category: 'spf', title: 'CCFT in-vitro certificate', summary: 'CCFT in-vitro SPF certificate.', file: 'cert-spf-ccft-invitro.pdf' %}
+                {% render 'ps-cert-card', category: 'spf', title: 'CCFT clinical testing report — SPF 50', summary: 'Clinical testing report for SPF 50.', file: 'cert-spf-ccft-clinical.pdf' %}
+                {% render 'ps-cert-card', category: 'claim', title: 'Clinical claim report — SPF 50', summary: 'Claim support report for SPF 50.', file: 'cert-claim-sunscreen.pdf' %}
+              {% when 'clear-seal' %}
+                {% render 'ps-cert-card', category: 'derm', title: 'Dermatological clinical certificate', summary: 'Clinical certificate from dermatological testing.', file: 'cert-derm-clear-seal.pdf' %}
+                {% render 'ps-cert-card', category: 'claim', title: 'Patch claim report', summary: 'Claim support report for Clear Seal.', file: 'cert-claim-clear-seal.pdf' %}
+              {% when 'boba' %}
+                {% render 'ps-cert-card', category: 'derm', title: 'Dermatological clinical certificate', summary: 'Clinical certificate for Encapsulated Boba Cream.', file: 'cert-derm-boba.pdf' %}
+                {% render 'ps-cert-card', category: 'claim', title: 'Clinical claim report', summary: 'Claim support report for Boba Cream.', file: 'cert-claim-boba.pdf' %}
+              {% when 'brand' %}
+                {% render 'ps-cert-card', category: 'fda', title: 'FDA licence — body dose', summary: 'Manufacturing / licence documentation.', file: 'cert-fda-licence.pdf' %}
+                {% render 'ps-cert-card', category: 'claim', title: 'Range dermatological claim support', summary: 'Claim support across the skincare range.', file: 'cert-claim-range.pdf' %}
+                {% render 'ps-cert-card', category: 'quality', title: 'Certificates of Analysis (COA)', summary: 'Batch quality documentation.', file: 'cert-coa.pdf' %}
+            {% endcase %}
+          </div>
+        </details>
+      {% endfor %}
+    </div>
+
+    <p class="ps-certs__empty" data-certs-empty>No documents in this category.</p>
+    {% if section.settings.footer_note != blank %}
+      <p class="ps-certs__footer">{{ section.settings.footer_note }}</p>
+    {% endif %}
+  </div>
+</section>
+
+<script>
+  (() => {
+    const root = document.querySelector('[data-ps-certs]');
+    if (!root) return;
+
+    const filters = [...root.querySelectorAll('[data-certs-filter]')];
+    const cards = [...root.querySelectorAll('[data-cert-card]')];
+    const groups = [...root.querySelectorAll('[data-certs-group]')];
+    const jumps = [...root.querySelectorAll('[data-certs-jump]')];
+    const empty = root.querySelector('[data-certs-empty]');
+    const meta = root.querySelector('[data-certs-meta]');
+    const countEls = [...root.querySelectorAll('[data-count-for]')];
+
+    const labels = {
+      all: 'all documents',
+      fda: 'FDA documents',
+      derm: 'dermatological documents',
+      spf: 'SPF testing documents',
+      claim: 'claim reports',
+      quality: 'COA documents'
+    };
+
+    const recount = () => {
+      const totals = { all: cards.length, fda: 0, derm: 0, spf: 0, claim: 0, quality: 0 };
+      cards.forEach((card) => {
+        const key = card.dataset.category;
+        if (totals[key] != null) totals[key] += 1;
+      });
+      countEls.forEach((el) => {
+        el.textContent = String(totals[el.dataset.countFor] || 0);
+      });
+      return totals;
+    };
+
+    const updateGroupCounts = (key) => {
+      groups.forEach((group) => {
+        const visible = [...group.querySelectorAll('[data-cert-card]')].filter((c) => !c.hidden).length;
+        const label = group.querySelector('[data-certs-group-count]');
+        if (label) label.textContent = visible === 1 ? '1 doc' : `${visible} docs`;
+        group.hidden = visible === 0;
+        const jump = root.querySelector(`[data-certs-jump="${group.dataset.certsGroup}"]`);
+        if (jump) jump.hidden = visible === 0;
+      });
+    };
+
+    const apply = (key, { openMatches = true } = {}) => {
+      filters.forEach((btn) => {
+        const on = btn.dataset.certsFilter === key;
+        btn.classList.toggle('is-active', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+
+      let visible = 0;
+      cards.forEach((card) => {
+        const show = key === 'all' || card.dataset.category === key;
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+
+      updateGroupCounts(key);
+
+      if (openMatches && key !== 'all') {
+        groups.forEach((group) => {
+          if (!group.hidden) group.open = true;
+        });
+      }
+
+      if (empty) empty.classList.toggle('is-visible', visible === 0);
+      if (meta) meta.textContent = `Showing ${visible} ${labels[key] || 'documents'}`;
+    };
+
+    filters.forEach((btn) => btn.addEventListener('click', () => apply(btn.dataset.certsFilter)));
+
+    jumps.forEach((jump) => {
+      jump.addEventListener('click', (e) => {
+        e.preventDefault();
+        const id = jump.dataset.certsJump;
+        const panel = document.getElementById(id);
+        if (!panel) return;
+        panel.open = true;
+        jumps.forEach((j) => j.classList.toggle('is-active', j === jump));
+        history.replaceState(null, '', `#${id}`);
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    recount();
+    apply('all', { openMatches: false });
+
+    const hash = (location.hash || '').replace('#', '');
+    if (hash) {
+      const panel = document.getElementById(hash);
+      if (panel) {
+        groups.forEach((g) => { g.open = g === panel; });
+        jumps.forEach((j) => j.classList.toggle('is-active', j.dataset.certsJump === hash));
+        requestAnimationFrame(() => panel.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+      }
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Certifications",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Testing & approvals" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Certifications" },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Intro",
+      "default": "Download FDA approvals, dermatological certificates, SPF testing, and claim reports for each Project Skin product."
+    },
+    {
+      "type": "textarea",
+      "id": "note",
+      "label": "Accuracy note",
+      "default": "“FDA” refers to applicable Indian regulatory approvals for these products — not a US FDA drug approval claim."
+    },
+    {
+      "type": "textarea",
+      "id": "footer_note",
+      "label": "Footer note",
+      "default": "Need a specific batch COA or an older revision? Email support@theprojectskin.com."
+    }
+  ],
+  "presets": [{ "name": "Certifications" }]
+}
+{% endschema %}

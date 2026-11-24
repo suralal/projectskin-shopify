@@ -428,5 +428,97 @@
     }
 
     syncAll();
+
+    // Keep Flexy cart dismissible: Escape, stuck lock after checkout back, unlabeled close btn.
+    (() => {
+      const LOCK = 'flexype-cart-dialog-open';
+
+      const dialogEl = () => {
+        try {
+          return document
+            .querySelector('flexy-cart-element')
+            ?.shadowRoot?.querySelector('.flexy-cart-dialog');
+        } catch (_) {
+          return null;
+        }
+      };
+
+      const reallyOpen = () => {
+        const d = dialogEl();
+        return !!(d && (d.open || d.classList.contains('visible')));
+      };
+
+      const clearLock = () => {
+        document.documentElement.classList.remove(LOCK);
+        document.body.classList.remove(LOCK);
+      };
+
+      const closeCart = () => {
+        try {
+          if (typeof window.FlexyPeCart?.close === 'function') window.FlexyPeCart.close();
+        } catch (_) {}
+        clearLock();
+        if (typeof window.PurityTheme?.closeCart === 'function') {
+          try {
+            window.PurityTheme.closeCart();
+          } catch (_) {}
+        }
+      };
+
+      const labelCloseBtn = () => {
+        const d = dialogEl();
+        if (!d) return;
+        const btn = [...d.querySelectorAll('button')].find((b) => {
+          const r = b.getBoundingClientRect();
+          return r.width > 0 && r.top < 80 && b.querySelector('svg');
+        });
+        if (btn && !btn.getAttribute('aria-label')) {
+          btn.setAttribute('aria-label', 'Close cart');
+          btn.setAttribute('title', 'Close cart');
+        }
+      };
+
+      const reconcile = () => {
+        if (!reallyOpen() && (document.documentElement.classList.contains(LOCK) || document.body.classList.contains(LOCK))) {
+          clearLock();
+        }
+        if (reallyOpen()) labelCloseBtn();
+      };
+
+      document.addEventListener(
+        'keydown',
+        (e) => {
+          if (e.key !== 'Escape') return;
+          if (!reallyOpen() && !document.documentElement.classList.contains(LOCK)) return;
+          e.preventDefault();
+          closeCart();
+        },
+        true,
+      );
+
+      window.addEventListener('pageshow', reconcile);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') reconcile();
+      });
+      window.addEventListener('focus', reconcile);
+
+      // After Flexy checkout closes, drop a stuck cart lock if the drawer is gone.
+      window.addEventListener('message', (event) => {
+        const raw = typeof event.data === 'string' ? event.data : '';
+        if (!raw) return;
+        if (raw.includes(SUCCESS_MSG) || raw.includes('flexy-checkout-close') || raw.includes(REDIRECT_MSG)) {
+          setTimeout(reconcile, 500);
+        }
+      });
+
+      const host = document.querySelector('flexy-cart-element');
+      if (host) {
+        const mo = new MutationObserver(reconcile);
+        mo.observe(host, { attributes: true, childList: true, subtree: true });
+        if (host.shadowRoot) mo.observe(host.shadowRoot, { attributes: true, childList: true, subtree: true });
+      }
+
+      reconcile();
+    })();
   })();
 </script>

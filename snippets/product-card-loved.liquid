@@ -229,7 +229,17 @@
           {% endif %}
         {% endif %}
 
-        <p class="ps-best-card__price">{{ current_variant.price | money }}</p>
+        <div class="ps-best-card__price">
+          <strong class="ps-best-card__price-now">{{ current_variant.price | money }}</strong>
+          {% if current_variant.compare_at_price > current_variant.price %}
+            <s class="ps-best-card__price-was">{{ current_variant.compare_at_price | money }}</s>
+            {% assign save_amount = current_variant.compare_at_price | minus: current_variant.price %}
+            {% assign save_pct = save_amount | times: 100.0 | divided_by: current_variant.compare_at_price | round %}
+            {% if save_pct > 0 %}
+              <span class="ps-best-card__price-save">Save {{ save_pct }}%</span>
+            {% endif %}
+          {% endif %}
+        </div>
         <button class="ps-best-card__atc" type="submit">Add to bag</button>
       {% endform %}
     {% else %}
@@ -239,7 +249,17 @@
           <strong>{{ loved_size }}</strong>
         </div>
       {% endif %}
-      <p class="ps-best-card__price">{{ p.price | money }}</p>
+      <div class="ps-best-card__price">
+        <strong class="ps-best-card__price-now">{{ p.price | money }}</strong>
+        {% if p.compare_at_price > p.price %}
+          <s class="ps-best-card__price-was">{{ p.compare_at_price | money }}</s>
+          {% assign save_amount = p.compare_at_price | minus: p.price %}
+          {% assign save_pct = save_amount | times: 100.0 | divided_by: p.compare_at_price | round %}
+          {% if save_pct > 0 %}
+            <span class="ps-best-card__price-save">Save {{ save_pct }}%</span>
+          {% endif %}
+        {% endif %}
+      </div>
       {% if p.available == false %}
         <a class="ps-best-card__atc ps-best-card__atc--link" href="{{ p.url }}">Sold out</a>
       {% else %}

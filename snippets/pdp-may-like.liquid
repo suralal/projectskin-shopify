@@ -1,0 +1,95 @@
+{% comment %}
+  Buy-column “Products you may like” rail — curated routine partners with quick Add.
+{% endcomment %}
+{% liquid
+  assign may_limit = limit | default: 4
+  assign may_shown = 0
+%}
+{% capture handle_blob %}{% render 'product-related-handles', product: product %}{% endcapture %}
+{% assign handle_list = handle_blob | strip | split: ',' %}
+
+{% for handle in handle_list %}
+  {% assign handle_clean = handle | strip %}
+  {% if handle_clean == blank %}{% continue %}{% endif %}
+  {% assign related_product = all_products[handle_clean] %}
+  {% if related_product != blank and related_product.id != product.id %}
+    {% assign may_shown = may_shown | plus: 1 %}
+  {% endif %}
+{% endfor %}
+
+{% if may_shown > 0 %}
+  <aside class="pdp-may-like" aria-label="Products you may like" data-pdp-may-like>
+    <div class="pdp-may-like__head">
+      <span class="pdp-may-like__icon" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h16l-1.2 11.2A2 2 0 0 1 16.8 21H7.2a2 2 0 0 1-2-1.8L4 8Z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg>
+      </span>
+      <strong>Products you may like</strong>
+      {% if may_shown > 1 %}
+        <div class="pdp-may-like__nav">
+          <button class="pdp-may-like__arrow" type="button" data-may-like-prev aria-label="Previous product">{% render 'icon', name: 'arrow-left' %}</button>
+          <button class="pdp-may-like__arrow" type="button" data-may-like-next aria-label="Next product">{% render 'icon', name: 'arrow-right' %}</button>
+        </div>
+      {% endif %}
+    </div>
+    <div class="pdp-may-like__rail" data-may-like-rail role="list">
+      {% assign may_shown = 0 %}
+      {% for handle in handle_list %}
+        {% assign handle_clean = handle | strip %}
+        {% if handle_clean == blank %}{% continue %}{% endif %}
+        {% assign related_product = all_products[handle_clean] %}
+        {% if related_product == blank or related_product.id == product.id %}{% continue %}{% endif %}
+        {% liquid
+          assign may_shown = may_shown | plus: 1
+          assign related_variant = related_product.selected_or_first_available_variant
+          assign related_size = blank
+          for option in related_product.options_with_values
+            assign option_name = option.name | downcase
+            if option_name contains 'size' or option_name contains 'weight' or option_name contains 'volume'
+              assign related_size = option.values.first
+              break
+            endif
+          endfor
+          if related_size == blank and related_product.has_only_default_variant == false
+            assign related_size = related_variant.title
+          endif
+        %}
+        {% capture related_title %}{% render 'product-display-title', product: related_product %}{% endcapture %}
+        {% assign related_title = related_title | strip %}
+        {% if related_title == blank %}{% assign related_title = related_product.title %}{% endif %}
+        <article class="pdp-may-like__card">
+          <a class="pdp-may-like__media" href="{{ related_product.url }}">
+            {% if related_product.featured_image %}
+              {{ related_product.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', widths: '80,120,160', sizes: '72px', alt: related_title }}
+            {% endif %}
+          </a>
+          <div class="pdp-may-like__body">
+            <a class="pdp-may-like__title" href="{{ related_product.url }}">{{ related_title }}</a>
+            {% if related_size != blank %}
+              <span class="pdp-may-like__size">{{ related_size }}</span>
+            {% endif %}
+            <div class="pdp-may-like__price">
+              <strong>{{ related_product.price | money }}</strong>
+              {% if related_product.compare_at_price > related_product.price %}
+                <s>{{ related_product.compare_at_price | money }}</s>
+                {% assign save_amount = related_product.compare_at_price | minus: related_product.price %}
+                {% assign save_pct = save_amount | times: 100.0 | divided_by: related_product.compare_at_price | round %}
+                {% if save_pct > 0 %}
+                  <span>{{ save_pct }}% Off</span>
+                {% endif %}
+              {% endif %}
+            </div>
+          </div>
+          {% if related_product.available %}
+            {% form 'product', related_product, class: 'pdp-may-like__form' %}
+              <input type="hidden" name="id" value="{{ related_variant.id }}">
+              <button class="pdp-may-like__add" type="submit">Add</button>
+            {% endform %}
+          {% else %}
+            <a class="pdp-may-like__add pdp-may-like__add--link" href="{{ related_product.url }}">View</a>
+          {% endif %}
+        </article>
+        {% if may_shown >= may_limit %}{% break %}{% endif %}
+      {% endfor %}
+    </div>
+  </aside>
+{% endif %}

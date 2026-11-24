@@ -16,6 +16,8 @@
         "link_faq_url": "/pages/faq",
         "link_guarantee_label": "Money Back Guarantee",
         "link_guarantee_url": "/pages/money-back-guarantee",
+        "link_certs_label": "Certifications",
+        "link_certs_url": "/pages/certifications",
         "policies_heading": "Policies",
         "link_terms_label": "Terms & Conditions",
         "link_terms_url": "/policies/terms-of-service",

@@ -1,0 +1,59 @@
+{% comment %}
+  PDP Certificates accordion/tab with this product's downloadable docs.
+{% endcomment %}
+{% liquid
+  assign cert_anchor = blank
+  case product.handle
+    when 'refreshing-cleanser-acne-prone-skin'
+      assign cert_anchor = 'cleanser'
+    when '5-niacinamide-serum-acne-prone-skin'
+      assign cert_anchor = 'serum'
+    when 'calming-moisturiser-acne-prone-skin'
+      assign cert_anchor = 'moisturiser'
+    when 'protecting-sunscreen-acne-prone-skin'
+      assign cert_anchor = 'sunscreen'
+    when 'clear-seal'
+      assign cert_anchor = 'clear-seal'
+    when 'active-boba-encapsulated-cream-acne-prone-skin'
+      assign cert_anchor = 'boba'
+    when 'project-skin-complete-4-step-skincare-routine-kit'
+      assign cert_anchor = 'brand'
+  endcase
+%}
+{% if cert_anchor != blank %}
+  <details class="pdp-cert-tab" id="ProductCertificates" data-pdp-cert-tab>
+    <summary>Certificates & lab reports <span aria-hidden="true">+</span></summary>
+    <div class="pdp-cert-tab__body">
+      <p class="pdp-cert-tab__intro">Download approvals and testing documents for this product.</p>
+      <ul class="pdp-cert-tab__list" role="list">
+        {% case product.handle %}
+          {% when 'refreshing-cleanser-acne-prone-skin' %}
+            <li><a href="{{ 'cert-fda-cleanser.pdf' | asset_url }}" target="_blank" rel="noopener" download>FDA approval <span>PDF</span></a></li>
+            <li><a href="{{ 'cert-derm-cleanser.pdf' | asset_url }}" target="_blank" rel="noopener" download>Dermatological clinical certificate <span>PDF</span></a></li>
+          {% when '5-niacinamide-serum-acne-prone-skin' %}
+            <li><a href="{{ 'cert-fda-serum.pdf' | asset_url }}" target="_blank" rel="noopener" download>FDA approval <span>PDF</span></a></li>
+            <li><a href="{{ 'cert-derm-serum.pdf' | asset_url }}" target="_blank" rel="noopener" download>Dermatological clinical certificate <span>PDF</span></a></li>
+          {% when 'calming-moisturiser-acne-prone-skin' %}
+            <li><a href="{{ 'cert-fda-moisturiser.pdf' | asset_url }}" target="_blank" rel="noopener" download>FDA approval <span>PDF</span></a></li>
+            <li><a href="{{ 'cert-derm-moisturiser.pdf' | asset_url }}" target="_blank" rel="noopener" download>Dermatological clinical certificate <span>PDF</span></a></li>
+          {% when 'protecting-sunscreen-acne-prone-skin' %}
+            <li><a href="{{ 'cert-fda-sunscreen.pdf' | asset_url }}" target="_blank" rel="noopener" download>FDA approval <span>PDF</span></a></li>
+            <li><a href="{{ 'cert-derm-sunscreen.pdf' | asset_url }}" target="_blank" rel="noopener" download>Dermatological clinical certificate <span>PDF</span></a></li>
+            <li><a href="{{ 'cert-spf-ccft-certificate.pdf' | asset_url }}" target="_blank" rel="noopener" download>CCFT SPF certificate <span>PDF</span></a></li>
+            <li><a href="{{ 'cert-claim-sunscreen.pdf' | asset_url }}" target="_blank" rel="noopener" download>Clinical claim report <span>PDF</span></a></li>
+          {% when 'clear-seal' %}
+            <li><a href="{{ 'cert-derm-clear-seal.pdf' | asset_url }}" target="_blank" rel="noopener" download>Dermatological clinical certificate <span>PDF</span></a></li>
+            <li><a href="{{ 'cert-claim-clear-seal.pdf' | asset_url }}" target="_blank" rel="noopener" download>Patch claim report <span>PDF</span></a></li>
+          {% when 'active-boba-encapsulated-cream-acne-prone-skin' %}
+            <li><a href="{{ 'cert-derm-boba.pdf' | asset_url }}" target="_blank" rel="noopener" download>Dermatological clinical certificate <span>PDF</span></a></li>
+            <li><a href="{{ 'cert-claim-boba.pdf' | asset_url }}" target="_blank" rel="noopener" download>Clinical claim report <span>PDF</span></a></li>
+          {% when 'project-skin-complete-4-step-skincare-routine-kit' %}
+            <li><a href="{{ 'cert-fda-licence.pdf' | asset_url }}" target="_blank" rel="noopener" download>FDA licence <span>PDF</span></a></li>
+            <li><a href="{{ 'cert-claim-range.pdf' | asset_url }}" target="_blank" rel="noopener" download>Range claim support <span>PDF</span></a></li>
+            <li><a href="{{ 'cert-coa.pdf' | asset_url }}" target="_blank" rel="noopener" download>Certificates of Analysis <span>PDF</span></a></li>
+        {% endcase %}
+      </ul>
+      <a class="pdp-cert-tab__all" href="/pages/certifications#{{ cert_anchor }}">View all certifications →</a>
+    </div>
+  </details>
+{% endif %}

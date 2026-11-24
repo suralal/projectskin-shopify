@@ -231,7 +231,11 @@
     {% endif %}
   </header>
 
-  {% if section.settings.show_twin_cta %}
+  {% comment %}
+    Mobile Skin Twin strip — skip on product pages so the PDP buy path
+    stays clear of a second CTA under the header.
+  {% endcomment %}
+  {% if section.settings.show_twin_cta and template.name != 'product' %}
     <div class="ps-twin-bar" data-ps-twin-bar>
       <a
         class="ps-twin-bar__link"
@@ -292,8 +296,8 @@
                   {% assign mobile_labels = 'Shop all|Acne care|Complete routines' | split: '|' %}
                   {% assign mobile_urls = '/collections/all|/pages/acne|/products/project-skin-complete-4-step-skincare-routine-kit' | split: '|' %}
                 {% elsif block.settings.preset == 'learn' %}
-                  {% assign mobile_labels = 'The Science|Ingredients|Journal|Philosophy|Climate|Consultation|Acne|Monsoon|Winter' | split: '|' %}
-                  {% assign mobile_urls = '/pages/the-science|/pages/ingredients|/pages/journal|/pages/philosophy|/pages/climate|/pages/consultation|/pages/acne|/pages/monsoon|/pages/winter' | split: '|' %}
+                  {% assign mobile_labels = 'The Science|Ingredients|Certifications|Journal|Philosophy|Climate|Consultation|Acne|Monsoon|Winter' | split: '|' %}
+                  {% assign mobile_urls = '/pages/the-science|/pages/ingredients|/pages/certifications|/pages/journal|/pages/philosophy|/pages/climate|/pages/consultation|/pages/acne|/pages/monsoon|/pages/winter' | split: '|' %}
                 {% elsif block.settings.preset == 'skincare' %}
                   {% assign mobile_labels = 'Cleansers|Toners|Serums|Moisturizers|Sunscreen|Skin treatments' | split: '|' %}
                 {% else %}

@@ -1,0 +1,31 @@
+{% comment %}
+  Compact downloadable certificate row.
+  Accepts: category, title, summary, file (theme asset filename)
+{% endcomment %}
+{% liquid
+  assign badge = 'Document'
+  case category
+    when 'fda'
+      assign badge = 'FDA'
+    when 'derm'
+      assign badge = 'Derm'
+    when 'spf'
+      assign badge = 'SPF'
+    when 'claim'
+      assign badge = 'Claim'
+    when 'quality'
+      assign badge = 'COA'
+  endcase
+  assign file_url = file | asset_url
+%}
+<article class="ps-certs__row" data-cert-card data-category="{{ category | escape }}">
+  <span class="ps-certs__badge">{{ badge }}</span>
+  <div class="ps-certs__row-copy">
+    <h3>{{ title }}</h3>
+    {% if summary != blank %}<p>{{ summary }}</p>{% endif %}
+  </div>
+  <a class="ps-certs__download" href="{{ file_url }}" target="_blank" rel="noopener" download>
+    PDF
+    <span aria-hidden="true">↓</span>
+  </a>
+</article>

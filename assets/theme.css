@@ -58,6 +58,9 @@ body{font-size:var(--body-size,15px)}h1,h2,h3,h4,h5,h6,.site-logo{font-family:va
 /* Stick the Shopify section itself (not the inner wrap) so sticky survives page scroll. */
 .shopify-section-group-header-group:has(.announcement){position:sticky;top:0;z-index:320}
 .shopify-section-group-header-group:has([data-site-header]){position:sticky;top:var(--ps-announcement-h,32px);z-index:310;background:rgba(255,255,255,.96)}
+/* Mobile nav lives in header-group (z 310). Drawer backdrop is 330 in overlay-group —
+   without this bump the dim overlay paints on top of the menu and blocks taps. */
+.shopify-section-group-header-group:has(.mobile-nav.is-open){z-index:360}
 .site-header-wrap--sticky{position:relative;top:auto;z-index:1;transition:box-shadow .25s ease,background .25s ease;background:rgba(255,255,255,.96);backdrop-filter:blur(14px)}
 .site-header-wrap--sticky.is-scrolled{box-shadow:0 8px 28px rgba(20,20,17,.07);background:color-mix(in srgb,var(--background,#fff) 94%,transparent);backdrop-filter:blur(14px)}
 .site-header-wrap--sticky.is-hidden{transform:none}
@@ -101,5 +104,5 @@ img{max-width:100%;height:auto}.rte img{height:auto}.product-card__media img,.he
 /* FlexyPe checkout / buy-now spacing */
 .cart-drawer__flexy{margin-top:10px}
 .ps-cart-summary__flexy{margin:14px 0 10px}
-.pdp-flexy-buynow{margin-top:10px;width:100%}
+.pdp-flexy-buynow{margin-top:0;width:100%}
 .pdp-flexy-buynow .flexy-btn{width:100%}

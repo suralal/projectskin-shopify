@@ -81,7 +81,7 @@
           "settings": {
             "heading": "Product Details",
             "content": "<p>Hydrate, protect, and perfect with Hydra Tint Shield - a moisture-rich tinted sunscreen for fresh, dewy coverage. Lightweight and breathable, it evens tone and protects with SPF, making it your go-to for no-makeup days.</p>",
-            "open": true
+            "open": false
           }
         },
         "how_to_use": {
@@ -467,6 +467,14 @@
         "padding_bottom": 88
       }
     },
+    "education": {
+      "type": "pdp-education-cta",
+      "settings": {
+        "padding_top": 48,
+        "padding_bottom": 56
+      },
+      "disabled": true
+    },
     "faq": {
       "type": "pdp-faq",
       "blocks": {
@@ -591,6 +599,7 @@
     "related",
     "philosophy",
     "commitments",
+    "education",
     "faq",
     "gram"
   ]

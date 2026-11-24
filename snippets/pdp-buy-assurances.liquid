@@ -1,0 +1,27 @@
+{% comment %}
+  Compact post-ATC purchase signals — shipping, guarantee, testing.
+{% endcomment %}
+{% liquid
+  assign ship_line = shipping_text
+  assign return_line = returns_text
+  if ship_line == blank
+    assign ship_line = 'Ships across India'
+  endif
+  if return_line == blank
+    assign return_line = '30-day money-back'
+  endif
+%}
+<ul class="pdp-assurances" role="list">
+  <li>
+    <span aria-hidden="true">✓</span>
+    {{ ship_line }}
+  </li>
+  <li>
+    <span aria-hidden="true">✓</span>
+    <a href="/pages/money-back-guarantee">{{ return_line }}</a>
+  </li>
+  <li>
+    <span aria-hidden="true">✓</span>
+    <a href="#ProductCertificates" data-pdp-cert-open>Lab certificates</a>
+  </li>
+</ul>
