@@ -8,6 +8,7 @@
     {% render 'structured-data' %}
     {% if settings.consent_enhanced %}{% render 'project-skin-consent' %}{% endif %}
     {{ content_for_header }}
+    <script src="{{ 'ps-meta-atc-dedupe.js' | asset_url }}"></script>
     {% if settings.analytics_enabled %}{% render 'project-skin-analytics' %}{% endif %}
 
     <style>
