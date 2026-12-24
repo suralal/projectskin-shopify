@@ -127,6 +127,9 @@
 {% if settings.bing_site_verification != blank %}
   <meta name="msvalidate.01" content="{{ settings.bing_site_verification | escape }}">
 {% endif %}
+{% if settings.facebook_domain_verification != blank %}
+  <meta name="facebook-domain-verification" content="{{ settings.facebook_domain_verification | escape }}">
+{% endif %}
 {% if settings.pinterest_site_verification != blank %}
   <meta name="p:domain_verify" content="{{ settings.pinterest_site_verification | escape }}">
 {% endif %}

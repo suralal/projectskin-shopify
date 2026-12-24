@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "type": "header",
   "name": "Header group",
@@ -6,7 +15,7 @@
       "type": "announcement-bar",
       "blocks": {
         "science": { "type": "announcement", "settings": { "text": "Science-led skincare engineered for Indian skin.", "link_label": "Explore the science", "link": "/pages/the-science" } },
-        "consult": { "type": "announcement", "settings": { "text": "Not sure where to begin? Speak with a dermatologist.", "link_label": "Book a consultation", "link": "/pages/consultation" } }
+        "consult": { "type": "announcement", "settings": { "text": "Dermatologist consultations are coming soon.", "link_label": "Join the waitlist", "link": "/pages/consultation" } }
       },
       "block_order": ["consult", "science"],
       "settings": { "layout": "marquee", "marquee_speed": 34, "speed": 6 }

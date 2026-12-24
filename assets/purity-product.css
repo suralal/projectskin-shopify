@@ -2005,6 +2005,7 @@ body.page-type-product .pdp-sticky-atc {
   position: relative;
   flex: 0 0 auto;
   margin: 0;
+  z-index: 40;
 }
 .pdp-share__toggle {
   display: inline-grid;
@@ -2035,7 +2036,8 @@ body.page-type-product .pdp-sticky-atc {
   position: absolute;
   top: calc(100% + 8px);
   right: 0;
-  z-index: 30;
+  left: auto;
+  z-index: 60;
   display: grid;
   min-width: 188px;
   padding: 8px;
@@ -2044,7 +2046,7 @@ body.page-type-product .pdp-sticky-atc {
   background: #fff;
   box-shadow: 0 14px 36px rgba(35, 31, 26, .14);
 }
-.pdp-share__menu[hidden] { display: none; }
+.pdp-share__menu[hidden] { display: none !important; }
 .pdp-share__item {
   position: relative;
   display: flex;
@@ -2082,6 +2084,24 @@ body.page-type-product .pdp-sticky-atc {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.02em;
+}
+/* Mobile: keep the custom menu inside the viewport (native share is preferred in JS). */
+@media (max-width: 900px) {
+  .pdp-info,
+  .pdp-info__meta,
+  .pdp-main,
+  .pdp-main__grid {
+    overflow: visible;
+  }
+  .pdp-share__menu {
+    position: fixed;
+    top: var(--pdp-share-top, auto);
+    left: var(--pdp-share-left, 12px);
+    right: auto;
+    width: var(--pdp-share-width, min(220px, calc(100vw - 24px)));
+    min-width: 0;
+    z-index: 80;
+  }
 }
 .pdp-rating--judgeme {
   min-height: 24px;
@@ -2839,6 +2859,13 @@ body.has-sticky-atc {
   width: 14px;
   height: 14px;
   color: #059669;
+}
+.phd-summary__note {
+  margin: 8px 0 0;
+  max-width: 36ch;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #8a867f;
 }
 
 /* Histogram Distribution */

@@ -1146,7 +1146,7 @@
         .filter(Boolean);
       if (this.inEl) {
         this.inEl.innerHTML = products.length
-          ? `<b>Formulated into</b>${products.map((name) => `<span>${name}</span>`).join('')}`
+          ? `<b>Formulated into </b>${products.map((name) => `<span>${name}</span>`).join(' ')}`
           : '';
       }
 

@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "guarantee": {
@@ -6,63 +15,63 @@
         "p1": {
           "type": "point",
           "settings": {
-            "title": "Try with a clear window",
-            "text": "If an unopened or eligible product does not feel right within the stated return window, contact us with your order details."
+            "title": "48-hour return window",
+            "text": "Contact support within 48 hours of delivery if your order arrives damaged, defective, leaking, incorrect, or expired / near expiry."
           }
         },
         "p2": {
           "type": "point",
           "settings": {
-            "title": "Literacy still comes first",
-            "text": "We would rather you understand the mechanism before you buy — and we stand behind that honesty when something is not the right fit."
+            "title": "What we need from you",
+            "text": "Share your order number, photos or video of the product and packaging, and a short description of the issue so we can confirm eligibility quickly."
           }
         },
         "p3": {
           "type": "point",
           "settings": {
-            "title": "How to start a return",
-            "text": "Write to support with your order number, product, and a short note. We will confirm eligibility and next steps."
+            "title": "Hygiene limits",
+            "text": "For safety reasons we cannot accept returns of opened or used products, items damaged by misuse or improper storage, clearance/promo exceptions unless damaged or incorrect, or marketplace purchases."
           }
         },
         "f1": {
           "type": "faq",
           "settings": {
-            "question": "Does every product qualify?",
-            "answer": "Eligibility follows the store return policy — typically unused or within the published window. Opened hygiene products may have limits for safety reasons."
+            "question": "Is this a general money-back guarantee?",
+            "answer": "No. Returns follow our Return & Refund Policy: eligible quality and fulfilment issues reported within 48 hours of delivery — not a broad try-and-return window for change of mind."
           }
         },
         "f2": {
           "type": "faq",
           "settings": {
             "question": "How long do I have?",
-            "answer": "Use the window shown at checkout and in your order email. If you are unsure, contact us before the window closes."
+            "answer": "48 hours from delivery for eligible cases. Requests after that window may not qualify. If you are unsure, contact us as soon as the order arrives."
           }
         },
         "f3": {
           "type": "faq",
           "settings": {
             "question": "Will I get a full refund?",
-            "answer": "Approved returns are refunded to the original payment method after we receive and check the item, minus any stated shipping exceptions."
+            "answer": "Approved returns are refunded to the original payment method after we receive and inspect the item. Refunds are typically initiated within 5–7 business days after approval."
           }
         }
       },
       "block_order": ["p1", "p2", "p3", "f1", "f2", "f3"],
       "settings": {
         "route_key": "guarantee",
-        "eyebrow": "Promise",
-        "heading": "Buy with clarity. Return with dignity.",
-        "text": "We want you confident in the science — and supported if a formula is not the right match. Here is how our money-back promise works in plain language.",
-        "primary_label": "Contact support",
-        "primary_link": "/pages/contact",
-        "secondary_label": "Read FAQs",
-        "secondary_link": "/pages/faq",
+        "eyebrow": "Returns",
+        "heading": "Returns that match our refund policy.",
+        "text": "This page summarises the same rules as our official Return & Refund Policy — no separate money-back promise beyond those terms.",
+        "primary_label": "Read full policy",
+        "primary_link": "/policies/refund-policy",
+        "secondary_label": "Contact support",
+        "secondary_link": "/pages/contact",
         "fallback_asset": "psr-philosophy-trust-1.jpg",
-        "body_heading": "The spirit of the promise",
-        "body_text": "Project Skin is literacy-led. That means fewer impulse stacks and more intentional purchases. When something still misses, we handle returns carefully and respectfully.",
+        "body_heading": "Aligned with our store policy",
+        "body_text": "Project Skin accepts returns only for damaged, defective, leaking, incorrect, or expired/near-expiry products when reported within 48 hours of delivery. That is the complete returns framework — everything else is explained on the formal policy page.",
         "faq_heading": "Return questions",
         "faq_text": "Short answers. For order-specific cases, write to us with your details.",
         "cta_heading": "Need help with an order?",
-        "cta_text": "Our team will guide eligibility, pickup or ship-back steps, and refund timing.",
+        "cta_text": "Our team will confirm eligibility, exchange or refund next steps, and timing.",
         "cta_label": "Contact us",
         "cta_link": "/pages/contact",
         "cta_secondary_label": "Browse formulas",

@@ -13,22 +13,22 @@
       assign loved_size = '30 ml'
       assign loved_rating = '5.0'
     when 'calming-moisturiser-acne-prone-skin'
-      assign loved_size = '50 ml'
+      assign loved_size = '60 gms'
       assign loved_rating = '4.9'
     when 'refreshing-cleanser-acne-prone-skin'
       assign loved_size = '100 ml'
       assign loved_rating = '4.8'
     when 'protecting-sunscreen-acne-prone-skin'
       assign loved_badge = 'SPF 50'
-      assign loved_size = '50 ml'
+      assign loved_size = '60 gms'
       assign loved_rating = '4.9'
     when 'clear-seal'
       assign loved_badge = 'New'
-      assign loved_size = '15 ml'
+      assign loved_size = '20 ml'
       assign loved_rating = '4.7'
     when 'active-boba-encapsulated-cream-acne-prone-skin'
       assign loved_badge = 'Hero formula'
-      assign loved_size = '50 g'
+      assign loved_size = '70 gms'
       assign loved_rating = '5.0'
   endcase
 
@@ -224,7 +224,7 @@
           {% if loved_size != blank or current_variant.title != 'Default Title' %}
             <div class="ps-best-card__size ps-best-card__size--static">
               <span>Size</span>
-              <strong>{% if loved_size != blank %}{{ loved_size }}{% else %}{{ current_variant.title }}{% endif %}</strong>
+              <strong>{% if current_variant.title != blank and current_variant.title != 'Default Title' %}{{ current_variant.title }}{% elsif loved_size != blank %}{{ loved_size }}{% endif %}</strong>
             </div>
           {% endif %}
         {% endif %}

@@ -14,7 +14,8 @@
     "gtmContainerId": {{ gtm_id | json }},
     "debug": {{ settings.analytics_debug_mode | json }},
     "clarity": {
-      "enabled": true
+      "enabled": {{ settings.clarity_enabled | default: true | json }},
+      "projectId": {{ settings.clarity_project_id | default: 'yim9brh4k0' | strip | json }}
     },
     "page": {
       "type": {{ request.page_type | json }},

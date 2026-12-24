@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero_banner": {
@@ -95,8 +104,8 @@
         "faq-5": {
           "type": "faq",
           "settings": {
-            "question": "What is the Project Skin 30-day money-back guarantee?",
-            "answer": "<p>We stand behind our clinical evidence. If you do not see visible improvements in your skin within 30 days of consistent use, contact us at support@theprojectskin.com or on WhatsApp for a complete, no-questions-asked refund.</p>"
+            "question": "What is the Project Skin return policy?",
+            "answer": "<p>Returns are accepted within 48 hours of delivery for damaged, defective, leaking, incorrect, or expired/near-expiry items, with hygiene limits for opened products. Contact support@theprojectskin.com with your order details — see the full Return &amp; Refund Policy for eligibility.</p>"
           }
         }
       },

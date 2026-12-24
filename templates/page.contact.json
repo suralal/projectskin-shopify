@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
@@ -21,7 +30,7 @@
           "type": "point",
           "settings": {
             "title": "Returns",
-            "text": "Start with the money-back page, then write to us so we can confirm eligibility quickly."
+            "text": "Start with the Return & Refund Policy (48-hour window for damaged, defective, incorrect, or expired items), then write to us so we can confirm eligibility quickly."
           }
         }
       },

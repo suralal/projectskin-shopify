@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
@@ -230,7 +239,7 @@
         "text": "<p>Purpose, precision, performance, integrity, and inclusivity. Skin has no gender, shade, or type that deserves less. Keep learning with us.</p>",
         "cta_label": "Explore the science",
         "cta_link": "/pages/the-science",
-        "secondary_label": "Book a consultation",
+        "secondary_label": "Join consult waitlist",
         "secondary_link": "/pages/consultation"
       }
     }

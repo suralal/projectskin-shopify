@@ -771,6 +771,20 @@
         "label": "Enable analytics debug mode",
         "default": false,
         "info": "Adds debug_mode to GA4 events and logs event payloads in the browser console. Disable after testing."
+      },
+      {
+        "type": "checkbox",
+        "id": "clarity_enabled",
+        "label": "Enable Microsoft Clarity",
+        "default": true,
+        "info": "Loads Clarity on the storefront after analytics consent. Use if the Shopify Clarity app is not recording sessions."
+      },
+      {
+        "type": "text",
+        "id": "clarity_project_id",
+        "label": "Clarity project ID",
+        "default": "yim9brh4k0",
+        "info": "From the Microsoft Clarity Shopify app (currently yim9brh4k0). Do not use a different Clarity project."
       }
     ]
   },
@@ -871,7 +885,7 @@
     "settings": [
       {
         "type": "paragraph",
-        "content": "Verify ownership with Google Search Console, Bing, and Pinterest."
+        "content": "Verify ownership with Google Search Console, Bing, Meta (Facebook), and Pinterest."
       },
       {
         "type": "text",
@@ -883,6 +897,13 @@
         "type": "text",
         "id": "bing_site_verification",
         "label": "Bing Webmaster code"
+      },
+      {
+        "type": "text",
+        "id": "facebook_domain_verification",
+        "label": "Meta / Facebook domain verification",
+        "default": "g07y1ocb3z7tu92z8sph4mpqwlvene",
+        "info": "Paste the content value from Meta Business Manager domain verification meta tag"
       },
       {
         "type": "text",

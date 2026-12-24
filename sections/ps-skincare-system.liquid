@@ -9,8 +9,11 @@
     assign kit = all_products['project-skin-complete-4-step-skincare-routine-kit']
   endif
   assign kit_compare = kit.compare_at_price | default: kit.price
+  comment
+    Fallback compare = sum of the four essentials at current list price (399+649+449+649).
+  endcomment
   if kit != blank and kit.compare_at_price == blank
-    assign kit_compare = 259600
+    assign kit_compare = 214600
   endif
 -%}
 
@@ -267,7 +270,7 @@
     { "type": "text", "id": "kit_cta", "label": "Kit button", "default": "Get the Complete Kit" },
     { "type": "url", "id": "kit_link", "label": "Kit link override" },
     { "type": "text", "id": "kit_price_fallback", "label": "Kit price fallback", "default": "₹ 1,999.00" },
-    { "type": "text", "id": "kit_compare_fallback", "label": "Compare-at fallback", "default": "₹ 2,596.00" },
+    { "type": "text", "id": "kit_compare_fallback", "label": "Compare-at fallback", "default": "₹ 2,146.00" },
     { "type": "range", "id": "padding_top", "min": 24, "max": 140, "step": 4, "unit": "px", "label": "Top padding", "default": 88 },
     { "type": "range", "id": "padding_bottom", "min": 24, "max": 140, "step": 4, "unit": "px", "label": "Bottom padding", "default": 88 }
   ],

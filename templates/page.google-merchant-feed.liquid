@@ -41,7 +41,30 @@
           <g:google_product_category>Health &amp; Beauty &gt; Personal Care &gt; Cosmetics &gt; Skin Care</g:google_product_category>
           <g:product_type>{{ product.type | default: 'Skincare' | escape }}</g:product_type>
           <g:adult>no</g:adult>
-          <g:is_bundle>no</g:is_bundle>
+          <g:is_bundle>{% if product.handle == 'project-skin-complete-4-step-skincare-routine-kit' %}yes{% else %}no{% endif %}</g:is_bundle>
+          {% liquid
+            assign size_title = variant.title | downcase | strip
+            assign unit_value = blank
+            assign unit_code = blank
+            if size_title contains 'ml'
+              assign unit_value = size_title | replace: 'ml', '' | strip | replace: ' ', ''
+              assign unit_code = 'ml'
+            elsif size_title contains 'gms'
+              assign unit_value = size_title | replace: 'gms', '' | strip | replace: ' ', ''
+              assign unit_code = 'g'
+            elsif size_title contains 'g'
+              assign unit_value = size_title | replace: 'g', '' | strip | replace: ' ', ''
+              assign unit_code = 'g'
+            endif
+          %}
+          {% if unit_value != blank and unit_code != blank %}
+            <g:unit_pricing_measure>{{ unit_value }} {{ unit_code }}</g:unit_pricing_measure>
+            <g:product_detail>
+              <g:section_name>General</g:section_name>
+              <g:attribute_name>Size</g:attribute_name>
+              <g:attribute_value>{{ variant.title | escape }}</g:attribute_value>
+            </g:product_detail>
+          {% endif %}
           <g:shipping>
             <g:country>IN</g:country>
             <g:service>Standard Delivery</g:service>

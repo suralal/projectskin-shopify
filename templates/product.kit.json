@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -14,9 +23,9 @@
         "outcome_save": {
           "type": "outcome",
           "settings": {
-            "stat": "₹647",
+            "stat": "₹447",
             "label": "You save",
-            "detail": "Vs buying each step separately at full price"
+            "detail": "Vs buying each step separately at full price (₹2,146)"
           }
         },
         "outcome_derm": {
@@ -42,7 +51,7 @@
         "benefit_value": {
           "type": "benefit",
           "settings": {
-            "text": "Save ₹647 compared with buying the four products alone"
+            "text": "Save ₹447 compared with buying the four products alone"
           }
         },
         "benefit_climate": {
@@ -380,7 +389,7 @@
         "eyebrow": "Before you buy",
         "heading": "Kit questions, answered",
         "copy": "<p>Clear answers about what’s inside, how to use it, and whether the kit is right for you.</p>",
-        "button_label": "Book a consultation",
+        "button_label": "Join consult waitlist",
         "button_link": "/pages/consultation",
         "padding_top": 56,
         "padding_bottom": 88

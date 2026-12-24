@@ -114,6 +114,8 @@
               </span>
               {% if is_live %}
                 <span class="ps-smart__live">Live</span>
+              {% else %}
+                <span class="ps-smart__live ps-smart__live--soon">Coming soon</span>
               {% endif %}
             </div>
 
@@ -129,7 +131,7 @@
               {% endif %}
               {% if block.settings.button_label != blank %}
                 <a class="ps-smart__cta" href="{{ card_href }}"{% unless is_live %} data-coming-soon="true"{% endunless %}>
-                  <span>{{ block.settings.button_label }}</span>
+                  <span>{% if is_live %}{{ block.settings.button_label }}{% else %}{{ block.settings.button_label | default: 'Notify me' }}{% endif %}</span>
                   <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </a>
               {% endif %}

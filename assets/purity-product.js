@@ -308,15 +308,49 @@
       const menu = q('[data-pdp-share-menu]', root);
       if (!toggle || !menu) return;
 
+      const shareUrl = q('[data-copy-url]', root)?.getAttribute('data-copy-url') || window.location.href;
+      const shareTitle = document.title || 'Project Skin';
+      const canNativeShare = typeof navigator.share === 'function';
+
       const setOpen = (open) => {
         root.classList.toggle('is-open', open);
         toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
         menu.hidden = !open;
+        document.documentElement.classList.toggle('pdp-share-open', open);
       };
 
-      toggle.addEventListener('click', (event) => {
+      const placeMenu = () => {
+        if (menu.hidden) return;
+        const rect = toggle.getBoundingClientRect();
+        const menuWidth = Math.min(220, window.innerWidth - 24);
+        let left = rect.left;
+        if (left + menuWidth > window.innerWidth - 12) {
+          left = Math.max(12, window.innerWidth - menuWidth - 12);
+        }
+        if (left < 12) left = 12;
+        menu.style.setProperty('--pdp-share-left', `${Math.round(left)}px`);
+        menu.style.setProperty('--pdp-share-top', `${Math.round(rect.bottom + 8)}px`);
+        menu.style.setProperty('--pdp-share-width', `${menuWidth}px`);
+      };
+
+      toggle.addEventListener('click', async (event) => {
+        event.preventDefault();
         event.stopPropagation();
-        setOpen(menu.hidden);
+
+        // Prefer the OS share sheet on phones — avoids clipped custom popovers.
+        if (canNativeShare && matchMedia('(max-width: 900px)').matches) {
+          try {
+            await navigator.share({ title: shareTitle, url: shareUrl, text: shareTitle });
+            setOpen(false);
+            return;
+          } catch (error) {
+            if (error && error.name === 'AbortError') return;
+          }
+        }
+
+        const willOpen = menu.hidden;
+        setOpen(willOpen);
+        if (willOpen) placeMenu();
       });
 
       document.addEventListener('click', (event) => {
@@ -326,6 +360,10 @@
       document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape') setOpen(false);
       });
+
+      window.addEventListener('resize', () => {
+        if (!menu.hidden) placeMenu();
+      }, { passive: true });
     });
 
     qa('[data-copy-link]', context).forEach((button) => {

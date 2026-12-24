@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "about": {
@@ -81,7 +90,7 @@
         "cards_text": "Pick the story that matches what you see on your skin — then decide what to buy.",
         "cta_heading": "Prefer a conversation?",
         "cta_text": "Thirty minutes with a dermatologist — climate, history, and a plan you can keep. Consultations support our brand; they do not make Project Skin a clinic.",
-        "cta_label": "Book a consultation",
+        "cta_label": "Join consult waitlist",
         "cta_link": "/pages/consultation",
         "cta_secondary_label": "Shop the range",
         "cta_secondary_link": "/collections/all"

@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "faq": {
@@ -77,21 +86,21 @@
           "type": "faq",
           "settings": {
             "question": "Can I book a dermatologist consultation?",
-            "answer": "Yes. Request an appointment on the consultation page. You get a focused video conversation and a written routine summary — not a product pitch. Consultations support the brand; Project Skin remains a skincare brand, not a clinic."
+            "answer": "Not yet — virtual consultations are coming soon. Join the waitlist on the consultation page to be notified when booking opens. Project Skin remains a skincare brand, not a clinic."
           }
         },
         "f7": {
           "type": "faq",
           "settings": {
             "question": "How long does shipping take?",
-            "answer": "Delivery options and estimates appear at checkout based on your address. For delays, contact support with your order number."
+            "answer": "Delivery options, rates, and estimates appear at checkout based on your address. For delays, contact support with your order number."
           }
         },
         "f8": {
           "type": "faq",
           "settings": {
             "question": "What is your return policy?",
-            "answer": "See the money-back guarantee page for eligibility and steps. Write to us with your order details and we will confirm next actions."
+            "answer": "Returns are accepted within 48 hours of delivery for damaged, defective, leaking, incorrect, or expired/near-expiry items, subject to hygiene rules for unopened products. See the Return & Refund Policy for full eligibility and steps."
           }
         }
       },

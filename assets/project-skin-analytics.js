@@ -16,12 +16,14 @@
   var page = config.page || {};
   var currency = page.currency || 'USD';
   var clarityEnabled = !(config.clarity && config.clarity.enabled === false);
+  var clarityProjectId = String((config.clarity && config.clarity.projectId) || '').trim();
   configNode.dataset.analyticsMode = mode;
   configNode.dataset.analyticsStatus = 'initializing';
   var ready = mode === 'shopify';
   var initialized = false;
   var initialEventsSent = false;
   var clarityTagsSent = false;
+  var clarityBootstrapped = false;
   var privacyResolved = false;
   var analyticsAllowed = true;
   var lastCheckoutAt = 0;
@@ -177,6 +179,42 @@
 
   function clarityReady() {
     return clarityEnabled && typeof window.clarity === 'function';
+  }
+
+  function validClarityId(value) {
+    return /^[a-z0-9]+$/i.test(value || '');
+  }
+
+  /**
+   * Shopify's Microsoft Clarity app registers a web pixel, but the Clarity SDK
+   * often never loads (no clarity.ms network calls). Bootstrap the official tag
+   * ourselves once analytics consent is granted so recordings actually start.
+   */
+  function loadClarity() {
+    if (!clarityEnabled || clarityBootstrapped) return;
+    if (!validClarityId(clarityProjectId)) {
+      debug('Clarity is inactive because the project ID is missing or invalid.');
+      return;
+    }
+    if (typeof window.clarity === 'function') {
+      clarityBootstrapped = true;
+      debug('Clarity already present on page.');
+      return;
+    }
+    clarityBootstrapped = true;
+    (function (c, l, a, r, i, t, y) {
+      c[a] =
+        c[a] ||
+        function () {
+          (c[a].q = c[a].q || []).push(arguments);
+        };
+      t = l.createElement(r);
+      t.async = 1;
+      t.src = 'https://www.clarity.ms/tag/' + i;
+      y = l.getElementsByTagName(r)[0];
+      y.parentNode.insertBefore(t, y);
+    })(window, document, 'clarity', 'script', clarityProjectId);
+    debug('Clarity tag requested', { projectId: clarityProjectId });
   }
 
   function clarityCall() {
@@ -353,6 +391,7 @@
       ad_user_data: marketingAllowed ? 'granted' : 'denied',
       ad_personalization: marketingAllowed ? 'granted' : 'denied'
     });
+    if (analyticsAllowed) loadClarity();
     whenClarityReady(function () {
       clarityConsent(analyticsAllowed, marketingAllowed);
       if (analyticsAllowed) applyClarityPageTags();
@@ -421,14 +460,16 @@
       Shopify.loadFeatures([{ name: 'consent-tracking-api', version: '0.1' }], function (error) {
         if (error) {
           debug('Customer Privacy API could not be loaded.', error);
-          // Still tag Clarity sessions when privacy API is unavailable.
+          // Still bootstrap Clarity when privacy API is unavailable.
+          loadClarity();
           whenClarityReady(applyClarityPageTags);
           return;
         }
         applyCustomerPrivacy();
       });
     } else {
-      debug('Customer Privacy API is unavailable; external analytics remains disabled.');
+      debug('Customer Privacy API is unavailable; loading Clarity without consent gate.');
+      loadClarity();
       whenClarityReady(applyClarityPageTags);
     }
   }

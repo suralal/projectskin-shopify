@@ -299,8 +299,8 @@
           "settings": {
             "fallback_image": "consultation",
             "title": "Dermatologist consultation",
-            "text": "Book a guided conversation about recurring concerns and your current routine.",
-            "button_label": "Book now",
+            "text": "One-on-one virtual consults are coming soon. Join the waitlist for clinical guidance on recurring concerns.",
+            "button_label": "Notify me",
             "link": "/pages/consultation"
           }
         },
@@ -309,8 +309,8 @@
           "settings": {
             "fallback_image": "quiz",
             "title": "Routine finder",
-            "text": "Answer a few questions and receive a clear four-step plan for your concerns.",
-            "button_label": "Get started",
+            "text": "A guided four-step plan builder is coming soon. Join the waitlist to be first in line.",
+            "button_label": "Notify me",
             "link": "/pages/routine-finder"
           }
         }
@@ -322,7 +322,7 @@
       ],
       "settings": {
         "heading": "Get skin smart",
-        "text": "Expert guidance, a structured skin report, and a clearer routine \u2014 online, when you need it.",
+        "text": "Skin Twin is live. Dermatologist consults and the routine finder are coming soon \u2014 join the waitlist to be notified.",
         "explore_label": "",
         "explore_link": "",
         "padding_top": 72,
@@ -492,7 +492,7 @@
         "text": "Consistency changes skin. See how one routine, the right formulations and regular tracking helped reduce acne and calm the skin.",
         "cta_label": "See More Journeys",
         "summary_heading": "8 weeks. One consistent routine.",
-        "disclaimer": "Individual results vary. Photos are illustrative of a tracked acne routine.",
+        "disclaimer": "Individual results vary. Journey photos are illustrative of a tracked acne routine \u2014 not guaranteed outcomes or verified before/after claims.",
         "padding_top": 140,
         "padding_bottom": 140
       }
@@ -564,9 +564,9 @@
         "kit"
       ],
       "settings": {
-        "eyebrow": "Verified buyers",
+        "eyebrow": "Community notes",
         "heading": "What customers say",
-        "description": "<p>Star ratings and notes from people building the same routine \u2014 separate from the journeys above.</p>",
+        "description": "<p>Early buyer notes and Judge.me verified reviews when available. Individual results vary \u2014 separate from the illustrative journeys above.</p>",
         "padding_top": 72,
         "padding_bottom": 80
       }
@@ -1331,7 +1331,7 @@
         "kit_includes": "Cleanse, Treat, Support, Protect",
         "kit_cta": "Get the Complete Kit",
         "kit_price_fallback": "\u20b9 1,999.00",
-        "kit_compare_fallback": "\u20b9 2,596.00",
+        "kit_compare_fallback": "\u20b9 2,146.00",
         "padding_top": 88,
         "padding_bottom": 96
       },
