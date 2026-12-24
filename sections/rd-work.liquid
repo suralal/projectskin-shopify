@@ -1,0 +1,59 @@
+<section class="rd-sec rd-sec--flush-top" id="work-with-us">
+  <div class="rd-wrap rd-work">
+    <div>
+      <h2 class="rd-h2 rd-h2--deep">{{ section.settings.heading }}</h2>
+      <p class="rd-work__text">{{ section.settings.text }}</p>
+      {%- comment -%} Sends to the store contact email set in Shopify admin. {%- endcomment -%}
+      {%- form 'contact', id: 'rd-work-form', data-clarity-mask: 'true' -%}
+        {%- if form.posted_successfully? -%}<p class="rd-msg" role="status">Thanks for writing. We'll be in touch soon.</p>{%- endif -%}
+        {%- if form.errors -%}<div class="rd-msg rd-msg--error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+        <input type="hidden" name="contact[topic]" value="Work with us">
+        <div><label class="rd-label" for="rd-w-name">Your name</label><input class="rd-field" id="rd-w-name" type="text" name="contact[name]" placeholder="Your name" autocomplete="name" value="{{ form.name | escape }}" required></div>
+        <div><label class="rd-label" for="rd-w-email">Email</label><input class="rd-field" id="rd-w-email" type="email" name="contact[email]" placeholder="Email id" autocomplete="email" value="{{ form.email | escape }}" required></div>
+        <div><label class="rd-label" for="rd-w-phone">Phone number</label><input class="rd-field" id="rd-w-phone" type="tel" name="contact[phone]" placeholder="Phone Number" autocomplete="tel" value="{{ form.phone | escape }}"></div>
+        <div><label class="rd-label" for="rd-w-body">Your message</label><textarea class="rd-field" id="rd-w-body" name="contact[body]" placeholder="Your Message" required>{{ form.body | escape }}</textarea></div>
+        <button class="rd-btn rd-btn--orange" type="submit">Submit</button>
+      {%- endform -%}
+    </div>
+    {%- if section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 1200 | image_tag: class: 'rd-work__pic', widths: '480,800,1200', sizes: '(min-width: 900px) 40vw, 100vw', loading: 'lazy', alt: section.settings.image_alt }}
+    {%- else -%}
+      <img class="rd-work__pic" src="{{ 'rd-work.jpg' | asset_url }}" width="842" height="1072" alt="{{ section.settings.image_alt | escape }}" loading="lazy">
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Work with us (redesign)",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Work with us"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Picture"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Picture description",
+      "default": "Woman holding the Project Skin niacinamide serum"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Work with us (redesign)"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,21 @@
+{%- comment -%}
+  Add to Cart + Buy Now, or Buy Now alone (buy_only: true).
+  - Add to Cart is handled by theme.js (submit on form[action*="/cart/add"]).
+  - Buy Now is handled by FlexyPe: it reads the variant from this form's `id` input,
+    so the button must stay inside the form and keep `.flexy-btn` + data-flexy-type.
+  `uid` keeps form ids unique when a product appears more than once on a page.
+{%- endcomment -%}
+{%- assign v = product.selected_or_first_available_variant -%}
+{%- assign fid = 'rd-form-' | append: uid | append: '-' | append: product.id -%}
+{%- if product.available -%}
+  {%- form 'product', product, id: fid, class: 'rd-card__form' -%}
+    <input type="hidden" name="id" value="{{ v.id }}">
+    <input type="hidden" name="quantity" value="1">
+    {%- unless buy_only -%}
+      <button class="rd-btn rd-btn--blue" type="submit" name="add" aria-label="Add {{ product.title | escape }} to cart">Add to Cart</button>
+    {%- endunless -%}
+    <button class="rd-btn rd-btn--orange rd-buy flexy-btn flexy-skeleton" type="button" data-flexy-type="buynow" aria-label="Buy {{ product.title | escape }} now"><span>BUY NOW</span></button>
+  {%- endform -%}
+{%- else -%}
+  <div class="rd-card__form"><a class="rd-btn rd-btn--ice" href="{{ product.url }}">Sold out</a></div>
+{%- endif -%}

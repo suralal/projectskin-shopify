@@ -1,0 +1,64 @@
+{%- comment -%} The review figure is read live from Judge.me and hides itself if there are none. {%- endcomment -%}
+{%- assign count = shop.metafields.judgeme.all_reviews_count | default: 0 | plus: 0 -%}
+{%- assign rating = shop.metafields.judgeme.all_reviews_rating | default: 0 | plus: 0 -%}
+<section class="rd-trust" aria-label="Trust markers">
+  <ul class="rd-wrap">
+    {%- if count > 0 and rating > 0 -%}
+      {%- assign shown = rating | round: 1 | append: '' -%}
+      {%- unless shown contains '.' -%}{%- assign shown = shown | append: '.0' -%}{%- endunless -%}
+      <li><span class="rd-stars" style="--pct: {{ rating | times: 20 }}%" aria-hidden="true">★★★★★</span>{{ shown }} from {{ count }} Verified Reviews</li>
+    {%- endif -%}
+    {%- for block in section.blocks -%}<li {{ block.shopify_attributes }}>{% render 'rd-icon', name: block.settings.icon %}{{ block.settings.text }}</li>{%- endfor -%}
+  </ul>
+</section>
+
+{% schema %}
+{
+  "name": "Trust strip (redesign)",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Dermatologically Tested"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "shield",
+          "options": [
+            {
+              "value": "shield",
+              "label": "Shield"
+            },
+            {
+              "value": "fda-light",
+              "label": "FDA"
+            },
+            {
+              "value": "globe",
+              "label": "Globe"
+            },
+            {
+              "value": "clinical",
+              "label": "Clinical"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Trust strip (redesign)"
+    }
+  ]
+}
+{% endschema %}

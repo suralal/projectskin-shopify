@@ -1,12 +1,3 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "type": "header",
   "name": "Header group",
@@ -14,76 +5,137 @@
     "announcement": {
       "type": "announcement-bar",
       "blocks": {
-        "science": { "type": "announcement", "settings": { "text": "Science-led skincare engineered for Indian skin.", "link_label": "Explore the science", "link": "/pages/the-science" } },
-        "consult": { "type": "announcement", "settings": { "text": "Dermatologist consultations are coming soon.", "link_label": "Join the waitlist", "link": "/pages/consultation" } }
-      },
-      "block_order": ["consult", "science"],
-      "settings": { "layout": "marquee", "marquee_speed": 34, "speed": 6 }
-    },
-    "header": {
-      "type": "header",
-      "blocks": {
-        "shop": {
-          "type": "mega_menu",
+        "ship": {
+          "type": "announcement",
           "settings": {
-            "title": "Shop",
-            "link": "/collections/all",
-            "preset": "project_skin",
-            "column_1_heading": "Shop by concern",
-            "column_2_heading": "Build your routine",
-            "promo_1_product": "project-skin-complete-4-step-skincare-routine-kit",
-            "promo_1_eyebrow": "Complete system",
-            "promo_1_heading": "Four steps. One considered routine.",
-            "promo_1_button": "View routine",
-            "promo_2_product": "5-niacinamide-serum-acne-prone-skin",
-            "promo_2_eyebrow": "Targeted treatment",
-            "promo_2_heading": "5% encapsulated Niacinamide serum",
-            "promo_2_button": "View serum",
-            "promo_collection": "all",
-            "promo_limit": 6
+            "text": "FREE Shipping PAN India"
           }
         },
-        "learn": {
-          "type": "mega_menu",
+        "prepaid": {
+          "type": "announcement",
           "settings": {
-            "title": "Learn",
-            "link": "/pages/the-science",
-            "preset": "learn",
-            "column_1_heading": "Skin literacy",
-            "column_2_heading": "Concerns & seasons",
-            "promo_1_eyebrow": "Education first",
-            "promo_1_heading": "Understand the mechanism before you buy.",
-            "promo_1_button": "Explore the science",
-            "promo_2_eyebrow": "Journal",
-            "promo_2_heading": "Seasons as education modules — not sale banners.",
-            "promo_2_button": "Open the journal",
-            "promo_limit": 2
+            "text": "5% OFF on Pre-Paid Orders"
           }
         },
-        "consultation": {
-          "type": "nav_link",
-          "settings": { "title": "Consultation", "link": "/pages/consultation" }
+        "science": {
+          "type": "announcement",
+          "settings": {
+            "text": "Science-led Formulations"
+          }
+        },
+        "secure": {
+          "type": "announcement",
+          "settings": {
+            "text": "Secured Checkout"
+          }
+        },
+        "consult": {
+          "type": "announcement",
+          "settings": {
+            "text": "Free Dermatologist Consultation: Coming Soon"
+          }
         }
       },
-      "block_order": ["shop", "learn", "consultation"],
+      "block_order": [
+        "ship",
+        "prepaid",
+        "science",
+        "secure",
+        "consult"
+      ],
       "settings": {
-        "logo_text": "Project Skin",
-        "logo_width": 140,
+        "layout": "marquee",
+        "marquee_speed": 34,
+        "speed": 6
+      }
+    },
+    "header": {
+      "type": "rd-header",
+      "blocks": {
+        "shop": {
+          "type": "link",
+          "settings": {
+            "title": "Shop All",
+            "link": "/collections/all",
+            "sublinks": "",
+            "parent_label": ""
+          }
+        },
+        "concern": {
+          "type": "link",
+          "settings": {
+            "title": "Shop By Concern",
+            "link": "/pages/acne",
+            "sublinks": "Acne | /pages/acne\nPigmentation | /pages/pigmentation\nBarrier care | /pages/barrier\nDaily SPF | /pages/daily-spf",
+            "parent_label": "Acne"
+          }
+        },
+        "routine": {
+          "type": "link",
+          "settings": {
+            "title": "Build Your Routine",
+            "link": "/pages/routine",
+            "sublinks": "",
+            "parent_label": ""
+          }
+        },
+        "twin": {
+          "type": "link",
+          "settings": {
+            "title": "Skin Twin",
+            "link": "/pages/skin-profile?go=scan",
+            "sublinks": "",
+            "parent_label": ""
+          }
+        },
+        "science": {
+          "type": "link",
+          "settings": {
+            "title": "Skin Science",
+            "link": "/pages/the-science",
+            "sublinks": "",
+            "parent_label": ""
+          }
+        },
+        "blog": {
+          "type": "link",
+          "settings": {
+            "title": "Blog",
+            "link": "/blogs/news",
+            "sublinks": "",
+            "parent_label": ""
+          }
+        },
+        "about": {
+          "type": "link",
+          "settings": {
+            "title": "About Us",
+            "link": "/pages/about",
+            "sublinks": "Our Team | /pages/about#our-team\nWork With Us | /pages/about#work-with-us",
+            "parent_label": "About Us"
+          }
+        }
+      },
+      "block_order": [
+        "shop",
+        "concern",
+        "routine",
+        "twin",
+        "science",
+        "blog",
+        "about"
+      ],
+      "settings": {
         "sticky_header": true,
-        "show_wishlist": false,
-        "mobile_promos": true,
-        "show_twin_cta": true,
-        "twin_label_desktop": "Skin Twin",
-        "twin_label_mobile": "Meet your Skin Twin",
-        "twin_eyebrow": "Personalised for your skin",
-        "twin_mobile_action": "Start",
-        "twin_link": "/pages/skin-profile?go=scan",
-        "mega_eyebrow": "Featured",
-        "mega_heading": "Explore the collection",
-        "mega_eyebrow_2": "New",
-        "mega_heading_2": "Discover what's new"
+        "consult_label": "FREE Online Consultation",
+        "consult_link": "/#consultation-waitlist",
+        "twin_label": "Skin Twin",
+        "twin_link": "/pages/skin-profile?go=scan"
       }
     }
   },
-  "order": ["announcement", "header"]
+  "order": [
+    "announcement",
+    "header"
+  ]
 }

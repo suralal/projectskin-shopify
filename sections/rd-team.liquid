@@ -1,0 +1,98 @@
+<section class="rd-sec rd-sec--flush-top" id="our-team">
+  <div class="rd-wrap">
+    <h2 class="rd-h2 rd-h2--deep">{{ section.settings.heading }}</h2>
+    <ul class="rd-team">
+      {%- for block in section.blocks -%}
+        {%- assign s = block.settings -%}
+        {%- assign asset = 'rd-team-' | append: s.fallback | append: '.jpg' -%}
+        <li {{ block.shopify_attributes }}>
+          {%- if s.image != blank -%}
+            {{ s.image | image_url: width: 480 | image_tag: widths: '240,480', sizes: '156px', loading: 'lazy', alt: s.name }}
+          {%- elsif s.fallback != 'none' -%}
+            <img src="{{ asset | asset_url }}" width="240" height="300" alt="{{ s.name | escape }}" loading="lazy">
+          {%- endif -%}
+          <div><h3>{{ s.name }}</h3><strong>{{ s.role }}</strong><p>{{ s.text }}</p></div>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Team (redesign)",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The Team"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "person",
+      "name": "Person",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name"
+        },
+        {
+          "type": "text",
+          "id": "role",
+          "label": "Role"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "About"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo"
+        },
+        {
+          "type": "select",
+          "id": "fallback",
+          "label": "Built-in photo",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "vijay",
+              "label": "Vijay"
+            },
+            {
+              "value": "suralal",
+              "label": "Suralal"
+            },
+            {
+              "value": "sagar",
+              "label": "Sagar"
+            },
+            {
+              "value": "abhilash",
+              "label": "Abhilash"
+            },
+            {
+              "value": "anish",
+              "label": "Anish"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Team (redesign)"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,34 @@
+<section class="rd-band">
+  <div class="rd-wrap">
+    <div>
+      <h2>{{ section.settings.heading }}</h2>
+      <p>{{ section.settings.text }}</p>
+    </div>
+    <span class="rd-band__logo" aria-hidden="true">{% render 'icon-project-skin-logo' %}</span>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Green band (redesign)",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Skin health is a <em>SYSTEM.</em>"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "Backed By Science and Data. Built from Root Cause"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Green band (redesign)"
+    }
+  ]
+}
+{% endschema %}

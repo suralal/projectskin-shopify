@@ -1,101 +1,131 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
+    "banner": {
+      "type": "rd-banner",
+      "settings": {
+        "heading": "About Us",
+        "fallback": "about",
+        "image_alt": "The Project Skin range beside the Skin Twin app"
+      }
+    },
     "about": {
-      "type": "ps-editorial-page",
+      "type": "rd-about",
       "blocks": {
         "p1": {
-          "type": "point",
+          "type": "value",
           "settings": {
-            "title": "Science-led formulations",
+            "heading": "Science-led formulations",
             "text": "Named actives at efficacious concentrations, chosen for Indian heat, humidity, UV, and pollution — not temperate-market defaults adapted later."
           }
         },
         "p2": {
-          "type": "point",
+          "type": "value",
           "settings": {
-            "title": "Intelligent personalisation",
+            "heading": "Intelligent personalisation",
             "text": "AI-powered skin analysis and routine guidance help match care to what your skin shows — and evolve as those signals change."
           }
         },
         "p3": {
-          "type": "point",
+          "type": "value",
           "settings": {
-            "title": "A brand, not a clinic",
+            "heading": "A brand, not a clinic",
             "text": "Project Skin is an online skincare brand. We are not a dermatology clinic or hospital. When clinical care is needed, we point you to qualified professionals."
           }
         },
         "p4": {
-          "type": "point",
+          "type": "value",
           "settings": {
-            "title": "Official home online",
+            "heading": "Official home online",
             "text": "Project Skin is a brand of Nureya Beauty and Wellness Pvt. Ltd. The official website is theprojectskin.com."
-          }
-        },
-        "c1": {
-          "type": "card",
-          "settings": {
-            "title": "Acne literacy",
-            "text": "Breakouts are biology meeting climate — not a cleanliness failure."
-          }
-        },
-        "c2": {
-          "type": "card",
-          "settings": {
-            "title": "Barrier first",
-            "text": "When cream fails, the lipid layer is usually the real issue."
-          }
-        },
-        "c3": {
-          "type": "card",
-          "settings": {
-            "title": "Daily SPF",
-            "text": "In India, photoprotection is structural — not a summer accessory."
-          }
-        },
-        "c4": {
-          "type": "card",
-          "settings": {
-            "title": "Digital Skin Twin",
-            "text": "Analysis, recommendations, and progress tracking — skincare that can evolve with your skin."
           }
         }
       },
-      "block_order": ["p1", "p2", "p3", "p4", "c1", "c2", "c3", "c4"],
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ],
       "settings": {
-        "route_key": "about",
-        "eyebrow": "About Project Skin",
         "heading": "Next-Gen Skincare, Backed by Science.",
-        "text": "Project Skin is an Indian next-generation skincare brand built around science, innovation and personalisation. We believe skincare should be as individual as the skin it serves. By combining science-led formulations with intelligent skincare technology, Project Skin is building a personalised ecosystem designed to understand skin concerns, support suitable routines and evolve as skin changes over time.",
-        "primary_label": "Explore the science",
-        "primary_link": "/pages/the-science",
-        "secondary_label": "Meet Digital Skin Twin",
-        "secondary_link": "/pages/skin-profile",
-        "fallback_asset": "project-skin-philosophy-people.jpg",
-        "body_heading": "Who we are",
-        "body_text": "Project Skin is a brand of Nureya Beauty and Wellness Pvt. Ltd. The official website is theprojectskin.com. Personalised for your skin. Designed to evolve with it.",
-        "split_eyebrow": "Why India",
-        "split_heading": "Engineered for this climate — not adapted later.",
-        "split_text": "Global routines often assume mild seasons and soft water. Urban India stacks UV extremes, monsoon humidity, winter TEWL, hard-water cleanses, and pollution in one year. That is the brief we design against.",
-        "split_fallback": "psr-science-mission-scan.jpg",
-        "cards_heading": "Start with a literacy path",
-        "cards_text": "Pick the story that matches what you see on your skin — then decide what to buy.",
-        "cta_heading": "Prefer a conversation?",
-        "cta_text": "Thirty minutes with a dermatologist — climate, history, and a plan you can keep. Consultations support our brand; they do not make Project Skin a clinic.",
-        "cta_label": "Join consult waitlist",
-        "cta_link": "/pages/consultation",
-        "cta_secondary_label": "Shop the range",
-        "cta_secondary_link": "/collections/all"
+        "text": "<p>Project Skin is an Indian next-generation skincare brand built around science, innovation and personalisation. We believe skincare should be as individual as the skin it serves. By combining science-led formulations with intelligent skincare technology, Project Skin is building a personalised ecosystem designed to understand skin concerns, support suitable routines and evolve as skin changes over time.</p>",
+        "heading_2": "Who are we",
+        "text_2": "<p>Project Skin is a brand of Nureya Beauty and Wellness Pvt. Ltd. The official website is theprojectskin.com. Personalised for your skin. Designed to evolve with it.</p><p>Project Skin is a brand that makes Skincare a journey. An experience. It's not a destination but an on-going story that makes you beautiful and strong, from within.</p>"
+      }
+    },
+    "team": {
+      "type": "rd-team",
+      "blocks": {
+        "vijay": {
+          "type": "person",
+          "settings": {
+            "name": "Dr. Vijay MBBS, D.DVL, PGDMC.",
+            "role": "Head of Dermatology",
+            "text": "17+ YoE dermatologist. Top Acne Specialist in India. PRP therapy and laser expert.",
+            "fallback": "vijay"
+          }
+        },
+        "abhilash": {
+          "type": "person",
+          "settings": {
+            "name": "Abhilash Anandan",
+            "role": "Chief Marketing Officer",
+            "text": "12+ YoE in building brands. MBA from IIM Kozhikode. Specialist in shaping brand positioning and GTM strategies.",
+            "fallback": "abhilash"
+          }
+        },
+        "suralal": {
+          "type": "person",
+          "settings": {
+            "name": "Suralal S",
+            "role": "Founder",
+            "text": "15+ YoE in AI, platform architecture, and user experience design. Scaled startups from concept to $100M+ valuations.",
+            "fallback": "suralal"
+          }
+        },
+        "sagar": {
+          "type": "person",
+          "settings": {
+            "name": "Sagar Mainkar",
+            "role": "Chief Executive Officer",
+            "text": "10+ YoE in health & wellness, manufacturing. Former roles at JP Morgan and HHI Marketing.",
+            "fallback": "sagar"
+          }
+        },
+        "anish": {
+          "type": "person",
+          "settings": {
+            "name": "Anish Agarwal",
+            "role": "Chief Financial Officer",
+            "text": "Certified Management Accountant (CMA, USA). Experience in portfolio management, compliance & investor relations.",
+            "fallback": "anish"
+          }
+        }
+      },
+      "block_order": [
+        "vijay",
+        "abhilash",
+        "suralal",
+        "sagar",
+        "anish"
+      ],
+      "settings": {
+        "heading": "The Team"
+      }
+    },
+    "work": {
+      "type": "rd-work",
+      "settings": {
+        "heading": "Work with us",
+        "text": "We're challenging the way the world thinks about skincare. We bring together science, technology and fresh perspectives to make skin health truly personal. If you believe skincare deserves a smarter future, let's build it together.",
+        "image_alt": "Woman holding the Project Skin niacinamide serum"
       }
     }
   },
-  "order": ["about"]
+  "order": [
+    "banner",
+    "about",
+    "team",
+    "work"
+  ]
 }

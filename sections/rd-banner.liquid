@@ -1,0 +1,68 @@
+{%- liquid
+  assign heading = section.settings.heading
+  if request.page_type == 'collection' and collection.handle != 'all'
+    assign heading = collection.title
+  endif
+-%}
+<section class="rd-banner">
+  {%- if section.settings.image != blank -%}
+    {{ section.settings.image | image_url: width: 2700 | image_tag: widths: '600,1000,1600,2200,2700', sizes: '100vw', loading: 'eager', fetchpriority: 'high', alt: section.settings.image_alt }}
+  {%- else -%}
+    {%- assign asset = 'rd-' | append: section.settings.fallback | append: '-banner.jpg' -%}
+    <img src="{{ asset | asset_url }}" width="1350" height="350" alt="{{ section.settings.image_alt | escape }}" loading="eager" fetchpriority="high">
+  {%- endif -%}
+  <div class="rd-wrap rd-banner__copy">
+    <h1>{{ heading }}</h1>
+    {%- if section.settings.sub != blank -%}<p class="rd-banner__sub">{{ section.settings.sub }}</p>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Picture banner (redesign)",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shop All"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "sub",
+      "label": "Text"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Picture"
+    },
+    {
+      "type": "select",
+      "id": "fallback",
+      "label": "Built-in picture",
+      "default": "shop",
+      "options": [
+        {
+          "value": "shop",
+          "label": "Shop All"
+        },
+        {
+          "value": "about",
+          "label": "About Us"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Picture description"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Picture banner (redesign)"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,76 @@
+<section class="rd-sec">
+  <div class="rd-wrap">
+    <h2 class="rd-h2">{{ section.settings.heading | newline_to_br }}</h2>
+    <p class="rd-lede">{{ section.settings.text }}</p>
+    <ol class="rd-steps">
+      {%- for block in section.blocks -%}
+        {%- assign fallback = 'rd-step-' | append: forloop.index | append: '.jpg' -%}
+        <li {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank -%}
+            {{ block.settings.image | image_url: width: 1000 | image_tag: widths: '320,520,800,1000', sizes: '(min-width: 800px) 24vw, 124px', loading: 'lazy', alt: block.settings.image_alt }}
+          {%- else -%}
+            <img src="{{ fallback | asset_url }}" width="512" height="512" alt="{{ block.settings.image_alt | escape }}" loading="lazy">
+          {%- endif -%}
+          <div>
+            <small>Step {{ forloop.index }}</small>
+            <h3>{{ block.settings.heading }}</h3>
+            <p>{{ block.settings.text }}</p>
+          </div>
+        </li>
+      {%- endfor -%}
+    </ol>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Three steps (redesign)",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Picture"
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Picture description"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Step"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "presets": [
+    {
+      "name": "Three steps (redesign)"
+    }
+  ]
+}
+{% endschema %}

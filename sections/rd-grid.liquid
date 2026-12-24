@@ -1,0 +1,37 @@
+<section class="rd-sec" style="padding-top: clamp(40px, 4.6vw, 66px)">
+  <div class="rd-wrap">
+    {%- paginate collection.products by section.settings.per_page -%}
+      <div class="rd-grid">
+        {%- for product in collection.products -%}
+          {%- assign load = 'lazy' -%}{%- if forloop.index <= 4 -%}{%- assign load = 'eager' -%}{%- endif -%}
+          {%- render 'rd-card', product: product, uid: section.id, loading: load -%}
+        {%- else -%}
+          <p>No products here yet. <a href="{{ routes.all_products_collection_url }}">See all products</a></p>
+        {%- endfor -%}
+      </div>
+      {%- if paginate.pages > 1 -%}<div class="pagination">{{ paginate | default_pagination }}</div>{%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product grid (redesign)",
+  "settings": [
+    {
+      "type": "range",
+      "id": "per_page",
+      "label": "Products per page",
+      "min": 4,
+      "max": 24,
+      "step": 4,
+      "default": 12
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product grid (redesign)"
+    }
+  ]
+}
+{% endschema %}

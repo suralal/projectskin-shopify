@@ -1,0 +1,117 @@
+{%- liquid
+  assign twin_link = section.settings.twin_link | default: '/pages/skin-profile?go=scan'
+  assign consult_link = section.settings.consult_link | default: '/#consultation-waitlist'
+-%}
+<div class="site-header-wrap rd-header{% if section.settings.sticky_header %} site-header-wrap--sticky{% endif %}" data-site-header>
+  <header class="rd-header__in">
+    <button class="rd-icon rd-only-m" type="button" data-mobile-menu-open aria-label="Open menu">{% render 'rd-icon', name: 'menu' %}</button>
+    <a class="rd-header__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
+      {%- render 'project-skin-logo', width: 108 -%}
+    </a>
+
+    <nav class="rd-nav" aria-label="Primary navigation">
+      {%- for block in section.blocks -%}
+        {%- assign subs = block.settings.sublinks | newline_to_br | strip_newlines | split: '<br />' -%}
+        <div class="rd-nav__item" {{ block.shopify_attributes }}>
+          <a class="rd-nav__link" href="{{ block.settings.link }}"{% if block.settings.link == request.path %} aria-current="page"{% endif %}>
+            {{- block.settings.title -}}
+            {%- if subs.size > 0 -%}{% render 'rd-icon', name: 'down' %}{%- endif -%}
+          </a>
+          {%- if subs.size > 0 -%}
+            <ul class="rd-nav__sub">
+              {%- for row in subs -%}
+                {%- assign parts = row | split: '|' -%}
+                <li><a href="{{ parts[1] | strip }}">{{ parts[0] | strip }}</a></li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </nav>
+
+    <div class="rd-header__side">
+      <div class="rd-pills">
+        <a class="rd-pill rd-pill--coral" href="{{ consult_link }}">{{ section.settings.consult_label }}</a>
+        <a class="rd-pill rd-pill--blue" href="{{ twin_link }}" data-ps-skin-scan>{{ section.settings.twin_label }}</a>
+      </div>
+      <div class="rd-tools">
+        <button class="rd-search" type="button" data-search-open>{% render 'rd-icon', name: 'search' %}<span>Search</span></button>
+        <button class="rd-icon rd-only-m" type="button" data-search-open aria-label="Search">{% render 'rd-icon', name: 'search' %}</button>
+        <a class="rd-icon" href="{{ routes.account_url }}" aria-label="My account">{% render 'rd-icon', name: 'user' %}</a>
+        <a class="rd-icon" href="{{ routes.cart_url }}" data-cart-open aria-label="Cart">
+          {%- render 'rd-icon', name: 'bag' -%}
+          <span class="cart-count flo-cart-icon-bubble{% if cart.item_count == 0 %} is-hidden{% endif %}" data-cart-count aria-hidden="true">{{ cart.item_count }}</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  {%- comment -%} Kept off product pages so nothing competes with the buy button. {%- endcomment -%}
+  {%- unless request.page_type == 'product' or request.page_type == 'cart' -%}
+    <div class="rd-pillbar">
+      <a class="rd-pill rd-pill--coral" href="{{ consult_link }}">{{ section.settings.consult_label }}</a>
+      <a class="rd-pill rd-pill--blue" href="{{ twin_link }}" data-ps-skin-scan>{{ section.settings.twin_label }}</a>
+    </div>
+  {%- endunless -%}
+</div>
+
+<aside class="mobile-nav rd-mnav" data-mobile-nav aria-label="Mobile navigation">
+  <div class="mobile-nav__head">
+    <a class="site-logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">{% render 'project-skin-logo', width: 96 %}</a>
+    <button class="rd-icon" type="button" data-drawer-close aria-label="Close menu">{% render 'rd-icon', name: 'close' %}</button>
+  </div>
+  <ul class="rd-mnav__list">
+    {%- for block in section.blocks -%}
+      {%- assign subs = block.settings.sublinks | newline_to_br | strip_newlines | split: '<br />' -%}
+      <li>
+        {%- if subs.size > 0 -%}
+          <details>
+            <summary>{{ block.settings.title }}</summary>
+            <ul>
+              <li><a href="{{ block.settings.link }}">{{ block.settings.parent_label | default: block.settings.title }}</a></li>
+              {%- for row in subs -%}
+                {%- assign parts = row | split: '|' -%}
+                {%- assign sub_url = parts[1] | strip -%}
+                {%- if sub_url != block.settings.link -%}<li><a href="{{ sub_url }}">{{ parts[0] | strip }}</a></li>{%- endif -%}
+              {%- endfor -%}
+            </ul>
+          </details>
+        {%- else -%}
+          <a href="{{ block.settings.link }}">{{ block.settings.title }}</a>
+        {%- endif -%}
+      </li>
+    {%- endfor -%}
+    <li><a href="{{ routes.account_url }}">My Account</a></li>
+  </ul>
+  <div class="rd-mnav__ctas">
+    <a class="rd-btn rd-btn--blue" href="{{ twin_link }}" data-ps-skin-scan>{{ section.settings.twin_label }}</a>
+    <a class="rd-btn rd-btn--coral" href="{{ consult_link }}">{{ section.settings.consult_label }}</a>
+  </div>
+</aside>
+
+{% schema %}
+{
+  "name": "Header (redesign)",
+  "settings": [
+    { "type": "checkbox", "id": "sticky_header", "label": "Sticky header", "default": true },
+    { "type": "text", "id": "consult_label", "label": "Consultation button", "default": "FREE Online Consultation" },
+    { "type": "text", "id": "consult_link", "label": "Consultation link", "default": "/#consultation-waitlist", "info": "Points at the homepage waitlist until booking is live." },
+    { "type": "text", "id": "twin_label", "label": "Skin Twin button", "default": "Skin Twin" },
+    { "type": "text", "id": "twin_link", "label": "Skin Twin link", "default": "/pages/skin-profile?go=scan" }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Menu item",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Label", "default": "Menu item" },
+        { "type": "text", "id": "link", "label": "Link", "default": "/" },
+        { "type": "textarea", "id": "sublinks", "label": "Dropdown links", "info": "One per line: Label | /link" },
+        { "type": "text", "id": "parent_label", "label": "Mobile label for the main link" }
+      ]
+    }
+  ],
+  "max_blocks": 9,
+  "presets": [{ "name": "Header (redesign)" }]
+}
+{% endschema %}

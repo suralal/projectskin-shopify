@@ -1,0 +1,168 @@
+{%- assign groups = 'about|common' | split: '|' -%}
+<section class="rd-faq">
+  <div class="rd-faq__main rd-sec" style="padding-block-start: clamp(40px, 5vw, 72px)">
+    <h2 class="rd-h2">{{ section.settings.heading }}</h2>
+    <div data-rd-tabs>
+      <div class="rd-faq__tabs">
+        <span role="tablist" aria-label="Question groups" style="display: contents">
+          <button class="rd-btn rd-btn--blue" type="button" role="tab" id="rd-tab-about" aria-controls="rd-panel-about" aria-selected="false" tabindex="-1">{{ section.settings.about_label }}</button>
+          <button class="rd-btn rd-btn--blue" type="button" role="tab" id="rd-tab-common" aria-controls="rd-panel-common" aria-selected="true">{{ section.settings.common_label }}</button>
+        </span>
+        <a class="rd-btn rd-btn--coral" href="{{ section.settings.scan_link }}" data-ps-skin-scan>{{ section.settings.scan_label }}</a>
+      </div>
+      {%- for group in groups -%}
+        <div class="rd-faq__panel" role="tabpanel" id="rd-panel-{{ group }}" aria-labelledby="rd-tab-{{ group }}"{% if group == 'about' %} hidden{% endif %}>
+          {%- for block in section.blocks -%}
+            {%- if block.settings.group == group -%}
+              <details {{ block.shopify_attributes }}><summary>{{ block.settings.question }}</summary><div>{{ block.settings.answer }}</div></details>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endfor -%}
+    </div>
+
+    {%- if section.settings.show_waitlist -%}
+      <div class="rd-wait" id="consultation-waitlist">
+        <span class="rd-wait__tag">{{ section.settings.wait_tag }}</span>
+        <h3>{{ section.settings.wait_heading }}</h3>
+        <p>{{ section.settings.wait_text }}</p>
+        {%- comment -%} Saves to Shopify admin > Customers with the tag below. {%- endcomment -%}
+        {%- form 'customer', id: 'rd-waitlist-form', data-clarity-mask: 'true' -%}
+          {%- if form.posted_successfully? -%}
+            <p class="rd-msg" role="status">You're on the list. We'll email you when booking opens.</p>
+          {%- else -%}
+            {%- if form.errors -%}<div class="rd-msg rd-msg--error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+            <input type="hidden" name="contact[tags]" value="consultation-waitlist">
+            <div class="rd-wait__row">
+              <label class="rd-label" for="rd-waitlist-email">Email address</label>
+              <input class="rd-field" id="rd-waitlist-email" type="email" name="contact[email]" placeholder="Enter your email address" autocomplete="email" required>
+              <button class="rd-btn rd-btn--blue" type="submit">Notify me</button>
+            </div>
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+    {%- endif -%}
+  </div>
+  <div class="rd-faq__pic">
+    {%- if section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 1400 | image_tag: widths: '480,800,1100,1400', sizes: '(min-width: 1000px) 37vw, 100vw', loading: 'lazy', alt: section.settings.image_alt }}
+    {%- else -%}
+      <img src="{{ 'rd-doctor.jpg' | asset_url }}" width="789" height="985" alt="{{ section.settings.image_alt | escape }}" loading="lazy">
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FAQ + waitlist (redesign)",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Questions worth answering properly."
+    },
+    {
+      "type": "text",
+      "id": "about_label",
+      "label": "First tab",
+      "default": "About Project Skin"
+    },
+    {
+      "type": "text",
+      "id": "common_label",
+      "label": "Second tab",
+      "default": "Common Questions Answered"
+    },
+    {
+      "type": "text",
+      "id": "scan_label",
+      "label": "Scan button",
+      "default": "Start my FREE Skin Analysis"
+    },
+    {
+      "type": "text",
+      "id": "scan_link",
+      "label": "Scan link",
+      "default": "/pages/skin-profile?go=scan"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Picture"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Picture description",
+      "default": "Dermatologist talking to a patient on a video call"
+    },
+    {
+      "type": "header",
+      "content": "Consultation waitlist"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_waitlist",
+      "label": "Show the waitlist",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "wait_tag",
+      "label": "Tag",
+      "default": "Coming soon"
+    },
+    {
+      "type": "text",
+      "id": "wait_heading",
+      "label": "Heading",
+      "default": "Free online dermatologist consultation"
+    },
+    {
+      "type": "textarea",
+      "id": "wait_text",
+      "label": "Text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "qa",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Answer"
+        },
+        {
+          "type": "select",
+          "id": "group",
+          "label": "Tab",
+          "default": "common",
+          "options": [
+            {
+              "value": "about",
+              "label": "First tab"
+            },
+            {
+              "value": "common",
+              "label": "Second tab"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ + waitlist (redesign)"
+    }
+  ]
+}
+{% endschema %}

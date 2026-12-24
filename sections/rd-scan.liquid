@@ -1,0 +1,50 @@
+<section class="rd-scan">
+  {%- if section.settings.video != blank -%}
+    {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, controls: false, image_size: '1600x' }}
+  {%- elsif section.settings.image != blank -%}
+    {{ section.settings.image | image_url: width: 2400 | image_tag: widths: '600,1000,1600,2400', sizes: '100vw', loading: 'lazy', alt: section.settings.image_alt }}
+  {%- else -%}
+    <img src="{{ 'rd-scan-face.jpg' | asset_url }}" width="1280" height="720" alt="{{ section.settings.image_alt | escape }}" loading="lazy">
+  {%- endif -%}
+  {%- if section.settings.button_label != blank -%}<a class="rd-btn rd-btn--blue rd-btn--lg" href="{{ section.settings.button_link }}" data-ps-skin-scan>{{ section.settings.button_label }}</a>{%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Skin scan (redesign)",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Picture"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Video (replaces the picture)"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Picture description",
+      "default": "Face being mapped by the Skin Twin scan"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button"
+    },
+    {
+      "type": "text",
+      "id": "button_link",
+      "label": "Button link",
+      "default": "/pages/skin-profile?go=scan"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Skin scan (redesign)"
+    }
+  ]
+}
+{% endschema %}

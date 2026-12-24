@@ -1,0 +1,67 @@
+{%- comment -%}
+  Redesigned product card. Ratings come from Judge.me; with no reviews yet, none are shown.
+  data-* attributes feed project-skin-analytics.js — keep them.
+{%- endcomment -%}
+{%- liquid
+  assign p = product
+  assign v = p.selected_or_first_available_variant
+  capture rd_name
+    render 'rd-product-data', product: p, field: 'name'
+  endcapture
+  capture rd_image
+    render 'rd-product-data', product: p, field: 'image'
+  endcapture
+  capture rd_shape
+    render 'rd-product-data', product: p, field: 'shape'
+  endcapture
+  assign rd_name = rd_name | strip
+  assign rd_image = rd_image | strip
+  assign rd_shape = rd_shape | strip
+
+  assign rating = 0
+  assign rating_count = 0
+  assign badge = p.metafields.judgeme.badge | default: '' | append: ''
+  if badge contains 'data-average-rating'
+    assign rating = badge | split: "data-average-rating='" | last | split: "'" | first | plus: 0
+    assign rating_count = badge | split: "data-number-of-reviews='" | last | split: "'" | first | plus: 0
+  endif
+-%}
+<article
+  class="rd-card"
+  data-analytics-product-card
+  data-item-id="{{ v.id }}"
+  data-item-name="{{ p.title | escape }}"
+  data-item-brand="{{ p.vendor | escape }}"
+  data-item-category="{{ p.type | escape }}"
+  data-item-variant="{{ v.title | escape }}"
+  data-item-price="{{ v.price | divided_by: 100.0 }}"
+>
+  <a class="rd-card__media" href="{{ p.url }}" aria-label="{{ rd_name | escape }}">
+    {%- if rd_shape == 'cover' and rd_image != blank -%}
+      <img class="rd-card__cover" src="{{ rd_image | asset_url }}" width="756" height="1024" alt="" loading="{{ loading | default: 'lazy' }}">
+    {%- elsif rd_image != blank -%}
+      <img class="rd-card__ped" src="{{ 'rd-pedestal.png' | asset_url }}" width="800" height="291" alt="" loading="lazy">
+      <img class="rd-card__pack{% if rd_shape == 'wide' %} rd-card__pack--wide{% endif %}" src="{{ rd_image | asset_url }}" alt="" loading="{{ loading | default: 'lazy' }}">
+    {%- elsif p.featured_image -%}
+      {{ p.featured_image | image_url: width: 700 | image_tag: class: 'rd-card__cover', widths: '320,480,700', sizes: '(min-width: 800px) 22vw, 50vw', loading: 'lazy', alt: '' }}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'rd-card__cover' }}
+    {%- endif -%}
+  </a>
+  <h3 class="rd-card__name"><a href="{{ p.url }}">{{ rd_name }}</a></h3>
+  <div class="rd-card__rating">
+    {%- if rating_count > 0 -%}
+      <span class="rd-stars" style="--pct: {{ rating | times: 20 }}%" aria-hidden="true">★★★★★</span>
+      <span><span class="rd-label">Rated </span>{{ rating | round: 1 }}<span class="rd-label"> out of 5 from</span> ({{ rating_count }})</span>
+    {%- endif -%}
+  </div>
+  <div class="rd-card__price">
+    <strong>{{ v.price | money }}</strong>
+    {%- if v.compare_at_price > v.price -%}
+      {%- assign off = v.compare_at_price | minus: v.price | times: 100.0 | divided_by: v.compare_at_price | round -%}
+      <s>{{ v.compare_at_price | money }}</s>
+      {%- if off > 0 -%}<span>Save {{ off }}%</span>{%- endif -%}
+    {%- endif -%}
+  </div>
+  {%- render 'rd-buy-form', product: p, uid: uid -%}
+</article>

@@ -1,0 +1,84 @@
+<nav class="rd-sec" style="padding-block: clamp(20px, 2vw, 30px) 0" aria-label="Product categories">
+  <ul class="rd-wrap rd-cats">
+    {%- for block in section.blocks -%}
+      {%- assign s = block.settings -%}
+      {%- assign asset = 'rd-cat-' | append: s.fallback | append: '.jpg' -%}
+      <li {{ block.shopify_attributes }}>
+        <a href="{{ s.link }}"{% if s.link == request.path %} aria-current="page"{% endif %}>
+          {%- if s.image != blank -%}
+            {{ s.image | image_url: width: 480, height: 480, crop: 'center' | image_tag: loading: 'eager', alt: '' }}
+          {%- else -%}
+            <img src="{{ asset | asset_url }}" width="480" height="480" alt="" loading="eager">
+          {%- endif -%}
+          {{ s.label }}
+        </a>
+      </li>
+    {%- endfor -%}
+  </ul>
+</nav>
+
+{% schema %}
+{
+  "name": "Category tiles (redesign)",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Category",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Serums"
+        },
+        {
+          "type": "text",
+          "id": "link",
+          "label": "Link",
+          "default": "/collections/all"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Picture"
+        },
+        {
+          "type": "select",
+          "id": "fallback",
+          "label": "Built-in picture",
+          "default": "serums",
+          "options": [
+            {
+              "value": "cleansers",
+              "label": "Cleansers"
+            },
+            {
+              "value": "serums",
+              "label": "Serums"
+            },
+            {
+              "value": "sunscreens",
+              "label": "Sunscreens"
+            },
+            {
+              "value": "moisturizers",
+              "label": "Moisturizers"
+            },
+            {
+              "value": "masks",
+              "label": "Masks"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Category tiles (redesign)"
+    }
+  ]
+}
+{% endschema %}

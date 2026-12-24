@@ -1,0 +1,71 @@
+<section class="rd-badges" aria-label="Testing and approvals">
+  <div class="rd-wrap">
+    <ul>{%- for block in section.blocks -%}<li {{ block.shopify_attributes }}>{% render 'rd-icon', name: block.settings.icon %}{{ block.settings.text }}</li>{%- endfor -%}</ul>
+    {%- if section.settings.note != blank -%}<p class="rd-badges__note">{{ section.settings.note }}</p>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Test badges (redesign)",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "note",
+      "label": "Small print"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "Badge",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Clinically Tested"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "clinical",
+          "options": [
+            {
+              "value": "fda",
+              "label": "FDA"
+            },
+            {
+              "value": "clinical",
+              "label": "Clinical"
+            },
+            {
+              "value": "dermat",
+              "label": "Dermat"
+            },
+            {
+              "value": "metal",
+              "label": "Heavy metal"
+            },
+            {
+              "value": "ribbon",
+              "label": "Ribbon"
+            },
+            {
+              "value": "shield",
+              "label": "Shield"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Test badges (redesign)"
+    }
+  ]
+}
+{% endschema %}

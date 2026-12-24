@@ -1,0 +1,46 @@
+{%- comment -%}
+  Per-product presentation for redesigned pages.
+  Usage: capture `render 'rd-product-data', product: p, field: 'name' | 'image' | 'shape'`
+  Any product not listed falls back to its Shopify title and featured image.
+{%- endcomment -%}
+{%- liquid
+  assign name = blank
+  assign image = blank
+  assign shape = 'tall'
+  case product.handle
+    when '5-niacinamide-serum-acne-prone-skin'
+      assign name = '5% Encapsulated Niacinamide Serum'
+      assign image = 'rd-pack-serum.png'
+    when 'refreshing-cleanser-acne-prone-skin'
+      assign name = 'Soap-Free Cleanser'
+      assign image = 'rd-pack-cleanser.png'
+    when 'active-boba-encapsulated-cream-acne-prone-skin'
+      assign name = 'Micro Encapsulated Active Boba Cream'
+      assign image = 'rd-pack-boba.png'
+      assign shape = 'wide'
+    when 'protecting-sunscreen-acne-prone-skin'
+      assign name = 'SPF 50 PA++++ New Age Filter Sunscreen'
+      assign image = 'rd-pack-sunscreen.png'
+    when 'calming-moisturiser-acne-prone-skin'
+      assign name = 'Calming Moisturiser with Bio-Actives'
+      assign image = 'rd-pack-moisturiser.png'
+    when 'clear-seal-acne-patch'
+      assign name = 'Clear Seal Acne Patch'
+      assign image = 'rd-pack-clear-seal.png'
+    when 'project-skin-complete-4-step-skincare-routine-kit'
+      assign name = 'Complete 4-Step Routine Kit'
+      assign image = 'project-skin-routine-kit.jpg'
+      assign shape = 'cover'
+  endcase
+  if name == blank
+    assign name = product.title | split: ' - ' | first
+  endif
+  case field
+    when 'image'
+      echo image
+    when 'shape'
+      echo shape
+    else
+      echo name
+  endcase
+-%}

@@ -1,0 +1,81 @@
+<section class="rd-sec rd-sec--flush-top" id="choose-your-product">
+  <div class="rd-wrap">
+    <div class="rd-head">
+      <div>
+        <h2 class="rd-h2">{{ section.settings.heading }}</h2>
+        {%- if section.settings.text != blank -%}<p class="rd-lede">{{ section.settings.text }}</p>{%- endif -%}
+      </div>
+      <div class="rd-head__ctas">
+        {%- if section.settings.primary_label != blank -%}<a class="rd-btn rd-btn--coral" href="{{ section.settings.primary_link }}">{{ section.settings.primary_label }}</a>{%- endif -%}
+        {%- if section.settings.secondary_label != blank -%}<a class="rd-btn rd-btn--blue" href="{{ section.settings.secondary_link }}">{{ section.settings.secondary_label }}</a>{%- endif -%}
+      </div>
+    </div>
+    <div class="rd-car" data-rd-carousel>
+      <button class="rd-car__btn rd-car__btn--prev" type="button" data-rd-prev aria-label="Previous products">{% render 'rd-icon', name: 'left' %}</button>
+      <div class="rd-car__track" data-rd-track>
+        {%- for block in section.blocks -%}
+          {%- if block.settings.product != blank -%}{%- render 'rd-card', product: block.settings.product, uid: section.id -%}{%- endif -%}
+        {%- endfor -%}
+      </div>
+      <button class="rd-car__btn rd-car__btn--next" type="button" data-rd-next aria-label="More products">{% render 'rd-icon', name: 'right' %}</button>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Products (redesign)",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Choose Your Product"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "primary_label",
+      "label": "First button"
+    },
+    {
+      "type": "text",
+      "id": "primary_link",
+      "label": "First button link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_label",
+      "label": "Second button"
+    },
+    {
+      "type": "text",
+      "id": "secondary_link",
+      "label": "Second button link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Products (redesign)"
+    }
+  ]
+}
+{% endschema %}

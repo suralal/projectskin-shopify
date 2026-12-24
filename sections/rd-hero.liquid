@@ -1,0 +1,101 @@
+<section class="rd-hero">
+  <div class="rd-hero__copy">
+    <h2>{{ section.settings.heading }}</h2>
+    <p class="rd-hero__sub">{{ section.settings.sub_1 }}<br>{{ section.settings.sub_2 }}</p>
+    <div class="rd-hero__ctas">
+      {%- if section.settings.primary_label != blank -%}<a class="rd-btn rd-btn--ice" href="{{ section.settings.primary_link }}" data-ps-skin-scan>{{ section.settings.primary_label }}</a>{%- endif -%}
+      {%- if section.settings.secondary_label != blank -%}<a class="rd-btn rd-btn--peach" href="{{ section.settings.secondary_link }}">{{ section.settings.secondary_label }}</a>{%- endif -%}
+    </div>
+    <ul class="rd-hero__marks">
+      {%- for block in section.blocks -%}<li {{ block.shopify_attributes }}>{% render 'rd-icon', name: 'shield' %}{{ block.settings.text }}</li>{%- endfor -%}
+    </ul>
+  </div>
+  <div class="rd-hero__media">
+    {%- if section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 1800 | image_tag: widths: '480,800,1200,1800', sizes: '(min-width: 800px) 49vw, 100vw', loading: 'eager', fetchpriority: 'high', alt: section.settings.image_alt }}
+    {%- else -%}
+      <img src="{{ 'rd-hero.jpg' | asset_url }}" width="843" height="632" alt="{{ section.settings.image_alt | escape }}" loading="eager" fetchpriority="high">
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero (redesign)",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "There's no quick fix for living skin."
+    },
+    {
+      "type": "inline_richtext",
+      "id": "sub_1",
+      "label": "Second line",
+      "default": "Your <em>Skin Changes.</em>"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "sub_2",
+      "label": "Third line",
+      "default": "Your Twin <em>Remembers.</em>"
+    },
+    {
+      "type": "text",
+      "id": "primary_label",
+      "label": "First button",
+      "default": "Start my FREE Skin Scan"
+    },
+    {
+      "type": "text",
+      "id": "primary_link",
+      "label": "First button link",
+      "default": "/pages/skin-profile?go=scan"
+    },
+    {
+      "type": "text",
+      "id": "secondary_label",
+      "label": "Second button",
+      "default": "SHOP ROUTINE"
+    },
+    {
+      "type": "text",
+      "id": "secondary_link",
+      "label": "Second button link",
+      "default": "/collections/all"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Picture"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Picture description",
+      "default": "Woman smiling beside the Project Skin range"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "mark",
+      "name": "Tick",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Science."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Hero (redesign)"
+    }
+  ]
+}
+{% endschema %}

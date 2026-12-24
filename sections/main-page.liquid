@@ -1,3 +1,10 @@
+{%- comment -%}
+  Staging only: the About page uses the `about` template once it is chosen in
+  Shopify admin > Pages > About > Theme template. Until then, preview it directly.
+{%- endcomment -%}
+{%- if page.handle == 'about' and theme.role == 'unpublished' -%}
+  <script>if (!/[?&]view=/.test(location.search)) location.replace(location.pathname + '?view=about' + location.hash);</script>
+{%- endif -%}
 <section class="ps-template ps-page">
   {% liquid
     assign literacy_handles = 'about,contact,contact-us,climate' | split: ','

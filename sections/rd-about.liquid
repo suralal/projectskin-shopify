@@ -1,0 +1,67 @@
+<section class="rd-sec">
+  <div class="rd-wrap">
+    <div class="rd-about__block">
+      <h2 class="rd-h2 rd-h2--deep">{{ section.settings.heading }}</h2>
+      <div>{{ section.settings.text }}</div>
+    </div>
+    <div class="rd-about__block">
+      <h2 class="rd-h2 rd-h2--deep">{{ section.settings.heading_2 }}</h2>
+      <div>{{ section.settings.text_2 }}</div>
+    </div>
+    <ol class="rd-values">
+      {%- for block in section.blocks -%}<li {{ block.shopify_attributes }}><h3>{{ block.settings.heading }}</h3><p>{{ block.settings.text }}</p></li>{%- endfor -%}
+    </ol>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "About text (redesign)",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "First heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "First text"
+    },
+    {
+      "type": "text",
+      "id": "heading_2",
+      "label": "Second heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text_2",
+      "label": "Second text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "value",
+      "name": "Numbered card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "About text (redesign)"
+    }
+  ]
+}
+{% endschema %}

@@ -1,5 +1,20 @@
 <!doctype html>
 {%- assign font_strategy = settings.font_strategy | default: 'brand' -%}
+{%- liquid
+  comment
+    rd_page: templates already moved to the 2027 redesign.
+    track: our own analytics stay off on unpublished themes so staging visits
+    never reach GA4, Clarity or Meta. Any other role keeps tracking on.
+  endcomment
+  assign rd_page = false
+  if request.page_type == 'index' or request.page_type == 'collection' or template == 'page.about'
+    assign rd_page = true
+  endif
+  assign track = settings.analytics_enabled
+  if theme.role == 'unpublished' or theme.role == 'development'
+    assign track = false
+  endif
+-%}
 <html lang="{{ request.locale.iso_code }}" data-font-strategy="{{ font_strategy }}">
   <head>
     <meta charset="utf-8">
@@ -9,7 +24,7 @@
     {% if settings.consent_enhanced %}{% render 'project-skin-consent' %}{% endif %}
     {{ content_for_header }}
     <script src="{{ 'ps-meta-atc-dedupe.js' | asset_url }}"></script>
-    {% if settings.analytics_enabled %}{% render 'project-skin-analytics' %}{% endif %}
+    {% if track %}{% render 'project-skin-analytics' %}{% endif %}
 
     <style>
       {%- comment -%}
@@ -27,6 +42,8 @@
       @font-face { font-family: "Bai Jamjuree"; src: url("{{ 'bai-jamjuree-600.woff2' | asset_url }}") format("woff2"); font-style: normal; font-weight: 600; font-display: swap; }
       @font-face { font-family: "Bai Jamjuree"; src: url("{{ 'bai-jamjuree-700.woff2' | asset_url }}") format("woff2"); font-style: normal; font-weight: 700; font-display: swap; }
       @font-face { font-family: "Purity Editorial"; src: url("{{ 'bai-jamjuree-600.woff2' | asset_url }}") format("woff2"); font-style: normal; font-weight: 600; font-display: swap; }
+      @font-face { font-family: "Montserrat"; src: url("{{ 'montserrat-var-normal.woff2' | asset_url }}") format("woff2-variations"); font-style: normal; font-weight: 400 800; font-display: swap; }
+      @font-face { font-family: "Montserrat"; src: url("{{ 'montserrat-var-italic.woff2' | asset_url }}") format("woff2-variations"); font-style: italic; font-weight: 400 800; font-display: swap; }
       :root {
         --page-width: {{ settings.page_width | default: 1440 }}px;
         --page-pad: {{ settings.page_gutter | default: 30 }}px;
@@ -82,31 +99,15 @@
     </style>
     {% render 'font-strategy-qa' %}
     <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
-    {%- if font_strategy == 'brand' %}
+    <link rel="preload" href="{{ 'montserrat-var-normal.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
+    {%- if font_strategy == 'brand' and rd_page == false %}
     <link rel="preload" href="{{ 'plus-jakarta-sans-var.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
     {%- endif %}
-    {%- unless font_strategy == 'system' %}
+    {%- unless font_strategy == 'system' or rd_page %}
     <link rel="preload" href="{{ 'bai-jamjuree-600.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
     {%- endunless %}
-    {%- comment -%}
-      Homepage LCP: preload only the first *visible* hero per viewport.
-      Desktop lead = new Active Boba web banner; mobile lead = mobile Active Boba creative.
-    {%- endcomment -%}
     {%- if request.page_type == 'index' -%}
-      <link
-        rel="preload"
-        as="image"
-        href="{{ 'project-skin-hero-active-boba-mobile.jpg' | asset_url }}"
-        media="(max-width: 989px)"
-        fetchpriority="high"
-      >
-      <link
-        rel="preload"
-        as="image"
-        href="{{ 'project-skin-hero-active-boba-desktop.png' | asset_url }}"
-        media="(min-width: 990px)"
-        fetchpriority="high"
-      >
+      <link rel="preload" as="image" href="{{ 'rd-hero.jpg' | asset_url }}" fetchpriority="high">
     {%- endif -%}
     {{ 'theme.css' | asset_url | stylesheet_tag }}
     {{ 'purity-home.css' | asset_url | stylesheet_tag }}
@@ -116,6 +117,7 @@
     {% if template.directory == 'customers' %}{{ 'customer-account.css' | asset_url | stylesheet_tag }}{% endif %}
     {% if request.page_type == 'product' %}{{ 'purity-product.css' | asset_url | stylesheet_tag }}{% endif %}
     {% if request.page_type == 'collection' %}{{ 'purity-collection.css' | asset_url | stylesheet_tag }}{% endif %}
+    {{ 'rd.css' | asset_url | stylesheet_tag }}
     <script>
       window.Shopify = window.Shopify || {};
       Shopify.shop = {{ shop.permanent_domain | json }};
@@ -130,10 +132,11 @@
         shopDomain: {{ shop.permanent_domain | json }}
       };
     </script>
-    {% if settings.analytics_enabled %}<script src="{{ 'project-skin-analytics.js' | asset_url }}" defer></script>{% endif %}
+    {% if track %}<script src="{{ 'project-skin-analytics.js' | asset_url }}" defer></script>{% endif %}
     {% if settings.consent_enhanced %}<script src="{{ 'project-skin-consent.js' | asset_url }}" defer></script>{% endif %}
     <script src="{{ 'theme.js' | asset_url }}" defer></script>
     <script src="{{ 'purity-home.js' | asset_url }}" defer></script>
+    <script src="{{ 'rd.js' | asset_url }}" defer></script>
     {%- liquid
       assign page_handle = page.handle | default: ''
       assign load_climate_js = false
@@ -194,7 +197,7 @@
    {%- render 'flexype-checkout' -%}
 <!-- FlexyPe -->
 </head>
-  <body class="hover-effect--{{ settings.hover_effect }} scroll-animation--{{ settings.scroll_animation }}{% if template.name %} template-{{ template.name }}{% endif %}{% if request.page_type %} page-type-{{ request.page_type }}{% endif %}">
+  <body class="hover-effect--{{ settings.hover_effect }} scroll-animation--{{ settings.scroll_animation }}{% if template.name %} template-{{ template.name }}{% endif %}{% if request.page_type %} page-type-{{ request.page_type }}{% endif %}{% if rd_page %} rd-page{% endif %}">
     <a class="skip-link" href="#MainContent">Skip to content</a>
     {% if settings.page_loader %}
       <div class="page-loader" data-page-loader aria-hidden="true"><div class="page-loader__mark"><span></span><span></span><span></span></div></div>

@@ -1,55 +1,128 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "type": "footer",
   "name": "Footer group",
   "sections": {
     "footer": {
-      "type": "footer",
+      "type": "rd-footer",
+      "blocks": {
+        "about": {
+          "type": "link",
+          "settings": {
+            "label": "About Us",
+            "link": "/pages/about",
+            "column": "company"
+          }
+        },
+        "account": {
+          "type": "link",
+          "settings": {
+            "label": "My Account",
+            "link": "/account",
+            "column": "company"
+          }
+        },
+        "contact": {
+          "type": "link",
+          "settings": {
+            "label": "Contact Us",
+            "link": "/pages/contact-us",
+            "column": "company"
+          }
+        },
+        "faq": {
+          "type": "link",
+          "settings": {
+            "label": "FAQs",
+            "link": "/pages/faq",
+            "column": "company"
+          }
+        },
+        "returns": {
+          "type": "link",
+          "settings": {
+            "label": "Returns & Refunds",
+            "link": "/policies/refund-policy",
+            "column": "company"
+          }
+        },
+        "certs": {
+          "type": "link",
+          "settings": {
+            "label": "Certifications",
+            "link": "/pages/certifications",
+            "column": "company"
+          }
+        },
+        "terms": {
+          "type": "link",
+          "settings": {
+            "label": "Terms & Conditions",
+            "link": "/policies/terms-of-service",
+            "column": "policies"
+          }
+        },
+        "shipping": {
+          "type": "link",
+          "settings": {
+            "label": "Shipping Policy",
+            "link": "/policies/shipping-policy",
+            "column": "policies"
+          }
+        },
+        "refund": {
+          "type": "link",
+          "settings": {
+            "label": "Return & Refund Policy",
+            "link": "/policies/refund-policy",
+            "column": "policies"
+          }
+        },
+        "payment": {
+          "type": "link",
+          "settings": {
+            "label": "Payment Policy",
+            "link": "/pages/payment-policy",
+            "column": "policies"
+          }
+        },
+        "corporate": {
+          "type": "link",
+          "settings": {
+            "label": "Corporate Policy",
+            "link": "/pages/corporate-policy",
+            "column": "policies"
+          }
+        }
+      },
+      "block_order": [
+        "about",
+        "account",
+        "contact",
+        "faq",
+        "returns",
+        "certs",
+        "terms",
+        "shipping",
+        "refund",
+        "payment",
+        "corporate"
+      ],
       "settings": {
-        "company_heading": "Company Overview",
-        "link_about_label": "About Us",
-        "link_about_url": "/pages/about",
-        "link_account_label": "My Account",
-        "link_account_url": "/account",
-        "link_contact_label": "Contact Us",
-        "link_contact_url": "/pages/contact-us",
-        "link_faq_label": "FAQ's",
-        "link_faq_url": "/pages/faq",
-        "link_guarantee_label": "Returns & Refunds",
-        "link_guarantee_url": "/policies/refund-policy",
-        "link_certs_label": "Certifications",
-        "link_certs_url": "/pages/certifications",
-        "policies_heading": "Policies",
-        "link_terms_label": "Terms & Conditions",
-        "link_terms_url": "/policies/terms-of-service",
-        "link_shipping_label": "Shipping Policy",
-        "link_shipping_url": "/policies/shipping-policy",
-        "link_refund_label": "Return & Refund Policy",
-        "link_refund_url": "/policies/refund-policy",
-        "link_payment_label": "Payment Policy",
-        "link_payment_url": "/pages/payment-policy",
-        "link_corporate_label": "Corporate Policy",
-        "link_corporate_url": "/pages/corporate-policy",
-        "contact_heading": "Contact us",
-        "contact_intro": "Need help fast?",
-        "email": "support@theprojectskin.com",
-        "whatsapp_label": "WhatsApp",
-        "whatsapp_url": "https://wa.me/918446544458?text=Hi,%20I%20need%20to%20know%20more%20about%20your%20acne%20range%20products",
         "brand_name": "Project Skin",
-        "brand_tagline": "Next-Gen Skincare, Backed by Science.",
-        "brand_legal": "A brand of Nureya Beauty and Wellness Pvt. Ltd. Official website: theprojectskin.com",
-        "copyright_text": "Copyright © 2026 Nureya Beauty and Wellness Pvt. Ltd. | theprojectskin.com",
+        "tagline": "Next-Gen Skincare, Backed by Science.",
+        "legal": "A brand of Nureya Beauty and Wellness Pvt. Ltd.",
+        "company_heading": "Company Overview",
+        "policies_heading": "Policies",
+        "contact_heading": "Contact Us",
+        "email": "support@theprojectskin.com",
+        "whatsapp_label": "+91 84465 44458",
+        "whatsapp_url": "https://wa.me/918446544458?text=Hi,%20I%20need%20to%20know%20more%20about%20your%20acne%20range%20products",
+        "copyright": "Copyright © 2026 Nureya Beauty and Wellness Pvt. Ltd. | theprojectskin.com",
         "show_whatsapp_widget": true
       }
     }
   },
-  "order": ["footer"]
+  "order": [
+    "footer"
+  ]
 }

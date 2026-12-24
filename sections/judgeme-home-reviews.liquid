@@ -287,11 +287,6 @@
           }
           track.innerHTML = html;
 
-          // Update count badge if real reviews loaded
-          var countEl = section.querySelector('[data-aggregate-count]');
-          if (countEl && parsed.length > 0) {
-            countEl.textContent = parsed.length + ' verified reviews';
-          }
           return true;
         }
         return false;
