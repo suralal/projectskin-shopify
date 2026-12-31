@@ -34,17 +34,6 @@
             "palette": "clean-seal"
           }
         },
-        "newyear_midnightdrop": {
-          "type": "slide",
-          "settings": {
-            "fallback_banner": "banner_newyear_midnightdrop",
-            "viewport": "mobile",
-            "product": "5-niacinamide-serum-acne-prone-skin",
-            "image_alt": "The midnight drop. Happy New Year 2027 with 5% Niacinamide Serum",
-            "button_label": "Shop serum",
-            "palette": "serum"
-          }
-        },
         "newyear_onecream": {
           "type": "slide",
           "settings": {
@@ -82,7 +71,6 @@
       "block_order": [
         "newyear_happy",
         "newyear_sealmoment",
-        "newyear_midnightdrop",
         "newyear_onecream",
         "newyear_midnightsealed",
         "newyear_skinfirst"
