@@ -90,20 +90,20 @@
     {%- endunless %}
     {%- comment -%}
       Homepage LCP: preload only the first *visible* hero per viewport.
-      Desktop lead = new Active Boba web banner; mobile lead = mobile Active Boba creative.
+      Must match the first slide in templates/index.json (currently Happy New Year).
     {%- endcomment -%}
     {%- if request.page_type == 'index' -%}
       <link
         rel="preload"
         as="image"
-        href="{{ 'project-skin-hero-active-boba-mobile.jpg' | asset_url }}"
+        href="{{ 'project-skin-hero-newyear-happy-mobile.jpg' | asset_url }}&quality=100"
         media="(max-width: 989px)"
         fetchpriority="high"
       >
       <link
         rel="preload"
         as="image"
-        href="{{ 'project-skin-hero-active-boba-desktop.png' | asset_url }}"
+        href="{{ 'project-skin-hero-newyear-happy-desktop.jpg' | asset_url }}&quality=100"
         media="(min-width: 990px)"
         fetchpriority="high"
       >

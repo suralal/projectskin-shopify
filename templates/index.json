@@ -12,6 +12,28 @@
     "hero": {
       "type": "ps-promo-banner",
       "blocks": {
+        "newyear_happy": {
+          "type": "slide",
+          "settings": {
+            "fallback_banner": "banner_newyear_happy",
+            "viewport": "all",
+            "image_alt": "Happy New Year. Start 2027 with Niacinamide Serum, Active Boba and Clear Seal",
+            "button_label": "Shop all three",
+            "link": "/collections/treat",
+            "palette": "active-boba"
+          }
+        },
+        "newyear_skinfirst": {
+          "type": "slide",
+          "settings": {
+            "fallback_banner": "banner_newyear_skinfirst",
+            "viewport": "all",
+            "image_alt": "This New Year, skin first. Niacinamide Serum, Active Boba and Clear Seal",
+            "button_label": "Shop all three",
+            "link": "/collections/treat",
+            "palette": "active-boba"
+          }
+        },
         "active_boba_banner": {
           "type": "slide",
           "settings": {
@@ -113,6 +135,8 @@
         }
       },
       "block_order": [
+        "newyear_happy",
+        "newyear_skinfirst",
         "active_boba_banner",
         "kit_banner",
         "clear_seal_banner",

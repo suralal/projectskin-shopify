@@ -88,6 +88,16 @@
                   assign fallback_mobile_asset = 'project-skin-hero-diwali-desktop.png'
                   assign fallback_width = 2158
                   assign fallback_height = 729
+                when 'banner_newyear_happy'
+                  assign fallback_asset = 'project-skin-hero-newyear-happy-desktop.jpg'
+                  assign fallback_mobile_asset = 'project-skin-hero-newyear-happy-mobile.jpg'
+                  assign fallback_width = 1600
+                  assign fallback_height = 425
+                when 'banner_newyear_skinfirst'
+                  assign fallback_asset = 'project-skin-hero-newyear-skinfirst-desktop.jpg'
+                  assign fallback_mobile_asset = 'project-skin-hero-newyear-skinfirst-mobile.jpg'
+                  assign fallback_width = 1600
+                  assign fallback_height = 425
                 when 'scan_track_adapt'
                   assign fallback_asset = 'project-skin-hero-analytics-desktop.png'
                   assign fallback_mobile_asset = 'project-skin-hero-analytics-mobile.jpg'
@@ -126,6 +136,8 @@
                     assign hero_palette = 'neutral'
                   when 'banner_diwali'
                     assign hero_palette = 'diwali'
+                  when 'banner_newyear_happy', 'banner_newyear_skinfirst'
+                    assign hero_palette = 'active-boba'
                   when 'scan_track_adapt'
                     assign hero_palette = 'scan'
                   else
@@ -248,6 +260,11 @@
                   assign promo_coupon = 'DIWALI20'
                 endif
               endif
+              assign serve_original = false
+              if block.settings.fallback_banner contains 'banner_newyear'
+                assign serve_original = true
+                assign promo_creative = block.settings.fallback_banner | remove: 'banner_'
+              endif
             -%}
             <article
               class="ps-promo-banner__slide{% if has_copy %} ps-promo-banner__slide--split{% endif %}{% if has_responsive_fallback %} ps-promo-banner__slide--responsive{% endif %}"
@@ -267,6 +284,11 @@
                 {% if has_responsive_fallback %}
                   {%- assign hero_desktop = fallback_asset | asset_url -%}
                   {%- assign hero_mobile = fallback_mobile_asset | asset_url -%}
+                  {%- if serve_original -%}
+                    {%- comment -%} quality=100 stops the CDN recompressing. Keep in sync with the preload in theme.liquid. {%- endcomment -%}
+                    {%- assign hero_desktop = hero_desktop | append: '&quality=100' -%}
+                    {%- assign hero_mobile = hero_mobile | append: '&quality=100' -%}
+                  {%- endif -%}
                   {%- if mobile_only -%}
                     {%- assign mobile_w = 1448 -%}
                     {%- assign mobile_h = 1086 -%}
@@ -299,11 +321,16 @@
                     >
                   {%- else -%}
                     <picture>
+                      {%- if serve_original -%}
+                      {%- comment -%} 1600px master: never downsize it, the board can be wider than 1280px. {%- endcomment -%}
+                      <source media="(min-width: 990px)" srcset="{{ hero_desktop }}" width="{{ fallback_width }}" height="{{ fallback_height }}">
+                      {%- else -%}
                       <source
                         media="(min-width: 990px)"
                         srcset="{{ hero_desktop }}&width=1280 1280w, {{ hero_desktop }}&width=1600 1600w, {{ hero_desktop }}&width=1920 1920w"
                         sizes="(min-width: 1280px) 1180px, calc(100vw - 48px)"
                       >
+                      {%- endif -%}
                       <img
                         src="{{ hero_mobile }}"
                         width="1448"
@@ -409,6 +436,8 @@
           { "value": "banner_ganesh", "label": "9 · Ganesh Chaturthi · MODAK15 (desktop + mobile)" },
           { "value": "banner_navratri", "label": "10 · Navratri · SKIN50 (desktop + mobile)" },
           { "value": "banner_diwali", "label": "11 · Diwali Glow Sale · 20% off (desktop + mobile)" },
+          { "value": "banner_newyear_happy", "label": "12 · Happy New Year (desktop + mobile)" },
+          { "value": "banner_newyear_skinfirst", "label": "13 · This New Year, skin first (desktop + mobile)" },
           { "value": "scan_track_adapt", "label": "Scan · Track · Adapt" }
         ] },
         {
