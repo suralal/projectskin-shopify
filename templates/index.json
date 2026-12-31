@@ -23,39 +23,6 @@
             "palette": "active-boba"
           }
         },
-        "newyear_sealmoment": {
-          "type": "slide",
-          "settings": {
-            "fallback_banner": "banner_newyear_sealmoment",
-            "viewport": "mobile",
-            "product": "clear-seal",
-            "image_alt": "Seal the moment. Happy New Year 2027 with Clear Seal liquid patch",
-            "button_label": "Shop Clear Seal",
-            "palette": "clean-seal"
-          }
-        },
-        "newyear_onecream": {
-          "type": "slide",
-          "settings": {
-            "fallback_banner": "banner_newyear_onecream",
-            "viewport": "mobile",
-            "product": "active-boba-encapsulated-cream-acne-prone-skin",
-            "image_alt": "2027. One cream for the new year. Active Boba, clarifying capsules in a hydrating gel",
-            "button_label": "Shop now",
-            "palette": "active-boba"
-          }
-        },
-        "newyear_midnightsealed": {
-          "type": "slide",
-          "settings": {
-            "fallback_banner": "banner_newyear_midnightsealed",
-            "viewport": "mobile",
-            "product": "clear-seal",
-            "image_alt": "Midnight. Sealed. Clear Seal, the liquid patch that dries clear",
-            "button_label": "Shop now",
-            "palette": "clean-seal"
-          }
-        },
         "newyear_skinfirst": {
           "type": "slide",
           "settings": {
@@ -70,9 +37,6 @@
       },
       "block_order": [
         "newyear_happy",
-        "newyear_sealmoment",
-        "newyear_onecream",
-        "newyear_midnightsealed",
         "newyear_skinfirst"
       ],
       "settings": {
