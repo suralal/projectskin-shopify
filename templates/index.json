@@ -23,6 +23,50 @@
             "palette": "active-boba"
           }
         },
+        "newyear_sealmoment": {
+          "type": "slide",
+          "settings": {
+            "fallback_banner": "banner_newyear_sealmoment",
+            "viewport": "mobile",
+            "product": "clear-seal",
+            "image_alt": "Seal the moment. Happy New Year 2027 with Clear Seal liquid patch",
+            "button_label": "Shop Clear Seal",
+            "palette": "clean-seal"
+          }
+        },
+        "newyear_midnightdrop": {
+          "type": "slide",
+          "settings": {
+            "fallback_banner": "banner_newyear_midnightdrop",
+            "viewport": "mobile",
+            "product": "5-niacinamide-serum-acne-prone-skin",
+            "image_alt": "The midnight drop. Happy New Year 2027 with 5% Niacinamide Serum",
+            "button_label": "Shop serum",
+            "palette": "serum"
+          }
+        },
+        "newyear_onecream": {
+          "type": "slide",
+          "settings": {
+            "fallback_banner": "banner_newyear_onecream",
+            "viewport": "mobile",
+            "product": "active-boba-encapsulated-cream-acne-prone-skin",
+            "image_alt": "2027. One cream for the new year. Active Boba, clarifying capsules in a hydrating gel",
+            "button_label": "Shop now",
+            "palette": "active-boba"
+          }
+        },
+        "newyear_midnightsealed": {
+          "type": "slide",
+          "settings": {
+            "fallback_banner": "banner_newyear_midnightsealed",
+            "viewport": "mobile",
+            "product": "clear-seal",
+            "image_alt": "Midnight. Sealed. Clear Seal, the liquid patch that dries clear",
+            "button_label": "Shop now",
+            "palette": "clean-seal"
+          }
+        },
         "newyear_skinfirst": {
           "type": "slide",
           "settings": {
@@ -33,119 +77,15 @@
             "link": "/collections/treat",
             "palette": "active-boba"
           }
-        },
-        "active_boba_banner": {
-          "type": "slide",
-          "settings": {
-            "fallback_banner": "banner_6",
-            "viewport": "desktop",
-            "product": "active-boba-encapsulated-cream-acne-prone-skin",
-            "image_alt": "Simpler routine. Healthier skin. \u00b7 Active Boba multi-action cream",
-            "button_label": "Shop Active Boba",
-            "palette": "active-boba"
-          }
-        },
-        "kit_banner": {
-          "type": "slide",
-          "settings": {
-            "fallback_banner": "banner_kit",
-            "viewport": "desktop",
-            "product": "project-skin-complete-4-step-skincare-routine-kit",
-            "image_alt": "A clearer tomorrow starts today \u00b7 Complete 4-step acne kit",
-            "button_label": "Shop the acne kit",
-            "palette": "neutral"
-          }
-        },
-        "clear_seal_banner": {
-          "type": "slide",
-          "settings": {
-            "fallback_banner": "clear_seal",
-            "viewport": "desktop",
-            "product": "clear-seal",
-            "image_alt": "Breakouts fade away \u00b7 Clear Seal invisible care",
-            "button_label": "Shop Clear Seal",
-            "palette": "clean-seal"
-          }
-        },
-        "sunscreen_banner": {
-          "type": "slide",
-          "settings": {
-            "fallback_banner": "banner_1",
-            "viewport": "desktop",
-            "product": "protecting-sunscreen-acne-prone-skin",
-            "image_alt": "Sun care that works for real life \u00b7 Protecting Sunscreen SPF 50",
-            "button_label": "Shop now",
-            "palette": "sunscreen"
-          }
-        },
-        "analytics_banner": {
-          "type": "slide",
-          "settings": {
-            "fallback_banner": "banner_analytics",
-            "viewport": "desktop",
-            "image_alt": "Getting the skincare analytics \u00b7 Personalised skin analysis",
-            "button_label": "Meet your Skin Twin",
-            "link": "/pages/skin-profile?go=scan",
-            "palette": "scan"
-          }
-        },
-        "active_boba_mobile": {
-          "type": "slide",
-          "settings": {
-            "fallback_banner": "banner_6",
-            "viewport": "mobile",
-            "product": "active-boba-encapsulated-cream-acne-prone-skin",
-            "image_alt": "Active Boba Encapsulated Cream \u00b7 Project Skin",
-            "button_label": "Shop now",
-            "palette": "active-boba"
-          }
-        },
-        "clear_seal_mobile": {
-          "type": "slide",
-          "settings": {
-            "fallback_banner": "clear_seal",
-            "viewport": "mobile",
-            "product": "clear-seal",
-            "image_alt": "Clear Seal next-gen liquid patch \u00b7 Project Skin",
-            "button_label": "Shop now",
-            "palette": "clean-seal"
-          }
-        },
-        "sunscreen_mobile": {
-          "type": "slide",
-          "settings": {
-            "fallback_banner": "banner_1",
-            "viewport": "mobile",
-            "product": "protecting-sunscreen-acne-prone-skin",
-            "image_alt": "Protecting Sunscreen SPF 50 \u00b7 Project Skin",
-            "button_label": "Shop now",
-            "palette": "sunscreen"
-          }
-        },
-        "kit_mobile": {
-          "type": "slide",
-          "settings": {
-            "fallback_banner": "banner_kit",
-            "viewport": "mobile",
-            "product": "project-skin-complete-4-step-skincare-routine-kit",
-            "image_alt": "Complete 4-step skincare routine kit \u00b7 Project Skin",
-            "button_label": "Shop the kit",
-            "palette": "neutral"
-          }
         }
       },
       "block_order": [
         "newyear_happy",
-        "newyear_skinfirst",
-        "active_boba_banner",
-        "kit_banner",
-        "clear_seal_banner",
-        "sunscreen_banner",
-        "analytics_banner",
-        "active_boba_mobile",
-        "clear_seal_mobile",
-        "sunscreen_mobile",
-        "kit_mobile"
+        "newyear_sealmoment",
+        "newyear_midnightdrop",
+        "newyear_onecream",
+        "newyear_midnightsealed",
+        "newyear_skinfirst"
       ],
       "settings": {
         "autoplay": true,
